@@ -4,6 +4,10 @@ html{
     margin: 0;
     font-family: 'Great Vibes', cursive;
     font-size: 1.5rem;
+    background: linear-gradient(135deg, #EBE3D8, #D8BD8C );
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
 }
 
 .logo{
@@ -13,6 +17,9 @@ html{
 
 header{
     display: flex;
+    background: linear-gradient(135deg, #EBE3D8, #D8BD8C);
+    box-shadow:  1px 2px 8px 0px black;
+
 }
 
 h1{
