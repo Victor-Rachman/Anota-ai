@@ -17,8 +17,9 @@ html{
 
 header{
     display: flex;
-    background: linear-gradient(135deg, #EBE3D8, #D8BD8C);
+    background: #EBE3D8;
     box-shadow:  1px 2px 8px 0px black;
+    height: 23vh;
 
 }
 
