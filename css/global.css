@@ -1,0 +1,20 @@
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+
+html{
+    margin: 0;
+    font-family: 'Great Vibes', cursive;
+    font-size: 1.5rem;
+}
+
+.logo{
+    width: 6rem;
+    height: auto;
+}
+
+header{
+    display: flex;
+}
+
+h1{
+    margin-top: 3rem;
+}
