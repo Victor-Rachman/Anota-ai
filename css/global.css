@@ -54,6 +54,10 @@ main > p{
     font-size: 0.9rem;
 }
 
+main{
+    padding: 30px;
+}
+
 @media (max-width: 768px)
 {
     header{
