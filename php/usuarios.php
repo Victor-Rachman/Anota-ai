@@ -22,7 +22,7 @@ include "model.php";
                     <td>Data de exclusao</td>
                     <td>Imagem</td>
                 </tr>";
-
+//sla
         while ( $linha = $select->fetch() ) {
             echo "
                 <tr>
