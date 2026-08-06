@@ -15,6 +15,16 @@ html{
     min-height: 100vh;
 }
 
+body{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas: 
+    "header header header"
+    "main main nav"
+    "footer footer footer" ;
+}
+
 .logo{
     width: 4.4rem;
     height: auto;
@@ -27,8 +37,7 @@ header{
     box-shadow:  1px 2px 8px 0px black;
     height: auto;
     align-items: center;
-    position: sticky;
-    width: 100%;
+    grid-area: header;
 }
 
 header > h1{
@@ -56,10 +65,35 @@ main > p{
 
 main{
     padding: 30px;
+    grid-area: main;
+}
+
+nav{
+    grid-area: nav;
+}
+
+footer{
+    grid-area: footer;
+    display: flex;
+    padding: 6.7rem;
+}
+
+footer > dev{
+    
 }
 
 @media (max-width: 768px)
 {
+    body{
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto auto;
+        grid-template-areas:
+            "header"
+            "main"
+            "nav"
+            "footer";
+    }
+
     header{
         flex-direction: column;
     }
