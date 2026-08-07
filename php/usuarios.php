@@ -39,7 +39,7 @@ include "model.php";
         }
 
         echo "</table>
-              <a href='adicionarCursos.php'>
+              <a href='adicionarUsuario.php'>
                  Adicionar</center>
               </a>";                    
         

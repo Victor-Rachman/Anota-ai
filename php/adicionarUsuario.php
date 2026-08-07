@@ -22,14 +22,14 @@
 
         Admin<br>
         <select name="admin">
-            <option value="0">Não</option>
-            <option value="1">Sim</option>
+            <option value="false">Não</option>
+            <option value="true">Sim</option>
         </select><br><br>
 
         Excluído<br>
         <select name="excluido">
-            <option value="0">Não</option>
-            <option value="1">Sim</option>
+            <option value="false">Não</option>
+            <option value="true">Sim</option>
         </select><br><br>
 
         Data de exclusão<br>
