@@ -6,7 +6,7 @@ include "model.php";
                  dbname=loja5a; 
                  user=loja5a; password=YtjCSCZAWT5f3N24");  
 
-        $varSQL = " SELECT * FROM produto";
+        $varSQL = " SELECT * FROM produto WHERE excluido = false";
         $select = $conn->query($varSQL);
         
 

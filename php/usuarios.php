@@ -6,7 +6,7 @@ include "model.php";
                  dbname=loja5a; 
                  user=loja5a; password=YtjCSCZAWT5f3N24");  
 
-        $varSQL = " SELECT * FROM usuario";
+        $varSQL = " SELECT * FROM usuario WHERE excluido = false";
         $select = $conn->query($varSQL);
         
 
@@ -23,7 +23,7 @@ include "model.php";
                     <td>Imagem</td>
                     <td></td>
                 </tr>";
-//sla
+
         while ( $linha = $select->fetch() ) {
             echo "
                 <tr>
