@@ -21,6 +21,7 @@ include "model.php";
                     <td>Excluido</td>
                     <td>Data de exclusao</td>
                     <td>Imagem</td>
+                    <td></td>
                 </tr>";
 //sla
         while ( $linha = $select->fetch() ) {
@@ -35,6 +36,7 @@ include "model.php";
                     <td>{$linha['excluido']}</td>
                     <td>{$linha['data_exclusao']}</td>
                     <td>{$linha['imagem']}</td>  
+                    <td><a href=\"alterarUsuario.php?id=".$linha['id_usuario']."\">Edit</a> <a href=\"excluirUsuario.php?id=".$linha['id_usuario']."\">Del</a></td>
                 </tr>";   
         }
 
