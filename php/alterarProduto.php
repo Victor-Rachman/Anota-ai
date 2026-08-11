@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Alterar Produto</title>
+</head>
+
+<body>
+
+    <?php
+        include "model.php";
+
+        $conn = conecta("pgsql:host=projetoscti.com.br; port=54432; 
+                 dbname=loja5a; 
+                 user=loja5a; password=YtjCSCZAWT5f3N24");
+
+        $id = (int)$_GET['id']; 
+
+        $varSQL = "SELECT * FROM produto WHERE id_produto = :id";
+
+        $select = $conn->prepare($varSQL);
+        $select->bindValue(':id', $id, PDO::PARAM_INT);
+        $select->execute();
+
+        $linha = $select->fetch(); 
+
+        $id = $linha['id_produto'];
+        $nome = $linha['nome'];
+        $descricao = $linha['descricao'];
+        $valor_unitario = $linha['valor_unitario'];
+        $excluido = $linha['excluido'];
+        $data_exclusao = $linha['data_exclusao'];
+        $imagem = $linha['imagem'];
+    ?>
+
+    <form action="updateProduto.php" method="post">
+
+        <input type="hidden" name="id_produto" value="<?= $id ?>">
+
+        Nome<br>
+        <input type="text" name="nome" value="<?= $nome ?>"><br><br>
+
+        Descrição<br>
+        <input type="text" name="descricao" value="<?= $descricao ?>"><br><br>
+
+        Valor Unitário<br>
+        <input type="number" step="0.01" name="valor_unitario" value="<?= $valor_unitario ?>"><br><br>
+
+        Excluído<br>
+        <select name="excluido">
+            <option value="false" <?= $excluido == false ? 'selected' : '' ?>>
+                Não
+            </option>
+
+            <option value="true" <?= $excluido == true ? 'selected' : '' ?>>
+                Sim
+            </option>
+        </select>
+
+        <br><br>
+
+        Data de exclusão<br>
+        <input type="date" name="data_exclusao" value="<?= $data_exclusao ?>">
+
+        <br><br>
+
+        Imagem<br>
+        <input type="text" name="imagem" value="<?= $imagem ?>">
+
+        <br><br>
+
+        <input type="submit" value="Salvar">
+
+    </form>
+
+</body>
+
+</html>
