@@ -11,9 +11,7 @@
     <?php
         include "model.php";
 
-        $conn = conecta("pgsql:host=projetoscti.com.br; port=54432; 
-                 dbname=loja5a; 
-                 user=loja5a; password=YtjCSCZAWT5f3N24");
+        $conn = conecta();
 
         $id = (int)$_GET['id']; 
 
@@ -34,9 +32,10 @@
         $imagem = $linha['imagem'];
     ?>
 
-    <form action="updateProduto.php" method="post">
+    <form action="updateProduto.php" method="post" enctype="multipart/form-data">
 
         <input type="hidden" name="id_produto" value="<?= $id ?>">
+        <input type="hidden" name="imagem_atual" value="<?= $imagem ?>"> <!--caso não queira mudar a imagem-->
 
         Nome<br>
         <input type="text" name="nome" value="<?= $nome ?>"><br><br>
@@ -64,9 +63,16 @@
         <input type="date" name="data_exclusao" value="<?= $data_exclusao ?>">
 
         <br><br>
+        
+        Imagem Atual<br>
+        <?php if (!empty($imagem) && file_exists($imagem)): ?>
+            <img src="<?= $imagem ?>" width="100" alt="Imagem do Produto"><br>
+        <?php else: ?>
+            <i>Sem imagem cadastrada</i><br>
+        <?php endif; ?>
 
-        Imagem<br>
-        <input type="text" name="imagem" value="<?= $imagem ?>">
+        <br>Trocar Imagem (Opcional)<br>
+        <input type="file" name="imagem">
 
         <br><br>
 
