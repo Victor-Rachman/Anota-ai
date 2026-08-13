@@ -1,0 +1,43 @@
+<?php
+
+include "model.php";
+ 
+        $conn = conecta(); 
+
+        $varSQL = " SELECT * FROM produto WHERE excluido = false";
+        $select = $conn->query($varSQL);
+        
+
+        echo "<table border='1'>
+                <tr>
+                    <td>Id</td>
+                    <td>Nome</td>
+                    <td>Descrição</td>
+                    <td>Valor Unitário</td>                    
+                    <td>Imagem</td>
+                    <td></td>
+                </tr>";
+
+        while ( $linha = $select->fetch() ) {
+            if (!empty($linha['imagem']) && file_exists($linha['imagem'])) {
+        $tagImagem = "<img src='{$linha['imagem']}' width='80' alt='{$linha['nome']}'>";
+    } else {
+        $tagImagem = "<i>Sem foto</i>";
+    }
+            echo "
+                <tr>
+                    <td>{$linha['id_produto']}</td>
+                    <td>{$linha['nome']}</td>
+                    <td>{$linha['descricao']}</td>
+                    <td>{$linha['valor_unitario']}</td>
+                    <td>{$tagImagem}</td>  
+                    <td><a href=\"alterarProduto.php?id=".$linha['id_produto']."\">Edit</a> <a href=\"excluirProduto.php?id=".$linha['id_produto']."\">Del</a></td>
+                </tr>";   
+        }
+
+        echo "</table>
+              <a href='adicionarProduto.php'>
+                 Adicionar</center>
+              </a>";                    
+        
+?>
