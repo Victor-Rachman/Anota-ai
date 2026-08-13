@@ -1,100 +1,304 @@
-@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
-
-*{
+/* Geral*/
+* {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
 }
-
-html{
-    font-family: 'Great Vibes', cursive;
-    font-size: 1.5rem;
-    background: linear-gradient(135deg, #EBE3D8, #D8BD8C );
-    background-repeat: no-repeat;
-    background-attachment: fixed;
+html {
+    scroll-behavior: smooth;
+}
+body {
+    width: 100%;
     min-height: 100vh;
 }
 
-body{
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    grid-template-rows: auto 1fr auto;
-    grid-template-areas: 
-    "header header header"
-    "main main nav"
-    "footer footer footer" ;
-}
-
-.logo{
-    width: 4.4rem;
-    height: auto;
-}
-
-header{
+/*header */
+header {
+    width: 100%;
+    min-height: 90px;
     display: flex;
-    padding: 8px 50px;
-    background: #EBE3D8;
-    box-shadow:  1px 2px 8px 0px black;
-    height: auto;
     align-items: center;
-    grid-area: header;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 15px 5%;
+    border-bottom: 1px solid #ccc;
 }
-
-header > h1{
-    margin: 1px auto;
-    font-size: 3rem;
-}
-
-header > #login{
-    font-family: 'Lato', sans-serif;
-    color: blue;
-    background-color: #D8BD8C;
-    padding: 10px;
-    border-radius: 5px;
-    cursor: pointer;
-}
-
-header > a{
-    cursor: pointer;
-}
-
-main > p{
-    font-family: 'Poppins', sans-serif;
-    font-size: 0.9rem;
-}
-
-main{
-    padding: 30px;
-    grid-area: main;
-}
-
-nav{
-    grid-area: nav;
-}
-
-footer{
-    grid-area: footer;
+/* Logoo */
+.logo {
+    width:60px;
+    height: 60px;
     display: flex;
-    padding: 6.7rem;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+/* busca*/
+.busca {
+    flex: 1;
+    max-width: 500px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+.busca label {
+    display: none;
+}
+.busca input {
+    width: 100%;
+    height: 40px;
+    padding: 10px;
+}
+.busca button {
+    height: 40px;
+    padding: 0 15px;
 }
 
-footer > dev{
-    
+/* log e carrinho */
+.acessos {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    white-space: nowrap;
+}
+/* menu */
+.menu-principal {
+    width: 100%;
+    border-bottom: 1px solid #ccc;
+}
+.menu-principal ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    list-style: none;
+    padding: 15px 5%;
+}
+.menu-principal a {
+    text-decoration: none;
+}
+/* manzinho*/
+main {
+    width: 100%;
+}
+/*banner */
+.banner {
+    width: 100%;
+    min-height: 400px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid #ccc;
+}
+/* slides */
+.slide {
+    width: 100%;
+    min-height: 400px;
+    position: relative;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+.slide.ativo {
+    display: flex;
+}
+/* img banner */
+.slide img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+}
+/* txt banner */
+.texto-banner {
+    position: absolute;
+    left: 8%;
+    max-width: 400px;
+}
+.texto-banner h1,
+.texto-banner h2,
+.texto-banner p {
+    margin-bottom: 15px;
+}
+/* setinhas */
+.seta-banner {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 10px;
+    cursor: pointer;
+}
+.seta-banner.anterior {
+    left: 20px;
+}
+.seta-banner.proximo {
+    right: 20px;
+}
+/* titulos*/
+.titulo-secao {
+    text-align: center;
+    margin-bottom: 30px;
+}
+.titulo-secao h2 {
+    margin-bottom: 10px;
+}
+/*produtos */
+.produtos {
+    width: 100%;
+    padding: 60px 5%;
+    overflow: hidden;
+    border-bottom: 1px solid #ccc;
+}
+/* carrossel tentativa*/
+.carrossel-produtos {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+/* parte q mostra os produtos */
+.produtos-container {
+    width: 100%;
+    display: flex;    gap: 20px;
+    overflow: hidden;
+    transition: transform 0.4s;
+}
+/* cada produto */
+.produto {
+    min-width: 200px;
+    flex: 0 0 200px;
+    padding: 15px;
+    border: 1px solid #ccc;
+    text-align: center;
+}
+.produto img {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+.produto h3 {
+    margin-bottom: 10px;
+}
+.produto p {
+    margin-bottom: 15px;
 }
 
-@media (max-width: 768px)
-{
-    body{
-        grid-template-columns: 1fr;
-        grid-template-rows: auto auto auto auto;
-        grid-template-areas:
-            "header"
-            "main"
-            "nav"
-            "footer";
-    }
+/* setinhas produtos */
+.seta-produto {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    cursor: pointer;
+}
 
-    header{
-        flex-direction: column;
+
+/* diferenciasi */
+
+.diferenciais {
+    width: 100%;
+    padding: 60px 5%;
+    border-bottom: 1px solid #ccc;
+}
+
+.diferenciais-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+/* video */
+.video {
+    width: 100%;
+    padding: 60px 5%;
+    border-bottom: 1px solid #ccc;
+}
+.video-container {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    aspect-ratio: 16 / 9;
+}
+.video-container iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/*final*/
+.chamada {
+    width: 100%;
+    padding: 60px 5%;
+    text-align: center;
+    border-bottom: 1px solid #ccc;
+}
+.chamada h2,
+.chamada p {
+    margin-bottom: 15px;
+}
+
+/* footer*/
+footer {
+    width: 100%;
+    padding: 40px 5% 20px;
+    border-top: 1px solid #ccc;
+}
+
+/* colu footer */
+.footer-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+}
+/* cada coluna */
+.footer-coluna {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.footer-coluna h2 {
+    margin-bottom: 10px;
+}
+.footer-coluna a {
+    text-decoration: none;
+}
+/* topo de volta*/
+.voltar-topo {
+    margin-top: 30px;
+    text-align: center;
+}
+/* fim */
+.fim {
+    margin-top: 30px;
+    padding-top: 20px;
+    text-align: center;
+    border-top: 1px solid #ccc;
+}
+/* menu pro lado */
+body {
+    display: grid;
+    grid-template-areas:
+        "header header"
+        "main menu"
+        "footer footer";
+    grid-template-columns: 1fr 200px ;
+}
+header { 
+    grid-area: header; 
+}
+.menu-principal {
+     grid-area: menu; 
     }
+main { 
+    grid-area: main; 
+}
+footer {
+     grid-area: footer; 
+    }
+.menu-principal ul {
+    flex-direction: column;
+    align-items: flex-start;
 }
