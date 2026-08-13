@@ -1,50 +1,34 @@
-let slideAtual = 0;
-const slides = document.querySelectorAll(".slide");
-function mostrarSlide(numero) {
-    slides.forEach(function(slide) {
-        slide.classList.remove("ativo");
-    });
-    slides[numero].classList.add("ativo");
-}
-function proximoSlide() {
-    slideAtual++;
-    if (slideAtual >= slides.length) {
-        slideAtual = 0;
-}
-    mostrarSlide(slideAtual);
-}
-
-function slideAnterior() {
-    slideAtual--;
-    if (slideAtual < 0) {
-        slideAtual = slides.length - 1;
-    }
-    mostrarSlide(slideAtual);
-}
-setInterval(function() {
-    proximoSlide();
-}, 5000);
-let produtoAtual = 0;
 const produtos = document.getElementById("produtos");
+const LARGURA_ITEM = 280;
+let emTransicao = false;
+
 function avancarProduto() {
-    produtoAtual++;
+    if (emTransicao || !produtos.children.length) return;
+    emTransicao = true;
 
-    if (produtoAtual > 4) {
-        produtoAtual = 0;
-    }
-    atualizarProdutos();
+    produtos.style.transition = "transform 0.4s ease-in-out";
+    produtos.style.transform = `translateX(-${LARGURA_ITEM}px)`
+    setTimeout(() => {
+        produtos.style.transition = "none";
+        produtos.appendChild(produtos.firstElementChild);
+        produtos.style.transform = "translateX(0)";
+        emTransicao = false;
+    }, 600);
 }
+
 function voltarProduto() {
+    if (emTransicao || !produtos.children.length) return;
+    emTransicao = true;
 
-    produtoAtual--;
+    produtos.style.transition = "none";
+    produtos.insertBefore(produtos.lastElementChild, produtos.firstElementChild);
+    produtos.style.transform = `translateX(-${LARGURA_ITEM}px)`;
 
-    if (produtoAtual < 0) {
-        produtoAtual = 4;
-    }
-    atualizarProdutos();
-}
-function atualizarProdutos() {
-
-    produtos.style.transform =
-        "translateX(-" + (produtoAtual * 220) + "px)";
+    setTimeout(() => {
+        produtos.style.transition = "transform 0.4s ease-in-out";
+        produtos.style.transform = "translateX(0)";
+    }, 20); 
+    setTimeout(() => {
+        emTransicao = false;
+    }, 420);
 }
