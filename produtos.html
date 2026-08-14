@@ -1,11 +1,144 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Produtos - Anota Aí</title>
+    <link rel="stylesheet" href="css/global.css">
 </head>
+
 <body>
+    <header id="topo">
+        <div class="logo">
+            <a href="index.html">
+                <img src="img/logo-oficial.jpg" alt="Logo da Anota Aí">
+            </a>
+        </div>
+        <form class="busca">
+            <label for="campo-busca">Pesquisar produtos</label>
+            <input type="search" id="campo-busca" name="busca" placeholder="O que você está procurando?">
+            <button type="submit"> Buscar</button>
+        </form>
+        <div class="acessos">
+            <a href="login.html"> Login / Cadastro </a>
+            <a href="carrinho.html">Carrinho</a>
+        </div>
+    </header>
     
+    <nav class="menu-principal" aria-label="Menu principal">
+        <ul>
+            <li>
+                <a href="index.html">Início</a>
+            </li>
+            <li>
+                <a href="produtos.html">Produtos</a>
+            </li>
+            <li>
+                <a href="sobre.html">Sobre nós</a>
+            </li>
+            <li>
+                <a href="missao.html">Missão, Visão e Valores</a>
+            </li>
+            <li>
+                <a href="desenvolvedores.html">Desenvolvedores</a>
+            </li>
+            <li>
+                <a href="contato.html">Contato</a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- CONTEÚDO PRINCIPAL: CATÁLOGO DE PRODUTOS -->
+    <main>
+        <section class="catalogo" aria-label="Catálogo de Produtos">
+            <header class="titulo-secao">
+                <h1>Nossos Produtos</h1>
+                <p>Confira todas as opções de cadernetas e encontre a ideal para os seus estudos.</p>
+            </header>
+
+            <div class="grade-produtos">
+                
+                <!-- PRODUTO 1 -->
+                <article class="card-produto">
+                    <img src="img/produto1.png" alt="Caderneta personalizada de Informática">
+                    <div class="info-produto">
+                        <h3>Informática</h3>
+                        <p class="descricao-produto">Caderneta com capa temática de TI, miolo pautado e cartela de adesivos exclusivos.</p>
+                        <p class="preco-produto">R$ 15,99</p>
+                        <a href="carrinho.html" class="btn-comprar">Adicionar ao Carrinho</a>
+                    </div>
+                </article>
+
+                <!-- PRODUTO 2 -->
+                <article class="card-produto">
+                    <img src="img/produto2.png" alt="Caderneta personalizada de Mecânica">
+                    <div class="info-produto">
+                        <h3>Mecânica</h3>
+                        <p class="descricao-produto">Caderneta resistente com engrenagens na capa e espaço para esboços técnicos.</p>
+                        <p class="preco-produto">R$ 15,99</p>
+                        <a href="carrinho.html" class="btn-comprar">Adicionar ao Carrinho</a>
+                    </div>
+                </article>
+
+                <!-- PRODUTO 3 -->
+                <article class="card-produto">
+                    <img src="img/produto3.png" alt="Caderneta personalizada de Eletrônica">
+                    <div class="info-produto">
+                        <h3>Eletrônica</h3>
+                        <p class="descricao-produto">Design moderno inspirado em placas de circuito, ideal para anotações de laboratório.</p>
+                        <p class="preco-produto">R$ 15,99</p>
+                        <a href="carrinho.html" class="btn-comprar">Adicionar ao Carrinho</a>
+                    </div>
+                </article>
+
+                <!-- PRODUTO 4 -->
+                <article class="card-produto">
+                    <img src="img/produto4.png" alt="Caderneta Modelo base">
+                    <div class="info-produto">
+                        <h3>Modelo Base</h3>
+                        <p class="descricao-produto">Caderneta minimalista lisa. Perfeita para você customizar do seu próprio jeito.</p>
+                        <p class="preco-produto">R$ 15,99</p>
+                        <a href="carrinho.html" class="btn-comprar">Adicionar ao Carrinho</a>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <section class="footer-coluna">
+                <h2>Anota Aí</h2>
+                <p>Cadernetas personalizadas para estudantes.</p>
+            </section>
+            <nav class="footer-coluna" aria-label="Links do rodapé">
+                <h2>Links</h2>
+                <a href="index.html">Início</a>
+                <a href="produtos.html">Produtos</a>
+                <a href="sobre.html">Sobre nós</a>
+                <a href="missao.html">Missão, Visão e Valores</a>
+                <a href="desenvolvedores.html">Desenvolvedores</a>
+                <a href="contato.html">Contato</a>
+            </nav>
+            <section class="footer-coluna">
+                <h2>Contato</h2>
+                <p>@anotai</p>
+                <p> Bauru - SP</p>
+            </section>
+            <section class="footer-coluna">
+                <h2>Redes sociais</h2>
+                <a href="#" target="_blank"> Instagram</a>
+            </section>
+        </div>
+        <div class="voltar-topo">
+            <a href="#topo">Voltar ao topo </a>
+        </div>
+        <div class="fim">
+            <p>© 2026 Anota Aí. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+    <script src="js/script.js"></script>
 </body>
 </html>
