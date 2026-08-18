@@ -39,5 +39,4 @@ include "model.php";
               <a href='adicionarProduto.php'>
                  Adicionar</center>
               </a>";                    
-        
-?>
+?> 

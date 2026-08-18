@@ -21,6 +21,11 @@ include "model.php";
                 </tr>";
 
         while ( $linha = $select->fetch() ) {
+            if(!empty($linha['imagem']) && file_exists($linha['imagem'])){
+                $tagImagem = "<img src='{$linha['imagem']}' width='80' alt='{$linha['nome']}'>";
+            }else{
+                $tagImagem = "<i>Sem foto</i>";
+            }   
             echo "
                 <tr>
                     <td>{$linha['id_usuario']}</td>
@@ -28,8 +33,7 @@ include "model.php";
                     <td>{$linha['email']}</td>
                     <td>{$linha['senha']}</td>
                     <td>{$linha['telefone']}</td>
-                    <td>{$linha['admin']}</td>
-                    <td>{$linha['imagem']}</td>  
+                    <td>{$tagImagem}</td>  
                     <td><a href=\"alterarUsuario.php?id=".$linha['id_usuario']."\">Edit</a> <a href=\"excluirUsuario.php?id=".$linha['id_usuario']."\">Del</a></td>
                 </tr>";   
         }
