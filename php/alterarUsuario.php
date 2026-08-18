@@ -29,7 +29,6 @@
         $email = $linha['email'];
         $senha = $linha['senha'];
         $telefone = $linha['telefone'];
-        $admin = $linha['admin'];
         $excluido = $linha['excluido'];
         $data_exclusao = $linha['data_exclusao'];
     ?>

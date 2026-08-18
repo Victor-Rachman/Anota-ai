@@ -1,0 +1,296 @@
+/* ============================================================
+   RESPONSIVO.CSS
+   Arquivo único de responsividade, feito para ser chamado
+   DEPOIS do global.css (e depois do css da página, tipo home.css)
+   em todas as páginas do site.
+
+   Ordem recomendada no <head> de cada página:
+
+   <link rel="stylesheet" href="global.css">
+   <link rel="stylesheet" href="home.css">      <!-- ou o css da página -->
+   <link rel="stylesheet" href="responsivo.css"> <!-- sempre por último -->
+   ============================================================ */
+
+
+/* ============================================================
+   TABLET / TELAS MÉDIAS (até 1024px)
+   Ajusta o carrossel pra 2 produtos por vez e dá um respiro
+   no layout antes de chegar no mobile de verdade.
+   ============================================================ */
+@media (max-width: 1024px) {
+
+    .produto {
+        flex: 0 0 calc(50% - 12px);
+    }
+
+    .footer-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .diferenciais-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+/* ============================================================
+   MOBILE (até 768px)
+   Aqui entram as mudanças estruturais: menu vira barra
+   horizontal fixa embaixo, carrossel passa a mostrar 1 produto.
+   ============================================================ */
+@media (max-width: 768px) {
+
+    /* --------- ESTRUTURA GERAL (grid do body) --------- */
+    body {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "header"
+            "main"
+            "footer";
+        /* espaço reservado embaixo pra barra de menu flutuante não
+           cobrir o conteúdo */
+        padding-bottom: 96px;
+    }
+
+    /* no mobile não existe hover expandindo o menu, então
+       a classe menu-expandido não deve mexer em nada */
+    /* --------- MENU: barra flutuante no RODAPÉ com cores da marca --------- */
+    .menu-principal {
+        position: fixed !important;
+        top: auto !important;             /* Garante que desça para o rodapé */
+        bottom: 18px !important;          /* Distância do fundo da tela */
+        left: 16px !important;
+        right: 16px !important;
+        grid-area: unset !important;
+        width: auto !important;
+        height: 62px !important;
+        border: 1px solid rgba(45, 74, 62, 0.15) !important;
+        border-radius: 40px !important;
+        background-color: var(--verde-claro) !important; /* Tom verde da marca */
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15) !important;
+        z-index: 9999 !important;
+    }
+
+    .menu-principal ul {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        padding: 0 10px !important;
+        gap: 4px !important;
+        height: 100% !important;
+    }
+
+    /* Item padrão (inativo): apenas ícone em verde escuro */
+    .menu-principal a {
+        flex: 0 0 auto !important;
+        flex-direction: row !important;
+        justify-content: center !important;
+        align-items: center !important;
+        width: 42px !important;
+        height: 42px !important;
+        padding: 0 !important;
+        gap: 6px !important;
+        border-radius: 21px !important;
+        border: none !important;
+        background-color: transparent !important;
+        color: var(--verde-escuro) !important;
+    }
+
+    .menu-principal a .icone-menu {
+        color: var(--verde-escuro) !important;
+        stroke: var(--verde-escuro) !important;
+    }
+
+    .menu-principal a:hover {
+        background-color: rgba(255, 255, 255, 0.2) !important;
+    }
+
+    /* O texto fica oculto nos itens inativos */
+    .menu-principal .texto-menu {
+        display: none !important;
+        opacity: 1 !important;
+        max-width: none !important;
+        font-size: 0.8rem !important;
+    }
+
+    /* ITEM ATIVO: cápsula ("pill") em verde escuro com texto bege */
+    .menu-principal a.ativo {
+        flex: 0 1 auto !important;
+        width: auto !important;
+        padding: 0 16px !important;
+        height: 42px !important;
+        gap: 8px !important;
+        background-color: var(--verde-escuro) !important; /* Destaque verde escuro */
+        border: none !important;
+        color: var(--bege) !important;
+    }
+
+    .menu-principal a.ativo .icone-menu {
+        color: var(--bege) !important;
+        stroke: var(--bege) !important;
+    }
+
+    .menu-principal a.ativo .texto-menu {
+        display: inline !important;
+        color: var(--bege) !important;
+        font-weight: 600 !important;
+    }
+
+    body.menu-expandido .texto-menu {
+        display: none !important;
+    }
+
+    body.menu-expandido .menu-principal a.ativo .texto-menu {
+        display: inline !important;
+    }
+
+
+    /* --------- HEADER --------- */
+    #topo {
+        flex-wrap: wrap;
+        padding: 10px 4%;
+        gap: 12px;
+    }
+
+    .busca {
+        order: 3;
+        max-width: 100%;
+        flex-basis: 100%;
+    }
+
+    .saudacao {
+        display: none;
+    }
+
+    .link-login {
+        text-align: left;
+    }
+
+
+    /* --------- BANNER --------- */
+    .banner,
+    .slide {
+        min-height: 280px;
+    }
+
+    .slide img {
+        height: 280px;
+    }
+
+    .texto-banner {
+        left: 5%;
+        right: 5%;
+        max-width: none;
+        padding: 18px;
+    }
+
+    .texto-banner h1,
+    .texto-banner h2 {
+        font-size: 1.3rem;
+    }
+
+    .seta-banner {
+        width: 32px;
+        height: 32px;
+    }
+
+
+    /* --------- PRODUTOS: empilhados, um embaixo do outro (sem carrossel) --------- */
+    .carrossel-produtos {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .produtos-viewport {
+        overflow: visible;
+        width: 100%;
+    }
+
+    .produtos-container {
+        flex-direction: column;
+        gap: 16px;
+        /* garante que fique parado, ignorando qualquer transform
+           que o JS do carrossel tenha aplicado no desktop */
+        transform: none !important;
+    }
+
+    .produto {
+        flex: 0 0 auto;
+        width: 100%;
+    }
+
+    /* as setas não fazem sentido numa lista empilhada */
+    .seta-produto {
+        display: none;
+    }
+
+
+    /* --------- GRID DE PRODUTOS (páginas de listagem) --------- */
+    .grid-produtos,
+    .lista-produtos {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 14px;
+    }
+
+
+    /* --------- OUTRAS SEÇÕES DA HOME --------- */
+    .diferenciais-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .video-container {
+        max-width: 100%;
+    }
+
+    .chamada {
+        padding: 40px 6%;
+    }
+
+
+    /* --------- FOOTER --------- */
+    footer {
+        padding: 30px 6% 20px;
+        /* espaço extra pro menu flutuante não cobrir o fim da página */
+        margin-bottom: 96px;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        text-align: center;
+    }
+
+    #btnVoltarTopo {
+        bottom: 100px; /* sobe o botão pra não ficar em cima do menu flutuante */
+        right: 16px;
+        width: 42px;
+        height: 42px;
+    }
+}
+
+
+/* ============================================================
+   CELULARES BEM PEQUENOS (até 480px)
+   Só uns ajustes finos de fonte e espaçamento.
+   ============================================================ */
+@media (max-width: 480px) {
+
+    .logo img {
+        height: 34px;
+    }
+
+    .titulo-secao h2 {
+        font-size: 1.5rem;
+    }
+
+    .produto img {
+        height: 180px;
+    }
+
+    .grid-produtos,
+    .lista-produtos {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    }
+}

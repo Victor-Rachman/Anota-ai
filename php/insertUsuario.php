@@ -1,10 +1,8 @@
-
-
-
 <?php
 
 include "model.php";
     $conn = conecta();
+    $caminhoImagem = salvaUpload($_POST['nome'], "imagens/usuarios", $_FILES, 'imagem');
    $varSQL = "INSERT INTO usuario
 (nome, email, senha, telefone, imagem)
 VALUES
@@ -15,14 +13,12 @@ VALUES
     $insert->bindValue(':senha', $_POST['senha']);
     $insert->bindValue(':telefone', $_POST['telefone']);
 
-    $insert->bindValue(':imagem', ' ');
+    $insert->bindValue(':imagem', $caminhoImagem ?? '');
     
    //Aqui você adiciona a lógica de salvar imagem
     if ( $insert->execute() ) {
-         //salvaUpload($conn->lastInsertId(),"imagens/cursos", 
-         //            $_FILES, 'arquivo');
-    }  
-
-    header("Location: usuarios.php");
+        header("Location: usuarios.php");
+        exit;  
+    } else echo "Erro ao cadastrar usuário !";
 
 ?>
