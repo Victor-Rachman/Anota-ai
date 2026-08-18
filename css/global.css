@@ -188,6 +188,7 @@ footer {
     background-color:var(--rosa-claro);
     border-color: var(--terracotta);
     transform: translateY(-1px);
+
 }
 
 .icone-header {
@@ -245,14 +246,13 @@ footer {
     transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
-
 .menu-principal a:hover,
 .menu-principal a.ativo {
     color: #1B3328;
     background-color: rgba(45, 74, 62, 0.12); 
     border-color: rgba(45, 74, 62, 0.3);    
-}
 
+}
 .menu-principal a:hover .icone-menu,
 .menu-principal a.ativo .icone-menu {
     opacity: 1;

@@ -12,9 +12,7 @@
     <?php
         include "model.php";
 
-        $conn = conecta("pgsql:host=projetoscti.com.br; port=54432; 
-                 dbname=loja5a; 
-                 user=loja5a; password=YtjCSCZAWT5f3N24");
+        $conn = conecta();
 
         $id = (int)$_GET['id']; 
 
@@ -50,18 +48,7 @@
         <input type="password" name="senha" value="<?= $senha ?>"><br><br>
 
         Telefone<br>
-        <input type="text" name="telefone" value="<?= $telefone ?>"><br><br>
-
-        Admin<br>
-        <select name="admin">
-            <option value="false" <?= $admin == false ? 'selected' : '' ?>>
-                Não
-            </option>
-
-            <option value="true" <?= $admin == true ? 'selected' : '' ?>>
-                Sim
-            </option>
-        </select>
+        <input type="text" name="telefone" value="<?= $telefone ?>">
 
         <br><br>
 

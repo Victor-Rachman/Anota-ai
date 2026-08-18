@@ -20,21 +20,6 @@
         Telefone<br>
         <input type="text" name="telefone"><br><br>
 
-        Admin<br>
-        <select name="admin">
-            <option value="false">Não</option>
-            <option value="true">Sim</option>
-        </select><br><br>
-
-        Excluído<br>
-        <select name="excluido">
-            <option value="false">Não</option>
-            <option value="true">Sim</option>
-        </select><br><br>
-
-        Data de exclusão<br>
-        <input type="date" name="data_exclusao"><br><br>
-
         <input type="submit" value="Salvar">
 
     </form>

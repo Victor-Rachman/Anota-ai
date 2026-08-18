@@ -1,3 +1,4 @@
+
 document.addEventListener("DOMContentLoaded", function() {
     const produtosContainer = document.getElementById("produtos");
     
@@ -84,3 +85,4 @@ document.addEventListener("DOMContentLoaded", function() {
             document.body.classList.remove('menu-expandido');
         });
     }
+
