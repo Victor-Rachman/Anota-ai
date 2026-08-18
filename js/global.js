@@ -1,9 +1,7 @@
-
+// produtos de todas as páginas 
+//carrossel
 document.addEventListener("DOMContentLoaded", function() {
     const produtosContainer = document.getElementById("produtos");
-    
-    // Agora o JS procura os botões pela classe e pelo texto acessível (aria-label), 
-    // assim não depende de IDs novos no HTML.
     const btnVoltar = document.querySelector(".seta-produto[aria-label='Produtos anteriores']");
     const btnAvancar = document.querySelector(".seta-produto[aria-label='Próximos produtos']");
 
@@ -48,7 +46,6 @@ document.addEventListener("DOMContentLoaded", function() {
         }, 420);
     }
 
-    // Só adiciona os cliques se ele realmente encontrou os botões na tela
     if (btnAvancar && btnVoltar) {
         btnAvancar.addEventListener("click", avancarProduto);
         btnVoltar.addEventListener("click", voltarProduto);
@@ -56,16 +53,14 @@ document.addEventListener("DOMContentLoaded", function() {
         console.error("Os botões do carrossel não foram encontrados pelo JavaScript.");
     }
 });
+
+// botao topo
     const btnTopo = document.getElementById("btnVoltarTopo");
 
-    // "Ouve" toda vez que o usuário rolar a página
     window.addEventListener("scroll", function() {
-        
-        // Se a rolagem passar de 300 pixels para baixo, adiciona a classe "mostrar"
         if (window.scrollY > 300) {
             btnTopo.classList.add("mostrar");
         } else {
-            // Se voltou para o topo (menos de 300px), remove a classe
             btnTopo.classList.remove("mostrar");
         }
         
@@ -73,7 +68,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
 
 
-
+// menu
     const menuPrincipal = document.querySelector('.menu-principal');
 
     if (menuPrincipal) {
