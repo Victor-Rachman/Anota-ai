@@ -94,12 +94,12 @@
         border-radius: 21px !important;
         border: none !important;
         background-color: transparent !important;
-        color: var(--verde-escuro) !important;
+        color: var(--texto-escuro) !important;
     }
 
     .menu-principal a .icone-menu {
-        color: var(--verde-escuro) !important;
-        stroke: var(--verde-escuro) !important;
+        color: var(--texto-escuro) !important;
+        stroke: var(--texto-escuro) !important;
     }
 
     .menu-principal a:hover {
