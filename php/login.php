@@ -4,30 +4,12 @@ session_start();
 include 'model.php';
 $mensagem = '';
 
-  if(isset($_COOKIE['lembrar_usuario']))
+
+ if(!empty($_POST))
   {
-
-    $id_usuario = $_COOKIE['lembrar_usuario'];
-
-    $conn = conecta();
-    $sql = "SELECT * FROM usuario WHERE id = :id";
-    $select = $conn->prepare($sql);
-    $select->bindParam(':id', $id_usuario);
-    $select->execute();
-
-    $usuario = $select->fetch();
-
-    if ($usuario) {
-        $_SESSION['usuario_nome'] = $usuario['nome'];
-        $mensagem = "Bem-vindo de volta, " . $usuario['nome'] . "!";
-    }
-  }
-
-  if(!empty($_POST))
-  {
+    session_unset();
     $email = $_POST['email'];
     $password = $_POST['password'];
-    $lembrar = isset($_POST['lembrar']);
 
     $conn = conecta();
 
@@ -43,10 +25,26 @@ $mensagem = '';
       $mensagem = 'Dados inválidos';
     else
     {
+      $_SESSION['id'] = $usuario['id_usuario'];
       $_SESSION['usuario_nome'] = $usuario['nome'];
+      $_SESSION['logado'] = true;
       $mensagem = "Bem-vindo de volta, " . $usuario['nome'] . "!";
-      if($lembrar)
-        setcookie("lembrar_usuario", $usuario['id'], time() + (30*24*60*60), "/");
+    }
+  }else if(isset($_SESSION['logado']))
+  {
+    $conn = conecta();
+    $sql = "SELECT * FROM usuario WHERE id_usuario = :id";
+    $select = $conn->prepare($sql);
+    $select->bindParam(':id', $id_usuario);
+    $select->execute();
+
+    $usuario = $select->fetch();
+
+    if ($usuario) {
+        $_SESSION['id'] = $usuario['id_usuario'];
+        $_SESSION['usuario_nome'] = $usuario['nome'];
+        $_SESSION['logado'] = true;
+        $mensagem = "Bem-vindo de volta, " . $usuario['nome'] . "!";
     }
   }
 
@@ -263,10 +261,6 @@ $mensagem = '';
           </div>
 
           <div class="form-opcoes">
-            <label class="lembrar-me">
-              <input type="checkbox" name="lembrar" value="1" />
-              <span>Lembrar de mim</span>
-            </label>
             <a href="#" class="esqueci-senha">Esqueceu a senha?</a>
           </div>
 
