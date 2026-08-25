@@ -40,7 +40,7 @@ $mensagem = '';
     $usuario = $select->fetch();
 
     if($usuario == null)
-      $mensagem = 'Usuário não encontrado';
+      $mensagem = 'Dados inválidos';
     else
     {
       $_SESSION['usuario_nome'] = $usuario['nome'];
@@ -272,6 +272,7 @@ $mensagem = '';
 
           <button type="submit" class="btn-entrar">Entrar</button>
         </form>
+        
        <?php echo $mensagem; ?>
 
         <div class="login-rodape">
