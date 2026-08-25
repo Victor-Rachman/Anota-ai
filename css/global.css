@@ -188,6 +188,7 @@ footer {
 .btn-icone-header:hover {
     background-color:var(--rosa-claro);
     border-color: var(--terracotta);
+    color: var(--terracotta);
     transform: translateY(-1px);
 
 }
