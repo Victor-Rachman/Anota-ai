@@ -22,7 +22,6 @@
 
         Foto de Perfil<br>
         <input type="file" name="imagem"><br><br>
-
         <input type="submit" value="Salvar">
 
     </form>
