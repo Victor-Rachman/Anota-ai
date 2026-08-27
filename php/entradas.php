@@ -29,12 +29,12 @@ while ($linha = $select->fetch()) {
     echo "
         <tr>
             <td>{$linha['id_entrada']}</td>
-            <td>{$linha['id_produto']}</td>
+            <td>{$linha['fk_produto']}</td>
             <td>{$linha['quantidade']}</td>
             <td>R$ " . number_format($linha['custo_unitario'], 2, ',', '.') . "</td>
             <td>" . htmlspecialchars($linha['obs'] ?? '') . "</td>
             <td>" . date('d/m/Y', strtotime($linha['data_entrada'])) . "</td>
-            <td><a href=\"alterarProduto.php?id=".$linha['id_entrada']."\">Edit</a> <a href=\"excluirProduto.php?id=".$linha['id_entrada']."\">Del</a></td>
+            <td><a href=\"alterarEntradas.php?id=".$linha['id_entrada']."\">Edit</a> <a href=\"excluirEntradas.php?id=".$linha['id_entrada']."\">Del</a></td>
         </tr>";
 }
 

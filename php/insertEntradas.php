@@ -23,7 +23,7 @@ $varSQL = "INSERT INTO entrada
 $insert = $conn->prepare($varSQL);
 
 
-$insert->bindValue(':fk_produto', $_POST['id_produto']);
+$insert->bindValue(':fk_produto', $_POST['fk_produto']);
 $insert->bindValue(':obs', $_POST['obs']);
 $insert->bindValue(':quantidade', $_POST['quantidade']);
 $insert->bindValue(':custo_unitario', $_POST['custo_unitario']);
