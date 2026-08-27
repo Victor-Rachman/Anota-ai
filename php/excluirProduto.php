@@ -8,4 +8,5 @@
     $delete->execute();
 
     header("Location: produtos.php");    
+    exit;
 ?>

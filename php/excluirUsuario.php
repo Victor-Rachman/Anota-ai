@@ -7,5 +7,6 @@
     $delete->bindParam(':id', $id);
     $delete->execute();
 
-    header("Location: usuarios.php");    
+    header("Location: usuarios.php");   
+    exit; 
 ?>

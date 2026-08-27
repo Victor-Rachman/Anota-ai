@@ -2,38 +2,46 @@
 
 include "model.php";
 
-    $conn = conecta();
-    if(!$conn){
-        echo "Erro na conexão";
-    }
-    $varSQL = " SELECT * FROM entrada";
-    $select = $conn->query($varSQL);
+$conn = conecta();
 
-    echo "<table border='1'>
-            <tr>
-                <td>Id</td>
-                <td>Produto</td>
-                <td>Quantidade</td>
-                <td>Custo Unitário</td>                    
-                <td>Data Entrada</td>
-            </tr>";
 
-    while ( $linha = $select->fetch() ) {
-        echo "
-            <tr>
-                <td>{$linha['id_entrada']}</td>
-                <td>{$linha['id_produto']}</td>
-                <td>{$linha['quantidade']}</td>
-                <td>{$linha['custo_unitario']}</td>
-                <td>{$linha['data_entrada']}</td>
-            </tr>";
-    }
+if (!$conn) {
+    die("Erro na conexão com o banco de dados.");
+}
 
-    echo "</table>
-          <a href='adicionarEntradas.php'>
-             Adicionar</center>
-          </a>";
-        
+$varSQL = "SELECT * FROM entrada";
+$select = $conn->query($varSQL);
 
+
+echo "<table border='1'>
+        <tr>
+            <td>Id</td>
+            <td>Produto</td>
+            <td>Quantidade</td>
+            <td>Custo Unitário</td> 
+            <td>Observação</td>                    
+            <td>Data Entrada</td>
+            <td></td>
+        </tr>";
+
+
+while ($linha = $select->fetch()) {
+    echo "
+        <tr>
+            <td>{$linha['id_entrada']}</td>
+            <td>{$linha['id_produto']}</td>
+            <td>{$linha['quantidade']}</td>
+            <td>R$ " . number_format($linha['custo_unitario'], 2, ',', '.') . "</td>
+            <td>" . htmlspecialchars($linha['obs'] ?? '') . "</td>
+            <td>" . date('d/m/Y', strtotime($linha['data_entrada'])) . "</td>
+            <td><a href=\"alterarProduto.php?id=".$linha['id_entrada']."\">Edit</a> <a href=\"excluirProduto.php?id=".$linha['id_entrada']."\">Del</a></td>
+        </tr>";
+}
+
+echo "</table>
+      <br>
+      <a href='adicionarEntradas.php'>
+         Adicionar
+      </a>";
 
 ?>
