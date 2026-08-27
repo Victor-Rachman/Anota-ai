@@ -1,6 +1,7 @@
 
 <?php
-    include "model.php";
+    include "../model.php";
+    
     $conn = conecta();
 
     $varSQL = "update usuario set nome = :nome, email = :email,

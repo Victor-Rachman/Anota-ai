@@ -1,5 +1,5 @@
 <?php
-    include "model.php";
+    include "../model.php";
     $conn = conecta();
 
     $imagemAtual = $_POST['imagem_atual'] ?? 'sem foto'; //pega a imagem atual do produto

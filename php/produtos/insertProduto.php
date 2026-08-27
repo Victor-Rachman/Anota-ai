@@ -1,6 +1,6 @@
 <?php
 
-include "model.php";
+include "../model.php";
 
 if (empty($_POST)) {
     header("Location: entradas.php");

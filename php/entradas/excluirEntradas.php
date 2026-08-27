@@ -1,12 +1,12 @@
 <?php
-    include ("model.php");
+    include "../model.php";
     $conn = conecta();
     $id = (int)$_GET['id'];
-    $varSQL = "UPDATE produto SET excluido = true, data_exclusao = NOW() WHERE id_produto = :id";
+    $varSQL = "DELETE FROM entrada WHERE id_entrada = :id ";
     $delete = $conn->prepare($varSQL);
     $delete->bindValue(':id', $id, PDO::PARAM_INT);
     $delete->execute();
 
-    header("Location: produtos.php");    
+    header("Location: entradas.php");
     exit;
 ?>

@@ -1,5 +1,5 @@
 <?php
-    include ("model.php");
+    include "../model.php";
     $conn = conecta();
     $id = (int)$_GET['id'];
     $varSQL ="UPDATE usuario SET excluido = true, data_exclusao = NOW() WHERE id_usuario = :id";
