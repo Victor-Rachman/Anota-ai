@@ -1,0 +1,299 @@
+/* main */
+main {
+    grid-area: main;
+    width: 100%;
+    max-width: 100%;
+    padding: 30px 4%;
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+.grid-produtos,
+.lista-produtos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 24px;
+    width: 100%;
+}
+
+.titulo-secao {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.titulo-secao h2 {
+    margin-bottom: 10px;
+    font-family: var(--fonte-titulo);
+    font-size: 2rem;
+    color: var(--verde-escuro);
+}
+
+/* banner do cmç*/
+.banner {
+    width: 100%;
+    min-height: 400px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--verde-claro);
+    background-color: var(--rosa-claro); 
+}
+
+.slide {
+    width: 100%;
+    min-height: 400px;
+    position: relative;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.slide.ativo {
+    display: flex;
+}
+
+.slide img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    opacity: 0.8; 
+}
+
+.texto-banner {
+    position: absolute;
+    left: 8%;
+    max-width: 400px;
+    background-color: rgba(255, 255, 255, 0.85); 
+    padding: 30px;
+    border-radius: 8px;
+}
+
+.texto-banner h1,
+.texto-banner h2 {
+    margin-bottom: 15px;
+    font-family: var(--fonte-titulo);
+    color: var(--texto-escuro);
+}
+
+.texto-banner p {
+    margin-bottom: 15px;
+}
+
+.texto-banner a {
+    display: inline-block;
+    background-color: var(--terracotta);
+    color: var(--branco);
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 4px;
+    margin-top: 10px;
+}
+
+.seta-banner {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 10px;
+    cursor: pointer;
+    background-color: var(--branco);
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.seta-banner.anterior { 
+    left: 20px; 
+}
+.seta-banner.proximo { 
+    right: 20px; 
+}
+
+/* produtos */
+.produtos {
+    padding: 60px 4%;
+    background-color: var(--bege);
+}
+
+.produtos .titulo-secao {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.produtos .titulo-secao h2 {
+    font-size: 2rem;
+    color: #2D4A3E;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.produtos .titulo-secao p {
+    font-size: 0.95rem;
+    color: rgba(45, 74, 62, 0.7);
+}
+
+/* carrossel */
+.carrossel-produtos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.produtos-viewport {
+    overflow: hidden;
+    width: 100%;
+}
+
+.produtos-container {
+    display: flex;
+    gap: 24px;
+    transition: transform 0.4s ease-in-out;
+}
+
+/* CARD DE PRODUTO REFINADO */
+.produto {
+    flex: 0 0 calc(33.333% - 16px); 
+    background:var(--branco);
+    border-radius: 16px;
+    border: 1px solid rgba(45, 74, 62, 0.12);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    box-sizing: border-box;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.produto:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(45, 74, 62, 0.1);
+}
+
+.produto img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    background-color: rgba(45, 74, 62, 0.04);
+}
+
+.produto h3 {
+    font-size: 1.15rem;
+    color: #2D4A3E;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.produto p {
+    font-size: 0.85rem;
+    color: rgba(0, 0, 0, 0.6);
+    line-height: 1.4;
+    margin-bottom: 20px;
+    flex-grow: 1; 
+}
+
+.produto a {
+    width: 100%;
+    padding: 10px 0;
+    border: 1px solid rgba(193, 119, 93, 0.4);
+    border-radius: 25px;
+    color: var(--terracotta, #C1775D);
+    background: transparent;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.produto a:hover {
+    background-color: var(--terracotta, #C1775D);
+    color: #ffffff;
+}
+
+/* SETAS DO CARROSSEL DELICADAS */
+.seta-produto {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(45, 74, 62, 0.2);
+    background: #ffffff;
+    color: #2D4A3E;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.seta-produto:hover {
+    background-color: #2D4A3E;
+    color: #ffffff;
+    border-color: #2D4A3E;
+}
+/* outros */
+.diferenciais {
+    width: 100%;
+    padding: 60px 5%;
+    border-bottom: 1px solid var(--verde-claro);
+}
+
+.diferenciais-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.video {
+    width: 100%;
+    padding: 60px 5%;
+    border-bottom: 1px solid var(--verde-claro);
+}
+
+.video-container {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    aspect-ratio: 16 / 9;
+}
+
+.video-container iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.chamada {
+    width: 100%;
+    padding: 60px 5%;
+    text-align: center;
+    border-bottom: 1px solid var(--verde-claro);
+    background-color: var(--azul); 
+    color: var(--texto-escuro);
+}
+
+.chamada h2 {
+    font-family: var(--fonte-titulo);
+    margin-bottom: 15px;
+}
+
+.chamada p {
+    margin-bottom: 15px;
+}
+
+.chamada a {
+    display: inline-block;
+    background-color: var(--branco);
+    color: var(--texto-escuro);
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: bold;
+}

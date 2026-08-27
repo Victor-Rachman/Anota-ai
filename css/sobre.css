@@ -1,0 +1,207 @@
+/* ========================================
+   PÁGINA SOBRE NÓS
+======================================== */
+
+.pagina-sobre {
+    width: 100%;
+}
+
+
+/* ========================================
+   APRESENTAÇÃO
+======================================== */
+
+.sobre-apresentacao {
+    min-height: 380px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 80px 10%;
+}
+
+.sobre-apresentacao-conteudo {
+    max-width: 850px;
+}
+
+.sobre-etiqueta {
+    font-size: 0.85rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+
+    margin-bottom: 15px;
+}
+
+.sobre-apresentacao h1 {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 1.1;
+
+    margin-bottom: 25px;
+}
+
+.texto-introducao {
+    max-width: 700px;
+
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+
+/* ========================================
+   SEÇÕES DE TEXTO E IMAGEM
+======================================== */
+
+.sobre-secao {
+    width: min(1200px, 90%);
+
+    margin: 0 auto;
+    padding: 80px 0;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    gap: 70px;
+
+    align-items: center;
+}
+
+.sobre-texto h2 {
+    font-size: clamp(2rem, 3vw, 3rem);
+
+    margin-bottom: 25px;
+}
+
+.sobre-texto p {
+    line-height: 1.8;
+
+    margin-bottom: 18px;
+}
+
+
+/* ========================================
+   IMAGENS
+======================================== */
+
+.sobre-imagem {
+    width: 100%;
+}
+
+.sobre-imagem img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+
+    border-radius: 12px;
+}
+
+
+
+
+/* ========================================
+   FRASE DE DESTAQUE
+======================================== */
+
+.sobre-destaque {
+    padding: 100px 10%;
+
+    text-align: center;
+}
+
+.sobre-destaque p {
+    max-width: 900px;
+
+    margin: 0 auto 20px;
+
+    font-size: clamp(2rem, 4vw, 3.5rem);
+
+    font-style: italic;
+    line-height: 1.3;
+}
+
+
+/* ========================================
+   CHAMADA FINAL
+======================================== */
+
+.chamada-sobre {
+    padding: 90px 10%;
+
+    text-align: center;
+}
+
+.chamada-sobre h2 {
+    font-size: clamp(2rem, 3vw, 3rem);
+
+    margin-bottom: 15px;
+}
+
+.chamada-sobre p {
+    margin-bottom: 30px;
+}
+
+.chamada-sobre a {
+    display: inline-block;
+
+    padding: 14px 28px;
+
+    border-radius: 8px;
+
+    text-decoration: none;
+}
+
+
+/* ========================================
+   RESPONSIVIDADE
+======================================== */
+
+@media (max-width: 768px) {
+
+    .sobre-apresentacao {
+        min-height: auto;
+
+        padding: 60px 8%;
+    }
+
+
+    .sobre-secao {
+        grid-template-columns: 1fr;
+
+        gap: 40px;
+
+        padding: 60px 0;
+    }
+
+
+    .nossa-historia .historia-imagem {
+        order: 2;
+    }
+
+
+    .nossa-historia .sobre-texto {
+        order: 1;
+    }
+
+
+    .o-que-fazemos {
+        padding: 60px 8%;
+    }
+
+
+    .cards-sobre {
+        grid-template-columns: 1fr;
+    }
+
+
+    .sobre-destaque {
+        padding: 70px 8%;
+    }
+
+
+    .chamada-sobre {
+        padding: 70px 8%;
+    }
+
+}

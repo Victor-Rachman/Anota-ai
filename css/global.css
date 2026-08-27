@@ -22,6 +22,7 @@ html {
   --verde-escuro: #6E775C;
   --texto-escuro: #2C2C2C; 
   --branco: #FFFFFF;
+  --azul-claro: #DCE4EC;
   
   /* Fontes */
   --fonte-texto: 'Montserrat', sans-serif;
@@ -187,6 +188,7 @@ footer {
 .btn-icone-header:hover {
     background-color:var(--rosa-claro);
     border-color: var(--terracotta);
+    color: var(--terracotta);
     transform: translateY(-1px);
 
 }
@@ -226,7 +228,7 @@ footer {
     gap: 14px;
     padding: 10px 14px;
     text-decoration: none;
-    color: var(--verde-escuro);
+    color: var(--texto-escuro);
     font-size: 0.95rem;
     font-weight: 500;
     letter-spacing: 0.3px;

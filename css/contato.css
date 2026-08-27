@@ -1,0 +1,188 @@
+/* ========================================
+   PÁGINA DE CONTATO
+======================================== */
+
+.pagina-contato {
+    width: 100%;
+}
+
+
+/* ========================================
+   APRESENTAÇÃO
+======================================== */
+
+.contato-apresentacao {
+    min-height: 350px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 80px 10%;
+}
+
+.contato-apresentacao-conteudo {
+    max-width: 850px;
+}
+
+.contato-etiqueta {
+    font-size: 0.85rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+
+    margin-bottom: 15px;
+}
+
+.contato-apresentacao h1 {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 1.1;
+
+    margin-bottom: 25px;
+}
+
+.texto-introducao {
+    max-width: 700px;
+
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+
+/* ========================================
+   CARDS DE CONTATO
+======================================== */
+
+.informacoes-contato {
+    width: min(1200px, 90%);
+
+    margin: 0 auto;
+    padding: 50px 0 100px;
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 25px;
+}
+
+.card-contato {
+    padding: 40px 30px;
+
+    border-radius: 12px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.icone-contato {
+    width: 55px;
+    height: 55px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 25px;
+}
+
+.icone-contato svg {
+    width: 32px;
+    height: 32px;
+}
+
+.card-contato h2 {
+    font-size: 1.5rem;
+
+    margin-bottom: 15px;
+}
+
+.card-contato p {
+    line-height: 1.7;
+
+    margin-bottom: 20px;
+}
+
+.card-contato a {
+    text-decoration: none;
+
+    margin-bottom: 8px;
+
+    font-weight: bold;
+}
+
+
+/* ========================================
+   MENSAGEM FINAL
+======================================== */
+
+.contato-chamada {
+    padding: 100px 10%;
+
+    text-align: center;
+}
+
+.contato-chamada > div {
+    max-width: 800px;
+
+    margin: 0 auto;
+}
+
+.contato-chamada h2 {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+
+    line-height: 1.2;
+
+    margin-bottom: 25px;
+}
+
+.contato-chamada p:not(.contato-etiqueta) {
+    line-height: 1.8;
+
+    font-size: 1.05rem;
+}
+
+.icone-email {
+    color: #ea4335;
+}
+
+.icone-telefone {
+    color: #34a853;
+}
+
+.icone-instagram {
+    color: #e1306c;
+}
+
+
+/* ========================================
+   RESPONSIVIDADE
+======================================== */
+
+@media (max-width: 900px) {
+
+    .informacoes-contato {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .contato-apresentacao {
+        min-height: auto;
+
+        padding: 60px 8%;
+    }
+
+    .informacoes-contato {
+        width: 84%;
+
+        padding-bottom: 70px;
+    }
+
+    .contato-chamada {
+        padding: 70px 8%;
+    }
+
+}
