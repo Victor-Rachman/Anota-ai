@@ -8,7 +8,7 @@
 </head>
 
 <body>
-    <?php include "header.php"?>
+    <?php include "_header.php"?>
     <main>
         <section class="banner" aria-label="Destaques da Anota Aí">
             <div class="slide ativo">
@@ -106,36 +106,6 @@
             <a href="produtos.html">Ver todos os produtos</a>
         </section>
     </main>
-    <footer>
-        <div class="footer-container">
-            <section class="footer-coluna">
-                <h2>Anota Aí</h2>
-                <p>Cadernetas personalizadas para estudantes.</p>
-            </section>
-            <nav class="footer-coluna" aria-label="Links do rodapé">
-                <h2>Links</h2>
-                <a href="index.html">Início</a>
-                <a href="produtos.html">Produtos</a>
-                <a href="sobre.html">Sobre nós</a>
-                <a href="missao.html">Missão, Visão e Valores</a>
-                <a href="desenvolvedores.html">Desenvolvedores</a>
-                <a href="contato.html">Contato</a>
-            </nav>
-            <section class="footer-coluna">
-                <h2>Contato</h2>
-                <p>@anotai</p>
-                <p> Bauru - SP</p>
-            </section>
-            <section class="footer-coluna">
-                <h2>Redes sociais</h2>
-                <a href="#" target="_blank"> Instagram</a>
-            </section>
-        </div>
-        <a href="#topo" id="btnVoltarTopo" aria-label="Voltar ao topo ">↑</a>
-<div class="fim">
-            <p>© 2026 Anota Aí. Todos os direitos reservados.</p>
-        </div>
-    </footer>
-    <script src="js/global.js"></script>
+    <?php include "_header.php"?>
 </body>
 </html>
