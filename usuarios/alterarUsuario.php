@@ -69,7 +69,4 @@
     </form>
 
     <?php include "_rodape.php"?>
-</body>
-
-</html>
 

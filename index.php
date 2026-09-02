@@ -1,12 +1,9 @@
 
 <?php include "_header.php"?>
-<head>
-    <link rel=" stylesheet" href="css/home.css">
+
+    <link rel="stylesheet" href="css/home.css">
     <link rel="stylesheet" href="css/responsividade.css">
     <link rel="icon" href="img/logo-oficial.jpg" type="image/jpeg">
-</head>
-
-<body>
     <main>
         <section class="banner" aria-label="Destaques da Anota Aí">
             <div class="slide ativo">
@@ -104,6 +101,4 @@
             <a href="produtos.html">Ver todos os produtos</a>
         </section>
     </main>
-    <?php include "_header.php"?>
-</body>
-</html>
+    <?php include "_rodape.php"?>

@@ -1,11 +1,5 @@
 
 <?php include "_header.php"?>
-<head>
-    <meta charset="UTF-8">
-    <title>Alterar Entrada</title>
-</head>
-
-<body>
 
     <?php
         include "../model.php";
@@ -66,6 +60,5 @@
 
     </form>
 
-</body>
 
-</html>
+<?php include "_rodape.php"?>

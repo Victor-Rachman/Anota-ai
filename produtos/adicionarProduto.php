@@ -1,5 +1,4 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
+
 
 <?php include "_header.php"?>
 
@@ -24,5 +23,3 @@
     </form>
 
     <?php include "_rodape.php"?>
-</body>
-</html>

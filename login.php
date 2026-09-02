@@ -50,14 +50,8 @@ $mensagem = '';
 
 ?>
 
-<!doctype html>
-<html lang="pt-BR">
-  <head>
-    <link rel="stylesheet" href="css/login.css" />
-  </head>
-  <body>
-    <?php include "_header.php"?>
-
+<?php include "_header.php"?>
+  <link rel="stylesheet" href="css/login.css" />
     <!-- CONTEÚDO PRINCIPAL (LOGIN) -->
     <main>
       <div class="login-card">
@@ -99,6 +93,3 @@ $mensagem = '';
 
     <?php include "_rodape.php"?>
 
-
-  </body>
-</html>

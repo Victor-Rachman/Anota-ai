@@ -39,6 +39,8 @@
         <p>© 2026 Anota Aí. Todos os direitos reservados.</p>
     </div>
 </footer>
+</body>
+</html>
 
 <?php
 //Dalastti trabalhou muito!

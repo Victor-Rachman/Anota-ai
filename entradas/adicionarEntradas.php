@@ -10,12 +10,7 @@ if (!$conn) {
 
 <?php include "_header.php"?>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cadastro Entradas</title>
-</head>
-<body>
+
     
     <form action="insertEntradas.php" method="post">
 
@@ -46,5 +41,3 @@ if (!$conn) {
         <input type="submit" value="Salvar">
     </form>
     <?php include "_rodape.php"?>
-</body>
-</html>
