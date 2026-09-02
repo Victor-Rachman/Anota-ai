@@ -1,6 +1,5 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
 
+<?php include "_header.php"?>
 <head>
     <meta charset="UTF-8">
     <title>Alterar Entrada</title>

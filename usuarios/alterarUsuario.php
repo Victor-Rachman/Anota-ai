@@ -1,6 +1,4 @@
 
-<!DOCTYPE html>
-<html lang="pt-BR">
 
 <?php include "_header.php"?>
 

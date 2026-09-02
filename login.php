@@ -94,9 +94,11 @@ $mensagem = '';
       </div>
     </main>
 
-    <?php include "_rodape.php"?>
-
     <!-- BOTÃO FLUTUANTE -->
     <a href="#topo" id="btnVoltarTopo">↑</a>
+
+    <?php include "_rodape.php"?>
+
+
   </body>
 </html>

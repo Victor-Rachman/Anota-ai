@@ -1,3 +1,5 @@
+<?php include "_header.php"?>
+
 <?php
 
 include "../model.php";
@@ -45,3 +47,5 @@ echo "</table>
       </a>";
 
 ?>
+
+<?php include "_rodape.php"?>

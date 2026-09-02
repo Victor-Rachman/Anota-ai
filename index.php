@@ -1,6 +1,5 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
 
+<?php include "_header.php"?>
 <head>
     <link rel=" stylesheet" href="css/home.css">
     <link rel="stylesheet" href="css/responsividade.css">
@@ -8,7 +7,6 @@
 </head>
 
 <body>
-    <?php include "_header.php"?>
     <main>
         <section class="banner" aria-label="Destaques da Anota Aí">
             <div class="slide ativo">

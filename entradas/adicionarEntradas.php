@@ -7,8 +7,9 @@ if (!$conn) {
     die("Erro na conexão com o banco de dados.");
 }
 ?>
-<!DOCTYPE html>
-<html lang="pt-br">
+
+<?php include "_header.php"?>
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -44,6 +45,6 @@ if (!$conn) {
 
         <input type="submit" value="Salvar">
     </form>
-
+    <?php include "_rodape.php"?>
 </body>
 </html>
