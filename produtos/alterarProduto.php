@@ -1,10 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 
-<head>
-    <meta charset="UTF-8">
-    <title>Alterar Produto</title>
-</head>
+<?php include "_header.php"?>
 
 <body>
 
@@ -79,7 +76,7 @@
         <input type="submit" value="Salvar">
 
     </form>
-
+    <?php include "_rodape.php"?>
 </body>
 
 </html>

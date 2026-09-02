@@ -1,3 +1,5 @@
+<?php include "_header.php"?>
+
 <?php
 
 include "../model.php";
@@ -40,3 +42,5 @@ include "../model.php";
                  Adicionar</center>
               </a>";                    
 ?> 
+
+<?php include "_rodape.php"?>

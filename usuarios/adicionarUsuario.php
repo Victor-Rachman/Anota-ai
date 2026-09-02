@@ -1,9 +1,8 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <title>Cadastro de Usuário</title>
-</head>
+
+<?php include "_header.php"?>
+
 <body>
 
     <form action="insertUsuario.php" method="post" enctype="multipart/form-data">
@@ -25,6 +24,6 @@
         <input type="submit" value="Salvar">
 
     </form>
-
+    <?php include "_rodape.php"?>
 </body>
 </html>

@@ -2,10 +2,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 
-<head>
-    <meta charset="UTF-8">
-    <title>Alterar Usuário</title>
-</head>
+<?php include "_header.php"?>
 
 <body>
 
@@ -73,6 +70,7 @@
 
     </form>
 
+    <?php include "_rodape.php"?>
 </body>
 
 </html>

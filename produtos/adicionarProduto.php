@@ -1,9 +1,8 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <title>Cadastro de Produto</title>
-</head>
+
+<?php include "_header.php"?>
+
 <body>
 
     <form action="insertProduto.php" method="post" enctype="multipart/form-data">
@@ -24,5 +23,6 @@
 
     </form>
 
+    <?php include "_rodape.php"?>
 </body>
 </html>
