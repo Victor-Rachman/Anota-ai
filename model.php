@@ -244,6 +244,28 @@
    salva e retorna o nome criado
    versao 2 de 16/8/2026
   */
+    function salvaUpload($nomeProduto, $pasta, $paramFiles, $paramCampo)
+    {   
+     // ISSET verifica se a variavel existe !!  
+     //var_dump($paramFiles); 
+     if ( isset( $paramFiles[$paramCampo]) && $paramFiles[$paramCampo]['error']=== UPLOAD_ERR_OK ) {
+
+            if(!is_dir($pasta)) {
+                mkdir($pasta, 0775, true);
+            }
+            // obtem a extensão do arquivo
+            $ext = pathinfo($paramFiles[$paramCampo]['name'],
+                   PATHINFO_EXTENSION);
+            $caminhoCompleto = "$pasta/$nomeProduto.$ext";
+            
+            if(move_uploaded_file($paramFiles[$paramCampo]['tmp_name'], $caminhoCompleto)) {
+                echo "Arquivo enviado com sucesso!";
+             return $caminhoCompleto;
+            }
+        }
+        return null;
+    }
+
   function salvaUpload2($paramFiles,$paramCampo)
   {   
     // obtem a extensão do arquivo
