@@ -50,7 +50,7 @@ $mensagem = '';
 
 ?>
 
-<?php include "_header.php"?>
+<?php include "_header.php"; ?>
   <link rel="stylesheet" href="css/login.css" />
     <!-- CONTEÚDO PRINCIPAL (LOGIN) -->
     <main>
@@ -91,5 +91,5 @@ $mensagem = '';
     <!-- BOTÃO FLUTUANTE -->
     <a href="#topo" id="btnVoltarTopo">↑</a>
 
-    <?php include "_rodape.php"?>
+    <?php include "_rodape.php"; ?>
 
