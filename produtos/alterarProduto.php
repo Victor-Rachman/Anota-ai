@@ -1,10 +1,10 @@
+<?php 
+include "../model.php";
+include "../_header.php";
+?>
 
-<?php include "_header.php"?>
-
-<body>
-
+    <main>
     <?php
-        include "../model.php";
 
         $conn = conecta();
 
@@ -74,4 +74,6 @@
         <input type="submit" value="Salvar">
 
     </form>
-    <?php include "_rodape.php"?>
+    <main>
+
+<?php include "../_rodape.php";?>

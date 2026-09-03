@@ -1,9 +1,9 @@
+<?php 
+include "../model.php";
+include "../_header.php";
+?>
 
-
-<?php include "_header.php"?>
-
-<body>
-
+<main>
     <form action="insertProduto.php" method="post" enctype="multipart/form-data">
 
         Nome<br>
@@ -21,5 +21,5 @@
         <input type="submit" value="Salvar">
 
     </form>
-
-    <?php include "_rodape.php"?>
+    <main>
+<?php include "../_rodape.php";?>

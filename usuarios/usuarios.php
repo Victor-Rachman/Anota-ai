@@ -1,8 +1,10 @@
-<?php include "_header.php"?>
-
-<?php
-
+<?php 
 include "../model.php";
+include "../_header.php";
+?>
+
+    <main>
+    <?php
  
         $conn = conecta();  
 
@@ -45,6 +47,6 @@ include "../model.php";
                  Adicionar</center>
               </a>";                    
         
-?>
-
-<?php include "_rodape.php"?>
+    ?>
+    </main>
+<?php include "../_rodape.php";?>

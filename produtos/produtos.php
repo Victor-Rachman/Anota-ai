@@ -1,9 +1,11 @@
-<?php include "_header.php"?>
-
-<?php
-
+<?php 
 include "../model.php";
- 
+include "../_header.php";
+?>
+
+    <main>
+    <?php
+
         $conn = conecta(); 
 
         $varSQL = " SELECT * FROM produto WHERE excluido = false";
@@ -41,6 +43,6 @@ include "../model.php";
               <a href='adicionarProduto.php'>
                  Adicionar</center>
               </a>";                    
-?> 
-
-<?php include "_rodape.php"?>
+    ?> 
+<main>
+<?php include "../_rodape.php";?>

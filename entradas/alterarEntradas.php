@@ -1,9 +1,10 @@
+<?php 
+include "../model.php";
+include "../_header.php";
+?>
 
-<?php include "_header.php"?>
-
+    <main>
     <?php
-        include "../model.php";
-
         $conn = conecta();
 
         if (!$conn) {
@@ -59,6 +60,6 @@
         <input type="submit" value="Salvar">
 
     </form>
+    <main>
 
-
-<?php include "_rodape.php"?>
+<?php include "../_rodape.php";?>

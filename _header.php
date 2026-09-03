@@ -8,14 +8,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Anota Aí</title>
-    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="/css/global.css">
 </head>
 <body>
 <!--Cabeçalho de Busca-->
     <header id="topo">
     <div class="logo">
         <a href="index.php">
-            <img src="img/logo-oficial.jpg" alt="Logo da Anota Aí">
+            <img src="/img/logo-oficial.jpg" alt="Logo da Anota Aí">
         </a>
     </div>
 
@@ -30,7 +30,7 @@
     </form>
 
     <div class="acessos">
-        <a href="login.php" class="link-login">
+        <a href="/login.php" class="link-login">
             <span class="saudacao">Olá, seja bem-vindo!</span>
             <span class="destaque-login">Entrar / Cadastrar</span>
         </a>
@@ -43,7 +43,7 @@
                 </svg>
             </a>
 
-            <a href="carrinho.php" class="btn-icone-header" title="Meu Carrinho" aria-label="Meu Carrinho">
+            <a href="/carrinho.php" class="btn-icone-header" title="Meu Carrinho" aria-label="Meu Carrinho">
                 <svg class="icone-header" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
                     <circle cx="9" cy="21" r="1"/>
                     <circle cx="20" cy="21" r="1"/>
@@ -58,7 +58,7 @@
     <nav class="menu-principal" aria-label="Menu principal">
     <ul>
         <li>
-            <a href="index.php" class="ativo">
+            <a href="/index.php" class="ativo">
                 <svg class="icone-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
                 <span class="texto-menu">Início</span>
             </a>
@@ -70,26 +70,26 @@
             </a>
         </li>
         <li>
-            <a href="carrinho.php">
+            <a href="/carrinho.php">
                 
                 <svg class="icone-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
                 <span class="texto-menu">Carrinho</span>
             </a>
         </li>
         <li>
-            <a href="sobre.php">
+            <a href="/sobre.php">
                 <svg class="icone-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
                 <span class="texto-menu">Sobre nós</span>
             </a>
         </li>
         <li>
-            <a href="missao.php">
+            <a href="/missao.php">
                 <svg class="icone-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
                 <span class="texto-menu">Missão e Valores</span>
             </a>
         </li>
         <li>
-            <a href="contato.php">
+            <a href="/contato.php">
                 <svg class="icone-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
                 <span class="texto-menu">Contato</span>
             </a>
