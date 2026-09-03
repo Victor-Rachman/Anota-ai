@@ -1,5 +1,5 @@
 
-<?php include "_header.php"?>
+<?php include "_header.php"; ?>
 
     <link rel="stylesheet" href="css/home.css">
     <link rel="stylesheet" href="css/responsividade.css">
@@ -101,4 +101,4 @@
             <a href="produtos.html">Ver todos os produtos</a>
         </section>
     </main>
-    <?php include "_rodape.php"?>
+    <?php include "_rodape.php"; ?>
