@@ -11,18 +11,14 @@ if (!$conn) {
     die("Erro na conexão com o banco de dados.");
 }
 ?>
-
-<?php include "_header.php"?>
-
-
-    
+ 
     <form action="insertEntradas.php" method="post">
 
         <label for="fk_produto">Produto</label><br>
         <select name="fk_produto" id="fk_produto" required>
             <option value="">Selecione um produto</option>
             <?php
-            $varSQL = "SELECT id_produto, nome FROM produto";
+            $varSQL = "SELECT id_produto, nome FROM produto WHERE excluido = false";
             $select = $conn->query($varSQL);
             while ($linha = $select->fetch()) {
                 echo "<option value='{$linha['id_produto']}'>" . htmlspecialchars($linha['nome']) . "</option>";

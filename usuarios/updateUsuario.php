@@ -1,5 +1,3 @@
-<?php include "_header.php"?>
-
 <?php
     include "../model.php";
     
@@ -30,4 +28,3 @@
 
 ?>
 
-<?php include "_rodape.php"?>

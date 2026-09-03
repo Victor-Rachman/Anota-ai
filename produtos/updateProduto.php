@@ -1,5 +1,3 @@
-<?php include "_header.php"?>
-
 <?php
     include "../model.php";
     $conn = conecta();
@@ -35,4 +33,3 @@
     
 ?>
 
-<?php include "_rodape.php"?>
