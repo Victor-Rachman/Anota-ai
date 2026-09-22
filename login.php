@@ -5,6 +5,9 @@
   //faz login
   if($_POST)
   {
+    unset($_SESSION['id']);
+    unset($_SESSION['nome']);
+
     $id = -1;
     $paramLogin = $_POST['email'];
     $paramSenha = $_POST['password'];
@@ -19,11 +22,12 @@
     }else
     {
       //salva numa session o id e o nome
-      $_SESSON['id'] = $id;
+      $_SESSION['id'] = $id;
       $_SESSION['nome'] = $paramNome;
-      header("Location: " . $_SERVER['PHP_SELF']);
+      echo "<script>window.location.href = 'index.php';</script>";
       exit;
     }
+    
     
   }
   
@@ -42,12 +46,12 @@
         <form method="POST" action="">
           <div class="form-grupo">
             <label for="email">E-mail</label>
-            <input type="email" id="email" name="email" placeholder="seu@email.com" />
+            <input type="email" id="email" name="email" placeholder="seu@email.com" required/>
           </div>
 
           <div class="form-grupo">
             <label for="senha">Senha</label>
-            <input type="password" id="senha" name="password" placeholder="••••••••" />
+            <input type="password" id="senha" name="password" placeholder="••••••••" required />
           </div>
 
           <div class="form-opcoes">
@@ -57,11 +61,12 @@
           <button type="submit" class="btn-entrar">Entrar</button>
         </form>
         
-       <?php echo $mensagem; ?>
+       
 
         <div class="login-rodape">
           <p>
-            Ainda não tem uma conta? <a href="cadastro.html">Cadastre-se</a>
+            <?php echo $mensagem.'<br>'; ?>
+            Ainda não tem uma conta? <a href="cadastro.php">Cadastre-se</a>
           </p>
         </div>
       </div>

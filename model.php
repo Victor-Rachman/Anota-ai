@@ -59,6 +59,23 @@
     return ($linhas > 0); // TRUE se o comando funciounou !!
   }
 
+  function cadastra( $paramLogin, $paramSenha, $paramTel, $paramNome, $paramFoto) 
+  {
+    // cadastra o usuario
+    $conn = conecta();
+
+    $busca = $conn->query("SELECT id_usuario, email FROM usuario WHERE email = '$paramLogin'");
+
+    if(!$busca->fetch())
+    {
+      $linhas = $conn->exec("INSERT INTO usuario (nome, email, telefone, senha, imagem, admin, excluido) 
+                VALUES ('$paramNome', '$paramLogin', '$paramTel', '$paramSenha', '$paramFoto', false, false)");
+      if($linhas > 0)
+        return $conn->lastInsertId();
+      return 0;
+    }
+  }
+
   function Raiz() {
     return str_replace('\\', '/', $_SERVER['DOCUMENT_ROOT']);
   } 
@@ -144,9 +161,7 @@
    $autenticado = false;
 
    if ( $linha ) {
-        //$autenticado = password_verify($paramSenha, $linha['senha']);
-        if($paramSenha == $linha['senha'])
-          $autenticado = true;
+        $autenticado = password_verify($paramSenha, $linha['senha']);
         
         if ( $autenticado ) {
            $id = $linha['id_usuario'];

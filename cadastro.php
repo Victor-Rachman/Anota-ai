@@ -1,4 +1,35 @@
-<?php include "_header.php"; ?>
+<?php 
+
+  $mensagem = "";
+
+  //faz cadastro
+  if($_POST)
+  {
+    $id = -1;
+    $paramLogin = $_POST['email'];
+    $paramSenha = $_POST['password'];
+    $paramTel = $_POST['telefone'];
+    $paramConfirmaSenha = $_POST['confirm_password'];
+    $paramNome = $_POST['nome'];
+    $paramFoto = '';
+
+    if($paramConfirmaSenha ==$paramSenha)
+    {
+      $senhaHash = password_hash($paramSenha, PASSWORD_DEFAULT);
+      $id = cadastra($paramLogin, $senhaHash, $paramTel, $paramNome, $paramFoto);
+      if($id > 0)
+      {
+        $_SESSION['id'] = $id;
+        $_SESSION['nome'] = $paramNome;
+        header("Location: index.php");
+        exit;
+      }
+    }
+    $mensagem = "Erro ao cadastrar";
+  }
+
+  include "_header.php"; 
+?>
 
     <link rel="stylesheet" href="css/login.css" />
     
@@ -10,46 +41,40 @@
           <p>Insira seus dados para continuar</p>
         </div>
 
-        <form>
+        <form method="POST" action="">
           
             <div class="form-grupo">
                 <label for="nome">Nome</label>
-                <input type="text" id="nome" placeholder="seu nome">
+                <input type="text" id="nome" name="nome" placeholder="seu nome" required>
             </div>
           
             <div class="form-grupo">
                 <label for="telefone">Telefone</label>
-                <input type="tel" id="telefone" placeholder="(14) 9991-91991">
+                <input type="tel" id="telefone" name="telefone" placeholder="(14) 9991-91991" required>
             </div>
           
             <div class="form-grupo">
             <label for="email">E-mail</label>
-            <input type="email" id="email" placeholder="seu@email.com" />
+            <input type="email" id="email" name="email" placeholder="seu@email.com" required/>
           </div>
 
           <div class="form-grupo">
             <label for="senha">Senha</label>
-            <input type="password" id="senha" placeholder="••••••••" />
+            <input type="password" id="senha" name="password" placeholder="••••••••" required/>
           </div>
 
           <div class="form-grupo">
             <label for="confirm_senha">Confirme sua senha </label>
-                <input type="password" id="confirm_senha" placeholder="••••••••">
+                <input type="password" id="confirm_senha" name="confirm_password" placeholder="••••••••" required> 
             </label>
           </div>
 
-          <div class="form-opcoes">
-            <label class="lembrar-me">
-              <input type="checkbox" />
-              <span>Lembrar de mim</span>
-            </div>
-
-          <button type="button" class="btn-entrar">Finalizar cadastro</button>
+          <button type="submit" class="btn-entrar">Finalizar cadastro</button>
         </form>
 
         <div class="login-rodape">
           <p>
-            
+            <?= $mensagem ?>
           </p>
         </div>
       </div>
