@@ -1,56 +1,35 @@
+<?php include "_header.php"; ?>
 <?php
+  $mensagem = "";
 
-session_start();
-include 'model.php';
-$mensagem = '';
-
-
- if(!empty($_POST))
+  //faz login
+  if($_POST)
   {
-    session_unset();
-    $email = $_POST['email'];
-    $password = $_POST['password'];
+    $id = -1;
+    $paramLogin = $_POST['email'];
+    $paramSenha = $_POST['password'];
+    $paramNome = '';
+    $paramFoto = '';
+    $paramAdmim = false;
 
-    $conn = conecta();
-
-    $sql = "SELECT * FROM usuario WHERE email = :email AND senha = :password";
-    $select = $conn->prepare($sql);
-    $select->bindParam(':email', $email);
-    $select->bindParam(':password', $password);
-    $select->execute();
-
-    $usuario = $select->fetch();
-
-    if($usuario == null)
-      $mensagem = 'Dados inválidos';
-    else
+    $autenticado = ValidaLogin($id, $paramLogin, $paramSenha, $paramNome, $paramFoto, $paramAdmim);
+    if(!$autenticado)
     {
-      $_SESSION['id'] = $usuario['id_usuario'];
-      $_SESSION['usuario_nome'] = $usuario['nome'];
-      $_SESSION['logado'] = true;
-      $mensagem = "Bem-vindo de volta, " . $usuario['nome'] . "!";
+      $mensagem = "Dados incorretos";
+    }else
+    {
+      //salva numa session o id e o nome
+      $_SESSON['id'] = $id;
+      $_SESSION['nome'] = $paramNome;
+      header("Location: " . $_SERVER['PHP_SELF']);
+      exit;
     }
-  }else if(isset($_SESSION['logado']))
-  {
-    $conn = conecta();
-    $sql = "SELECT * FROM usuario WHERE id_usuario = :id";
-    $select = $conn->prepare($sql);
-    $select->bindParam(':id', $id_usuario);
-    $select->execute();
-
-    $usuario = $select->fetch();
-
-    if ($usuario) {
-        $_SESSION['id'] = $usuario['id_usuario'];
-        $_SESSION['usuario_nome'] = $usuario['nome'];
-        $_SESSION['logado'] = true;
-        $mensagem = "Bem-vindo de volta, " . $usuario['nome'] . "!";
-    }
+    
   }
+  
 
 ?>
 
-<?php include "_header.php"; ?>
   <link rel="stylesheet" href="css/login.css" />
     <!-- CONTEÚDO PRINCIPAL (LOGIN) -->
     <main>

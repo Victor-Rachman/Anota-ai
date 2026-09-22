@@ -1,11 +1,10 @@
 <?php 
-include "../model.php";
 include "../_header.php";
 ?>
 
     <main>
     <?php
- 
+
         $conn = conecta();  
 
         $varSQL = " SELECT * FROM usuario WHERE excluido = false";

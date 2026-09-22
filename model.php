@@ -11,6 +11,11 @@
   ini_set('display_errors', 1); 
   error_reporting(E_ALL);
 
+  //aumenta o tempo do cookie
+  $tempoSessao = 60480;
+  ini_set('session.gc_maxlifetime', $tempoSessao);
+  session_set_cookie_params($tempoSessao);
+
   // inicia a sessao ou reinicia
   session_start();
 
@@ -25,13 +30,8 @@
   function conecta ($params = "")
   // declare dessa forma pra poder omitir o parametro
   {
-    $seu_usuario = "loja5a";
-    $seu_banco   = "loja5a";
-    $sua_senha   = "YtjCSCZAWT5f3N24";
-
     if ($params == "") {  // se a string nao chegou, use essa:
-       $params="pgsql:host=projetoscti.com.br; port=54432; dbname=$seu_banco; 
-       user=$seu_usuario; password=$sua_senha";
+       $params="pgsql:host=projetoscti.com.br;port=54432;dbname=loja5a;user=loja5a;password=YtjCSCZAWT5f3N24";
     }
 
     try {
@@ -126,25 +126,30 @@
   ///////////////////////////////////////////////////////////
   //////  funcao de login
   //////  11-9-2023
-  function ValidaLogin ($paramLogin, $paramSenha, &$paramNome, 
+  function ValidaLogin (&$id, $paramLogin, $paramSenha, &$paramNome, 
                         &$paramFoto, &$paramAdmin)  
   {
    $conn = conecta();  
-   $varSQL = " select nome,senha,admin,imagem from usuario 
+   $varSQL = " select id_usuario, nome,senha,admin,imagem from usuario 
                where (not excluido) and email = :paramLogin "; 
    $select = $conn->prepare($varSQL);
    $select->bindParam(':paramLogin',$paramLogin);
    $select->execute();
    $linha = $select->fetch();
 
+   $id = -1;
    $paramAdmin = false;
    $paramNome  = "";
    $paramFoto  = "";
    $autenticado = false;
 
    if ( $linha ) {
-        $autenticado = password_verify($paramSenha, $linha['senha']);
+        //$autenticado = password_verify($paramSenha, $linha['senha']);
+        if($paramSenha == $linha['senha'])
+          $autenticado = true;
+        
         if ( $autenticado ) {
+           $id = $linha['id_usuario'];
            $paramAdmin = $linha['admin'];
            $paramNome  = $linha['nome'];       
            $paramFoto  = $linha['imagem']; 
@@ -182,7 +187,7 @@
      }
   */   
      
-  ////////////////////////////////////////////////////////////////
+  /*
   function EnviaEmail ( $pEmailDestino, $pAssunto, $pHtml, 
                         $pUsuario = "seu_email_aqui", 
                         $pSenha = "sua_senha_aqui", 
@@ -282,7 +287,7 @@
     } catch (PDOException $e) { // se der erro ...
         $arquivoNovo = "";
         echo "Erro, verifique o arquivo se a pasta imagens existe<br>
-              (Motivo ".$e.getMessage().")";
+              (Motivo ".$e->getMessage().")";
     }   
     return $arquivoNovo;  
   }

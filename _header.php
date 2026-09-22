@@ -1,5 +1,13 @@
 <?php
-  //bgl Pra puxar as variáveis de sessões vem aqui (mais tarde tem que colocar isso em outros lugares também)
+    //model pra todas as paginas
+    include 'model.php';
+
+    //verifica se esta logado e pega o nome pra botar no cabecalho aaa
+    $logado = isset($_SESSION['nome']);
+    $nome = $_SESSION['nome'] ?? 'Entrar / Cadastrar';
+    $hrefDoidao = '';
+    if(!$logado)
+        $hrefDoidao = '/login.php';
 ?>
 
 <!DOCTYPE html>
@@ -30,9 +38,9 @@
     </form>
 
     <div class="acessos">
-        <a href="/login.php" class="link-login">
+        <a href="<?= $hrefDoidao ?>" class="link-login">
             <span class="saudacao">Olá, seja bem-vindo!</span>
-            <span class="destaque-login">Entrar / Cadastrar</span>
+            <span class="destaque-login"><?=  $nome ?></span>
         </a>
 
         <div class="icones-usuario">
