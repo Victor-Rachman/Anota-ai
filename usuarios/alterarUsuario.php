@@ -1,5 +1,4 @@
 <?php 
-include "../model.php";
 include "../_header.php";
 ?>
 
