@@ -202,10 +202,10 @@
      }
   */   
      
-  /*
+  
   function EnviaEmail ( $pEmailDestino, $pAssunto, $pHtml, 
-                        $pUsuario = "seu_email_aqui", 
-                        $pSenha = "sua_senha_aqui", 
+                        $pUsuario = "el.rachman@unesp.br", 
+                        $pSenha = " ", 
                         $pSMTP = "smtp.gmail.com" )   
   {   
       
@@ -247,7 +247,7 @@
      }
      return $enviado;         
       
-   } catch (phpmailerException $e) {
+   } catch (PHPMailerException $e) {
      echo $e->errorMessage(); // erros do phpmailer
    } catch (Exception $e) {
      echo $e->getMessage();  // erros da aplicacao - gerais
