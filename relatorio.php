@@ -1,6 +1,5 @@
 <?php 
-  include   "util.php";
-  include   "_cabecalho.php";
+  include $url_ini . "_header.php";
 ?>
 
   <center><h1>Monitor de vendas</h1></center>  
@@ -8,7 +7,7 @@
      Data inicial<br>
      <input type='date' name='datai' value = '<?= date('Y/m/d') ?>'><br><br>
      Data final<br>
-     <input type='date' name='dataf' value value = '<?= date('Y/m/d') ?>'><br><br>
+     <input type='date' name='dataf' value = '<?= date('Y/m/d') ?>'><br><br>
      <input type='checkbox' name="cancelados" value="checked" checked>
      <label for="cancelados">omitir cancelados</label><br><br>
      <input type='submit' value='Enviar'><br>  
@@ -45,7 +44,7 @@
          <tr>
            <th>Id</th>
            <th style='width: 100px;'>Sit</th>
-           <th style='width: 50px;' Data</th>
+           <th style='width: 50px;'>Data</th>
            <th style='width: 100px;'>Usuario<br>Prod</th>
            <th>Qtd</th>
            <th style='width: 70px;'>$ unit</th>
@@ -122,5 +121,5 @@
       echo "</table>";
 
   }   
-  include "_rodape.php";
+  include $url_ini . "_rodape.php";
 ?>

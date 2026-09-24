@@ -9,12 +9,12 @@
         <nav class="footer-coluna" aria-label="Links do rodapé">
             <h2>Links</h2>
 
-            <a href="index.php">Início</a>
-            <a href="produtos.php">Produtos</a>
-            <a href="sobre.php">Sobre nós</a>
-            <a href="missao.php">Missão, Visão e Valores</a>
-            <a href="desenvolvedores.php">Desenvolvedores</a>
-            <a href="contato.php">Contato</a>
+            <a href="<?= $url_ini ?>index.php">Início</a>
+            <a href="<?= $url_ini ?>produtos.php">Produtos</a>
+            <a href="<?= $url_ini ?>sobre.php">Sobre nós</a>
+            <a href="<?= $url_ini ?>missao.php">Missão, Visão e Valores</a>
+            <a href="<?= $url_ini ?>desenvolvedores.php">Desenvolvedores</a>
+            <a href="<?= $url_ini ?>contato.php">Contato</a>
         </nav>
 
         <section class="footer-coluna">

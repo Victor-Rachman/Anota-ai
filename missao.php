@@ -1,9 +1,9 @@
-<?php include "_header.php"; ?>
+<?php include $url_ini . "_header.php"; ?>
 
-    <link rel="stylesheet" href="css/missao.css">
-    <link rel="stylesheet" href="css/responsividade.css">
-    <script src="js/global.js" defer></script>
-    <script src="js/missao.js" defer></script>
+    <link rel="stylesheet" href="<?= $url_ini ?>css/missao.css">
+    <link rel="stylesheet" href="<?= $url_ini ?>css/responsividade.css">
+    <script src="<?= $url_ini ?>js/global.js" defer></script>
+    <script src="<?= $url_ini ?>js/missao.js" defer></script>
     <!-- CONTEÚDO -->
     <main>
 
@@ -216,8 +216,4 @@
 </main>
 
 
-<?php include "_rodape.php"; ?>
-
-
-
-
+<?php include $url_ini . "_rodape.php"; ?>

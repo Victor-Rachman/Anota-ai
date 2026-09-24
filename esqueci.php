@@ -1,6 +1,5 @@
 <?php
-   include "util.php";
-   include "_cabecalho.php";
+   include $url_ini . "_header.php";
 ?>
   <form action='' method='post'>
       Enviar recuperação da senha para<br>
@@ -23,8 +22,7 @@
 
          $html="<h4>Redefinir sua senha</h4>
                 Clique no link para redefinir sua senha:<br>".
-                $_SESSION['sessaoSite'].
-                "/redefinir.php?token=$token";
+                $url_ini . "redefinir.php?token=" . $token;
          
          $_SESSION['sessaoToken'] = $token;
          $_SESSION[$token]        = $email;
@@ -36,5 +34,5 @@
       } 
 
     }
-  include "_rodape.php";
+  include $url_ini . "_rodape.php";
 ?>

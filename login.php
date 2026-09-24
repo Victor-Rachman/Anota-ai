@@ -1,4 +1,4 @@
-<?php include "_header.php"; ?>
+<?php include $url_ini . "_header.php"; ?>
 <?php
   $mensagem = "";
 
@@ -29,17 +29,14 @@
       else
         $_SESSION['sessaoAdmin'] = false;
       
-      echo "<script>window.location.href = 'index.php';</script>";
+      echo "<script>window.location.href = '" . $url_ini . "index.php';</script>";
       exit;
     }
-    
-    
   }
-  
-
 ?>
 
-  <link rel="stylesheet" href="css/login.css" />
+    <link rel="stylesheet" href="<?= $url_ini ?>css/login.css" />
+
     <!-- CONTEÚDO PRINCIPAL (LOGIN) -->
     <main>
       <div class="login-card">
@@ -60,18 +57,16 @@
           </div>
 
           <div class="form-opcoes">
-            <a href="#" class="esqueci-senha">Esqueceu a senha?</a>
+            <a href="<?= $url_ini ?>recuperar.php" class="esqueci-senha">Esqueceu a senha?</a>
           </div>
 
           <button type="submit" class="btn-entrar">Entrar</button>
         </form>
-        
-       
 
         <div class="login-rodape">
           <p>
-            <?php echo $mensagem.'<br>'; ?>
-            Ainda não tem uma conta? <a href="cadastro.php">Cadastre-se</a>
+            <?php echo $mensagem . '<br>'; ?>
+            Ainda não tem uma conta? <a href="<?= $url_ini ?>cadastro.php">Cadastre-se</a>
           </p>
         </div>
       </div>
@@ -80,5 +75,4 @@
     <!-- BOTÃO FLUTUANTE -->
     <a href="#topo" id="btnVoltarTopo">↑</a>
 
-    <?php include "_rodape.php"; ?>
-
+<?php include $url_ini . "_rodape.php"; ?>

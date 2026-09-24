@@ -1,11 +1,11 @@
-<?php include "_header.php"; ?>
+<?php include $url_ini . "_header.php"; ?>
 
-<link rel="stylesheet" href="css/global.css">
-<link rel="stylesheet" href="css/carrinho.css">
-<link rel="stylesheet" href="css/responsividade.css">
-<link rel="icon" href="img/logo-oficial.jpg" type="image/jpeg">
+<link rel="stylesheet" href="<?= $url_ini ?>css/global.css">
+<link rel="stylesheet" href="<?= $url_ini ?>css/carrinho.css">
+<link rel="stylesheet" href="<?= $url_ini ?>css/responsividade.css">
+<link rel="icon" href="<?= $url_ini ?>img/logo-oficial.jpg" type="image/jpeg">
 
-<script src="/js/carrinho.js" defer></script>
+<script src="<?= $url_ini ?>js/carrinho.js" defer></script>
 
 <main class="container-carrinho">
     <header class="titulo-secao">
@@ -20,7 +20,7 @@
             <!-- Item de Exemplo 1 -->
             <article class="item-carrinho" data-id="1" data-preco="35.00">
                 <div class="item-imagem">
-                    <img src="img/produto1.png" alt="Caderneta de Informática">
+                    <img src="<?= $url_ini ?>img/produto1.png" alt="Caderneta de Informática">
                 </div>
                 <div class="item-detalhes">
                     <h3>Caderneta de Informática</h3>
@@ -49,7 +49,7 @@
             <!-- Item de Exemplo 2 -->
             <article class="item-carrinho" data-id="2" data-preco="35.00">
                 <div class="item-imagem">
-                    <img src="img/produto2.png" alt="Caderneta de Mecânica">
+                    <img src="<?= $url_ini ?>img/produto2.png" alt="Caderneta de Mecânica">
                 </div>
                 <div class="item-detalhes">
                     <h3>Caderneta de Mecânica</h3>
@@ -78,7 +78,7 @@
             <!-- Mensagem de Carrinho Vazio (Oculta por padrão) -->
             <div id="carrinho-vazio" class="carrinho-vazio" style="display: none;">
                 <p>Seu carrinho está vazio.</p>
-                <a href="produtos.php" class="btn-voltar">Ver produtos</a>
+                <a href="<?= $url_ini ?>produtos.php" class="btn-voltar">Ver produtos</a>
             </div>
 
         </section>
@@ -110,10 +110,9 @@
             </div>
 
             <button class="btn-finalizar">Finalizar Compra</button>
-            <a href="produtos.php" class="link-continuar">Continuar comprando</a>
+            <a href="<?= $url_ini ?>produtos.php" class="link-continuar">Continuar comprando</a>
         </aside>
     </div>
 </main>
 
-<?php include "_rodape.php"; ?>
-
+<?php include $url_ini . "_rodape.php"; ?>

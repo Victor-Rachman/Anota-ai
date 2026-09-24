@@ -1,10 +1,9 @@
-<?php include "_header.php"; ?>
+<?php include $url_ini . "_header.php"; ?>
 
-    
-    <link rel="stylesheet" href="css/produtos.css">
-    <link rel="stylesheet" href="css/responsividade.css">
-    <script src="js/global.js" defer></script>
-    <script src="js/produtos.js" defer></script>
+    <link rel="stylesheet" href="<?= $url_ini ?>css/produtos.css">
+    <link rel="stylesheet" href="<?= $url_ini ?>css/responsividade.css">
+    <script src="<?= $url_ini ?>js/global.js" defer></script>
+    <script src="<?= $url_ini ?>js/produtos.js" defer></script>
 
     <main class="pagina-produtos">
 
@@ -41,7 +40,7 @@
 
                 <div class="imagem-produto">
                     <img
-                        src="img/produto1.png"
+                        src="<?= $url_ini ?>img/produto1.png"
                         alt="Caderneta personalizada de Informática"
                     >
                 </div>
@@ -65,7 +64,7 @@
 
                         <div class="acoes-produto">
                             <a
-                                href="carrinho.php"
+                                href="<?= $url_ini ?>carrinho.php"
                                 class="btn-comprar"
                             >
                                 Comprar
@@ -96,7 +95,7 @@
 
                 <div class="imagem-produto">
                     <img
-                        src="img/produto2.png"
+                        src="<?= $url_ini ?>img/produto2.png"
                         alt="Caderneta personalizada de Mecânica"
                     >
                 </div>
@@ -120,7 +119,7 @@
 
                         <div class="acoes-produto">
                             <a
-                                href="carrinho.php"
+                                href="<?= $url_ini ?>carrinho.php"
                                 class="btn-comprar"
                             >
                                 Comprar
@@ -151,7 +150,7 @@
 
                 <div class="imagem-produto">
                     <img
-                        src="img/produto3.png"
+                        src="<?= $url_ini ?>img/produto3.png"
                         alt="Caderneta personalizada de Eletrônica"
                     >
                 </div>
@@ -175,7 +174,7 @@
 
                         <div class="acoes-produto">
                             <a
-                                href="carrinho.php"
+                                href="<?= $url_ini ?>carrinho.php"
                                 class="btn-comprar"
                             >
                                 Comprar
@@ -206,7 +205,7 @@
 
                 <div class="imagem-produto">
                     <img
-                        src="img/produto4.png"
+                        src="<?= $url_ini ?>img/produto4.png"
                         alt="Caderneta modelo base"
                     >
                 </div>
@@ -230,7 +229,7 @@
 
                         <div class="acoes-produto">
                             <a
-                                href="carrinho.php"
+                                href="<?= $url_ini ?>carrinho.php"
                                 class="btn-comprar"
                             >
                                 Comprar
@@ -286,5 +285,4 @@
 
     </div>
 
-<?php include "_rodape.php"; ?>
-
+<?php include $url_ini . "_rodape.php"; ?>

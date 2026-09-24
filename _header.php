@@ -8,8 +8,7 @@
     $hrefDoidao = '';
 
     if (!$logado) {
-        $hrefDoidao = '/login.php';
-
+        $hrefDoidao = $url_ini . 'login.php';
     }
 
     $fotoPerfil = '';
@@ -40,7 +39,6 @@
 
     function estaAtivo($nomePagina, $paginaAtual) {
         return $paginaAtual === $nomePagina ? 'ativo' : '';
-
     }
 ?>
 
@@ -50,15 +48,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Anota Aí</title>
-    <link rel="stylesheet" href="/css/global.css">
-    <script src="/js/global.js" defer></script>
+    <link rel="stylesheet" href="<?= $url_ini ?>css/global.css">
+    <script src="<?= $url_ini ?>js/global.js" defer></script>
 </head>
+<base href="<?= $url_ini ?>">
 <body>
 <!--Cabeçalho de Busca-->
     <header id="topo">
     <div class="logo">
-        <a href="/index.php">
-            <img src="/img/logo-oficial.jpg" alt="Logo da Anota Aí">
+        <a href="<?= $url_ini ?>index.php">
+            <img src="<?= $url_ini ?>img/logo-oficial.jpg" alt="Logo da Anota Aí">
         </a>
     </div>
 
@@ -81,7 +80,7 @@
         <div class="icones-usuario">
 
     <?php if ($logado): ?>
-        <a href="logout.php" class="btn-icone-header" title="Sair da conta" aria-label="Sair da conta">
+        <a href="<?= $url_ini ?>logout.php" class="btn-icone-header" title="Sair da conta" aria-label="Sair da conta">
             <svg class="icone-header" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
                 <path d="M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5"/>
                 <path d="M14 8l4 4-4 4"/>
@@ -90,7 +89,7 @@
         </a>
     <?php endif; ?>
 
-    <a href="conta.php" class="btn-icone-header" title="Meu Perfil" aria-label="Meu Perfil">
+    <a href="<?= $url_ini ?>conta.php" class="btn-icone-header" title="Meu Perfil" aria-label="Meu Perfil">
 
     <?php if (!empty($fotoPerfil)): ?>
 
@@ -111,7 +110,7 @@
 
 </a>
 
-    <a href="/carrinho.php" class="btn-icone-header" title="Meu Carrinho" aria-label="Meu Carrinho">
+    <a href="<?= $url_ini ?>carrinho.php" class="btn-icone-header" title="Meu Carrinho" aria-label="Meu Carrinho">
         <svg class="icone-header" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
             <circle cx="9" cy="21" r="1"/>
             <circle cx="20" cy="21" r="1"/>
@@ -127,38 +126,37 @@
     <nav class="menu-principal" aria-label="Menu principal">
     <ul>
         <li>
-            <a href="/index.php" class="<?= estaAtivo('index.php', $pagina_atual) ?>">
+            <a href="<?= $url_ini ?>index.php" class="<?= estaAtivo('index.php', $pagina_atual) ?>">
                 <svg class="icone-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
                 <span class="texto-menu">Início</span>
             </a>
         </li>
         <li>
-            <a href="produtos.php" class="<?= estaAtivo('produtos.php', $pagina_atual) ?>">
+            <a href="<?= $url_ini ?>produtos.php" class="<?= estaAtivo('produtos.php', $pagina_atual) ?>">
                 <svg class="icone-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
                 <span class="texto-menu">Produtos</span>
             </a>
         </li>
         <li>
-            <a href="/carrinho.php" class="<?= estaAtivo('carrinho.php', $pagina_atual) ?>">
-                
+            <a href="<?= $url_ini ?>carrinho.php" class="<?= estaAtivo('carrinho.php', $pagina_atual) ?>">
                 <svg class="icone-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
                 <span class="texto-menu">Carrinho</span>
             </a>
         </li>
         <li>
-            <a href="/sobre.php" class="<?= estaAtivo('sobre.php', $pagina_atual) ?>">
+            <a href="<?= $url_ini ?>sobre.php" class="<?= estaAtivo('sobre.php', $pagina_atual) ?>">
                 <svg class="icone-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
                 <span class="texto-menu">Sobre nós</span>
             </a>
         </li>
         <li>
-            <a href="/missao.php" class="<?= estaAtivo('missao.php', $pagina_atual) ?>">
+            <a href="<?= $url_ini ?>missao.php" class="<?= estaAtivo('missao.php', $pagina_atual) ?>">
                 <svg class="icone-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
                 <span class="texto-menu">Missão e Valores</span>
             </a>
         </li>
         <li>
-            <a href="/contato.php" class="<?= estaAtivo('contato.php', $pagina_atual) ?>">
+            <a href="<?= $url_ini ?>contato.php" class="<?= estaAtivo('contato.php', $pagina_atual) ?>">
                 <svg class="icone-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
                 <span class="texto-menu">Contato</span>
             </a>

@@ -1,5 +1,5 @@
 <?php 
-  include "_header.php"; 
+  include $url_ini . "_header.php"; 
 
   $mensagem = "";
 
@@ -14,7 +14,7 @@
     $paramNome = $_POST['nome'];
     $paramFoto = '';
 
-    if($paramConfirmaSenha ==$paramSenha)
+    if($paramConfirmaSenha == $paramSenha)
     {
       $senhaHash = password_hash($paramSenha, PASSWORD_DEFAULT);
       $id = cadastra($paramLogin, $senhaHash, $paramTel, $paramNome, $paramFoto);
@@ -22,7 +22,7 @@
       {
         $_SESSION['id'] = $id;
         $_SESSION['nome'] = $paramNome;
-        echo "<script>window.location.href = 'index.php';</script>";
+        echo "<script>window.location.href = '" . $url_ini . "index.php';</script>";
         exit;
       }
     }
@@ -32,7 +32,7 @@
   
 ?>
 
-    <link rel="stylesheet" href="css/login.css" />
+    <link rel="stylesheet" href="<?= $url_ini ?>css/login.css" />
     
     <!-- CONTEÚDO PRINCIPAL (LOGIN) -->
     <main>
@@ -84,4 +84,4 @@
     <!-- BOTÃO FLUTUANTE -->
     <a href="#topo" id="btnVoltarTopo">↑</a>
 
-<?php include "_rodape.php"; ?>
+<?php include $url_ini . "_rodape.php"; ?>

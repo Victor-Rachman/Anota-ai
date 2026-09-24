@@ -1,6 +1,5 @@
 <?php 
-  include "util.php";
-  include "_cabecalho.php";
+  include $url_ini . "_header.php";
 ?>
 
 <h3>Redefinir a senha</h3>
@@ -45,7 +44,7 @@
             echo "<br>Senhas estão diferentes";
        }
 
-       echo "<br><br><a href='/index.php'>Voltar</a>"; 
+       echo "<br><br><a href='" . $url_ini . "index.php'>Voltar</a>"; 
   }
-  include "_rodape.php";       
+  include $url_ini . "_rodape.php";       
 ?>

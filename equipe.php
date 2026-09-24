@@ -1,3 +1,3 @@
-<?php include "_header.php"; ?>
+<?php include $url_ini . "_header.php"; ?>
 
-<?php include "_rodape.php"; ?>
+<?php include $url_ini . "_rodape.php"; ?>

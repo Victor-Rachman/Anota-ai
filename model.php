@@ -19,7 +19,7 @@
   // inicia a sessao ou reinicia
   session_start();
 
- 
+ $url_ini = "/loja5a/";
 
   if ( !isset ( $_SESSION['estoqueMinimo'] ) ) {
      $_SESSION['estoqueMinimo'] = 5;
@@ -320,7 +320,7 @@
 
     // se nao for
     if ( !$autorizadoAdmin ) {
-       echo "<script>window.location.href = '/index.php';</script>";
+       echo "<script>window.location.href = ".$url_ini."'index.php';</script>";
        exit;   //// encerra a pagina e qquer conteudo lido 
     }     
   }

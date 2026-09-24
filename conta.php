@@ -1,12 +1,12 @@
 <?php
-include "_header.php";
+include $url_ini . "_header.php";
 
 $mensagem = "";
 $usuario = null;
 
 // Verifica se está logado
 if (!isset($_SESSION['id'])) {
-    echo "<script>window.location.href = 'login.php';</script>";
+    echo "<script>window.location.href = '" . $url_ini . "login.php';</script>";
     exit;
 }
 
@@ -27,7 +27,7 @@ $stmt->execute();
 $usuario = $stmt->fetch(PDO::FETCH_ASSOC);
 
 if (!$usuario) {
-    echo "<script>window.location.href = 'logout.php';</script>";
+    echo "<script>window.location.href = '" . $url_ini . "logout.php';</script>";
     exit;
 }
 
@@ -155,7 +155,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 ?>
 
-<link rel="stylesheet" href="css/conta.css">
+<link rel="stylesheet" href="<?= $url_ini ?>css/conta.css">
 
 <main class="pagina-conta">
 
@@ -173,7 +173,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <?php if (!empty($usuario['imagem'])): ?>
 
         <img
-            src="<?= htmlspecialchars($usuario['imagem']) ?>"
+            src="<?= $url_ini . htmlspecialchars($usuario['imagem']) ?>"
             alt="Foto de perfil"
             class="imagem-perfil"
             id="preview-foto"
@@ -266,7 +266,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <?php endif; ?>
 
 
-        <a href="index.php" class="voltar-conta">
+        <a href="<?= $url_ini ?>index.php" class="voltar-conta">
             Voltar para o início
         </a>
 
@@ -328,4 +328,4 @@ document.getElementById('imagem').addEventListener('change', function(event) {
 });
 </script>
 
-<?php include "_rodape.php"; ?>
+<?php include $url_ini . "_rodape.php"; ?>

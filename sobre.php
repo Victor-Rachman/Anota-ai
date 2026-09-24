@@ -1,9 +1,9 @@
-<?php include "_header.php"; ?>
+<?php include $url_ini . "_header.php"; ?>
 
+    <link rel="stylesheet" href="<?= $url_ini ?>css/responsividade.css">
+    <link rel="stylesheet" href="<?= $url_ini ?>css/sobre.css">
+    <script src="<?= $url_ini ?>js/global.js" defer></script>
 
-    <link rel="stylesheet" href="css/responsividade.css">
-    <link rel="stylesheet" href="css/sobre.css">
-    <script src="js/global.js" defer></script>
     <main class="pagina-sobre">
 
         <!-- TÍTULO DA PÁGINA -->
@@ -54,7 +54,7 @@
             <div class="sobre-imagem">
 
                 <img
-                    src="img/sobre-nos.png"
+                    src="<?= $url_ini ?>img/sobre-nos.png"
                     alt="Cadernetas personalizadas da Anota Aí"
                 >
 
@@ -69,7 +69,7 @@
             <div class="sobre-imagem historia-imagem">
 
                 <img
-                    src="img/nossa-historia.png"
+                    src="<?= $url_ini ?>img/nossa-historia.png"
                     alt="Criação do projeto Anota Aí"
                 >
 
@@ -121,12 +121,12 @@
                 Que tal conhecer as cadernetas que criamos para você?
             </p>
 
-            <a href="produtos.php">
+            <a href="<?= $url_ini ?>produtos.php">
                 Conheça nossos produtos
             </a>
 
         </section>
 
     </main>
-<?php include "_rodape.php"; ?>
-        
+
+<?php include $url_ini . "_rodape.php"; ?>
