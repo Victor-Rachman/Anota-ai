@@ -156,6 +156,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 ?>
 
 <link rel="stylesheet" href="<?= $url_ini ?>css/conta.css">
+<link rel="stylesheet" href="<?= $url_ini ?>css/responsividade.css">
 
 <main class="pagina-conta">
 
