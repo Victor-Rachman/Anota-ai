@@ -64,7 +64,7 @@
     // cadastra o usuario
     $conn = conecta();
 
-    $busca = $conn->query("SELECT id_usuario, email FROM usuario WHERE email = '$paramLogin'");
+    $busca = $conn->query("SELECT id_usuario, email, excluido FROM usuario WHERE (not excluido) AND email = '$paramLogin'");
 
     if(!$busca->fetch())
     {
