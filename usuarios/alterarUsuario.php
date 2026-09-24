@@ -23,13 +23,13 @@ SaiSeHacker();
         $email = $linha['email'];
         $senha = $linha['senha'];
         $telefone = $linha['telefone'];
-        $imagem = $linha['imagem']; 
+        $imagem = $linha['imagem'];
         $admin = $linha['admin'];
         $excluido = $linha['excluido'];
         $data_exclusao = $linha['data_exclusao'];
     ?>
 
-    <form action="<?= $url_ini?>usuarios/updateUsuario.php" method="post" enctype="multipart/form-data">
+    <form action="<?= $url_ini ?>usuarios/updateUsuario.php" method="post" enctype="multipart/form-data">
 
         <input type="hidden" name="id" value="<?= $id ?>">
         <input type="hidden" name="imagem_atual" value="<?= $imagem ?>">
