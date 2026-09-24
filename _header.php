@@ -45,21 +45,33 @@
         </a>
 
         <div class="icones-usuario">
-            <a href="conta.php" class="btn-icone-header" title="Minha Conta" aria-label="Minha Conta">
-                <svg class="icone-header" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
-                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-                    <circle cx="12" cy="7" r="4"/>
-                </svg>
-            </a>
 
-            <a href="/carrinho.php" class="btn-icone-header" title="Meu Carrinho" aria-label="Meu Carrinho">
-                <svg class="icone-header" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
-                    <circle cx="9" cy="21" r="1"/>
-                    <circle cx="20" cy="21" r="1"/>
-                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
-                </svg>
-            </a>
-        </div>
+    <?php if ($logado): ?>
+        <a href="logout.php" class="btn-icone-header" title="Sair da conta" aria-label="Sair da conta">
+            <svg class="icone-header" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+                <path d="M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5"/>
+                <path d="M14 8l4 4-4 4"/>
+                <path d="M18 12H8"/>
+            </svg>
+        </a>
+    <?php endif; ?>
+
+    <a href="conta.php" class="btn-icone-header" title="Minha Conta" aria-label="Minha Conta">
+        <svg class="icone-header" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+        </svg>
+    </a>
+
+    <a href="/carrinho.php" class="btn-icone-header" title="Meu Carrinho" aria-label="Meu Carrinho">
+        <svg class="icone-header" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+            <circle cx="9" cy="21" r="1"/>
+            <circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+        </svg>
+    </a>
+
+</div>
     </div>
 </header>
 
