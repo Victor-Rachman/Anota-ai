@@ -5,7 +5,7 @@ SaiSeHacker();
 
     <main>
 
-        <form action="<?= $url_ini ?>/usuarios/insertUsuario.php" method="post" enctype="multipart/form-data">
+        <form action="<?= $url_ini ?>usuarios/insertUsuario.php" method="post" enctype="multipart/form-data">
 
             Nome<br>
             <input type="text" name="nome"><br><br>
@@ -25,8 +25,6 @@ SaiSeHacker();
                 <option value="1">Sim</option>
             </select><br><br>
 
-            Foto de Perfil<br>
-            <input type="file" name="imagem"><br><br>
             <input type="submit" value="Salvar">
 
         </form>
