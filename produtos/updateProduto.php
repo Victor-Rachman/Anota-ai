@@ -1,5 +1,7 @@
 <?php
     include "../model.php";
+    SaiSeHacker();
+
     $conn = conecta();
 
     $imagemAtual = $_POST['imagem_atual'] ?? 'sem foto'; //pega a imagem atual do produto

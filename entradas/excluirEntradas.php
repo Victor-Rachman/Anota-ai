@@ -1,5 +1,7 @@
 <?php
     include "../model.php";
+    SaiSeHacker();
+
     $conn = conecta();
     $id = (int)$_GET['id'];
     $varSQL = "DELETE FROM entrada WHERE id_entrada = :id ";
