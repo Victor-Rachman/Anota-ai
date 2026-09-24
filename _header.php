@@ -6,14 +6,41 @@
     $logado = isset($_SESSION['nome']);
     $nome = $_SESSION['nome'] ?? 'Entrar / Cadastrar';
     $hrefDoidao = '';
-    if(!$logado)
+
+    if (!$logado) {
         $hrefDoidao = '/login.php';
+
+    }
+
+    $fotoPerfil = '';
+
+    if ($logado && isset($_SESSION['id'])) {
+
+        $connHeader = conecta();
+
+        $sqlFoto = "SELECT imagem
+                    FROM usuario
+                    WHERE id_usuario = :id
+                    AND NOT excluido";
+
+        $stmtFoto = $connHeader->prepare($sqlFoto);
+        $stmtFoto->bindParam(':id', $_SESSION['id']);
+        $stmtFoto->execute();
+
+        $dadosFoto = $stmtFoto->fetch(PDO::FETCH_ASSOC);
+
+        if ($dadosFoto && !empty($dadosFoto['imagem'])) {
+            $fotoPerfil = $dadosFoto['imagem'];
+        }
+
+    }
 
     //Verifica a pagina atual para destacar no menu lateral
     $pagina_atual = basename($_SERVER['PHP_SELF']);
 
     function estaAtivo($nomePagina, $paginaAtual) {
         return $paginaAtual === $nomePagina ? 'ativo' : '';
+
     }
 ?>
 
@@ -63,12 +90,26 @@
         </a>
     <?php endif; ?>
 
-    <a href="conta.php" class="btn-icone-header" title="Minha Conta" aria-label="Minha Conta">
+    <a href="conta.php" class="btn-icone-header" title="Meu Perfil" aria-label="Meu Perfil">
+
+    <?php if (!empty($fotoPerfil)): ?>
+
+        <img
+            src="<?= htmlspecialchars($fotoPerfil) ?>"
+            alt="Foto de perfil"
+            class="foto-header"
+        >
+
+    <?php else: ?>
+
         <svg class="icone-header" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
             <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
             <circle cx="12" cy="7" r="4"/>
         </svg>
-    </a>
+
+    <?php endif; ?>
+
+</a>
 
     <a href="/carrinho.php" class="btn-icone-header" title="Meu Carrinho" aria-label="Meu Carrinho">
         <svg class="icone-header" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
@@ -124,5 +165,3 @@
         </li>
     </ul>
 </nav>
-</body>
-</html>
