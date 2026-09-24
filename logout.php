@@ -1,6 +1,6 @@
 <?php
 
-include $url_ini.'model.php';
+include 'model.php';
 
 session_unset();
 session_destroy();

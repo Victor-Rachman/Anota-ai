@@ -1,5 +1,5 @@
 <?php 
-  include $url_ini . "_header.php";
+  include "_header.php";
 ?>
 
   <center><h1>Monitor de vendas</h1></center>  
@@ -121,5 +121,5 @@
       echo "</table>";
 
   }   
-  include $url_ini . "_rodape.php";
+  include "_rodape.php";
 ?>

@@ -1,4 +1,4 @@
-<?php include $url_ini . "_header.php"; ?>
+<?php include "_header.php"; ?>
 
     <link rel="stylesheet" href="<?= $url_ini ?>css/contato.css">
     <link rel="stylesheet" href="<?= $url_ini ?>css/responsividade.css">
@@ -170,4 +170,4 @@
         </section>
 
     </main>
-<?php include $url_ini . "_rodape.php"; ?>
+<?php include "_rodape.php"; ?>

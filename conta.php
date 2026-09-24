@@ -1,5 +1,5 @@
 <?php
-include $url_ini . "_header.php";
+include "_header.php";
 
 $mensagem = "";
 $usuario = null;
@@ -328,4 +328,4 @@ document.getElementById('imagem').addEventListener('change', function(event) {
 });
 </script>
 
-<?php include $url_ini . "_rodape.php"; ?>
+<?php include "_rodape.php"; ?>

@@ -1,5 +1,5 @@
 <?php 
-  include $url_ini . "_header.php";
+  include "_header.php";
 ?>
 
 <h3>Redefinir a senha</h3>
@@ -46,5 +46,5 @@
 
        echo "<br><br><a href='" . $url_ini . "index.php'>Voltar</a>"; 
   }
-  include $url_ini . "_rodape.php";       
+  include "_rodape.php";       
 ?>

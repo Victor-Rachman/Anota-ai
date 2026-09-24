@@ -1,4 +1,4 @@
-<?php include $url_ini . "_header.php"; ?>
+<?php include "_header.php"; ?>
 
 <link rel="stylesheet" href="<?= $url_ini ?>css/global.css">
 <link rel="stylesheet" href="<?= $url_ini ?>css/carrinho.css">
@@ -115,4 +115,4 @@
     </div>
 </main>
 
-<?php include $url_ini . "_rodape.php"; ?>
+<?php include "_rodape.php"; ?>

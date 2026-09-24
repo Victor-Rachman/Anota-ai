@@ -1,5 +1,5 @@
 <?php 
-  include $url_ini . "_header.php"; 
+  include "_header.php"; 
 
   $mensagem = "";
 
@@ -84,4 +84,4 @@
     <!-- BOTÃO FLUTUANTE -->
     <a href="#topo" id="btnVoltarTopo">↑</a>
 
-<?php include $url_ini . "_rodape.php"; ?>
+<?php include "_rodape.php"; ?>

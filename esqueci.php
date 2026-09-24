@@ -1,5 +1,5 @@
 <?php
-   include $url_ini . "_header.php";
+   include "_header.php";
 ?>
   <form action='' method='post'>
       Enviar recuperação da senha para<br>
@@ -34,5 +34,5 @@
       } 
 
     }
-  include $url_ini . "_rodape.php";
+  include "_rodape.php";
 ?>

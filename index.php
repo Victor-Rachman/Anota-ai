@@ -7,7 +7,7 @@
     <main>
         <section class="banner" aria-label="Destaques da Anota Aí">
             <div class="slide ativo">
-                <img src="<?= $url_ini ?>img.png" alt="Cadernetas personalizadas da Anota Aí">
+                <img src="img.png" alt="Cadernetas personalizadas da Anota Aí">
                 <div class="texto-banner">
                     <h1>Anota Aí</h1>
                     <p>Cadernetas personalizadas para deixar seus estudos ainda mais a sua cara.</p>
@@ -15,19 +15,19 @@
                 </div>
             </div>
             <div class="slide">
-                <img src="<?= $url_ini ?>img/banner2.png" alt="Cadernetas personalizadas para diferentes cursos">
+                <img src="img/banner2.png" alt="Cadernetas personalizadas para diferentes cursos">
                 <div class="texto-banner">
                     <h2>Seu curso, seu estilo.</h2>
                     <p>Encontre uma caderneta que combine com você.</p>
-                    <a href="<?= $url_ini ?>produtos.php">Ver produtos</a>
+                    <a href="produtos.php">Ver produtos</a>
                 </div>
             </div>
             <div class="slide">
-                <img src="<?= $url_ini ?>img/banner3.png" alt="Produtos personalizados da Anota Aí">
+                <img src="img/banner3.png" alt="Produtos personalizados da Anota Aí">
                 <div class="texto-banner">
                     <h2>Organize suas ideias.</h2>
                     <p>Tenha suas anotações sempre com você.</p>
-                    <a href="<?= $url_ini ?>produtos.php">Comprar agora</a>
+                    <a href="produtos.php">Comprar agora</a>
                 </div>
             </div>
             <button class="seta-banner anterior" aria-label="Slide anterior">❮</button>
@@ -46,31 +46,31 @@
                 <div class="produtos-viewport"> 
                     <div class="produtos-container" id="produtos">
                         <article class="produto">
-                            <img src="<?= $url_ini ?>img/produto1.png" alt="Caderneta personalizada de Informática">
+                            <img src="img/produto1.png" alt="Caderneta personalizada de Informática">
                             <h3>Informática</h3>
                             <p>Caderneta personalizada com adesivos de Informática.</p>
-                            <a href="<?= $url_ini ?>produtos.php">Ver produto</a>
+                            <a href="produtos.php">Ver produto</a>
                         </article>
                         
                         <article class="produto">
-                            <img src="<?= $url_ini ?>img/produto2.png" alt="Caderneta personalizada de Mecânica">
+                            <img src="img/produto2.png" alt="Caderneta personalizada de Mecânica">
                             <h3>Mecânica</h3>
                             <p>Caderneta personalizada com adesivos de Mecânica.</p>
-                            <a href="<?= $url_ini ?>produtos.php">Ver produto</a>
+                            <a href="produtos.php">Ver produto</a>
                         </article>
                         
                         <article class="produto">
-                            <img src="<?= $url_ini ?>img/produto3.png" alt="Caderneta personalizada de Eletrônica">
+                            <img src="img/produto3.png" alt="Caderneta personalizada de Eletrônica">
                             <h3>Eletrônica</h3>
                             <p>Caderneta personalizada com adesivos de Eletrônica.</p>
-                            <a href="<?= $url_ini ?>produtos.php">Ver produto</a>
+                            <a href="produtos.php">Ver produto</a>
                         </article>
                         
                         <article class="produto">
                             <img src="img/produto4.png" alt="Caderneta personalizada">
                             <h3>Modelo base</h3>
                             <p>Caderneta versátil para o seu dia a dia.</p>
-                            <a href="<?= $url_ini ?>produtos.php">Ver produto</a>
+                            <a href="produtos.php">Ver produto</a>
                         </article>
                     </div>
                 </div>
@@ -101,4 +101,5 @@
             <a href="produtos.php">Ver todos os produtos</a>
         </section>
     </main>
-    <?php include $url_ini."_rodape.php"; ?>
+
+<?php include "_rodape.php"; ?>
