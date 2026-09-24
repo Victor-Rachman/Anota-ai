@@ -19,7 +19,7 @@
   // inicia a sessao ou reinicia
   session_start();
 
- $url_ini = "/loja5a/";
+ $url_ini = "/";
 
   if ( !isset ( $_SESSION['estoqueMinimo'] ) ) {
      $_SESSION['estoqueMinimo'] = 5;

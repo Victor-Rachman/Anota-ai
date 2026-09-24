@@ -4,7 +4,7 @@ SaiSeHacker();
 ?>
 
     <main>
-
+    
         <form action="<?= $url_ini ?>usuarios/insertUsuario.php" method="post" enctype="multipart/form-data">
 
             Nome<br>
@@ -18,6 +18,9 @@ SaiSeHacker();
 
             Telefone<br>
             <input type="text" name="telefone"><br><br>
+
+            Imagem<br>
+            <input type="file" name="imagem" accept=".jpg,.jpeg,.png,.webp"><br><br>
 
             Admin<br>
             <select name="admin">
