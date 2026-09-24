@@ -8,7 +8,7 @@ SaiSeHacker();
 
         $conn = conecta();  
 
-        $varSQL = " SELECT * FROM usuario WHERE excluido = false";
+        $varSQL = " SELECT * FROM usuario WHERE excluido = false ORDER BY id_usuario ASC";
         $select = $conn->query($varSQL);
         
 
@@ -40,12 +40,12 @@ SaiSeHacker();
                     <td>{$linha['telefone']}</td>
                     <td>{$linha['admin']}</td>
                     <td>{$tagImagem}</td>  
-                    <td><a href=\"alterarUsuario.php?id=".$linha['id_usuario']."\">Edit</a> <a href=\"excluirUsuario.php?id=".$linha['id_usuario']."\">Del</a></td>
+                    <td><a href=\"".$url_ini."/usuarios/alterarUsuario.php?id=".$linha['id_usuario']."\">Edit</a> <a href=\"".$url_ini."/usuarios/excluirUsuario.php?id=".$linha['id_usuario']."\">Del</a></td>
                 </tr>";   
         }
 
         echo "</table>
-              <a href='adicionarUsuario.php'>
+              <a href='".$url_ini."/usuarios/adicionarUsuario.php'>
                  Adicionar</center>
               </a>";                    
         

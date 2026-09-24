@@ -5,7 +5,7 @@ SaiSeHacker();
 
     <main>
 
-        <form action="insertUsuario.php" method="post" enctype="multipart/form-data">
+        <form action="<?= $url_ini ?>/usuarios/insertUsuario.php" method="post" enctype="multipart/form-data">
 
             Nome<br>
             <input type="text" name="nome"><br><br>

@@ -28,7 +28,7 @@ SaiSeHacker();
         $data_exclusao = $linha['data_exclusao'];
     ?>
 
-    <form action="updateUsuario.php" method="post">
+    <form action="<?= $url_ini?>/usuarios/updateUsuario.php" method="post">
 
         <input type="hidden" name="id" value="<?= $id ?>">
 
@@ -60,6 +60,11 @@ SaiSeHacker();
                 Sim
             </option>
         </select>
+
+        <br><br>
+
+        Foto de Perfil<br>
+            <input type="file" name="imagem">
 
         <br><br>
 
