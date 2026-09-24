@@ -19,6 +19,8 @@
   // inicia a sessao ou reinicia
   session_start();
 
+  
+
   if ( !isset ( $_SESSION['estoqueMinimo'] ) ) {
      $_SESSION['estoqueMinimo'] = 5;
   } 

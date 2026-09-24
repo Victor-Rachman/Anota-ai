@@ -1,8 +1,8 @@
 
 <?php include "_header.php"; ?>
 
-    <link rel="stylesheet" href="css/home.css">
-    <link rel="stylesheet" href="css/responsividade.css">
+    <link rel="stylesheet" href="/css/home.css">
+    <link rel="stylesheet" href="/css/responsividade.css">
     <link rel="icon" href="img/logo-oficial.jpg" type="image/jpeg">
     <main>
         <section class="banner" aria-label="Destaques da Anota Aí">
