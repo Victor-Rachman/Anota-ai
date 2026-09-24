@@ -1,4 +1,5 @@
 <?php 
+  include "_header.php"; 
 
   $mensagem = "";
 
@@ -21,14 +22,14 @@
       {
         $_SESSION['id'] = $id;
         $_SESSION['nome'] = $paramNome;
-        header("Location: index.php");
+        echo "<script>window.location.href = 'index.php';</script>";
         exit;
       }
     }
     $mensagem = "Erro ao cadastrar";
   }
 
-  include "_header.php"; 
+  
 ?>
 
     <link rel="stylesheet" href="css/login.css" />
