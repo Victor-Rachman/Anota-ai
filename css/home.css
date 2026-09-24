@@ -297,3 +297,126 @@ main {
     border-radius: 4px;
     font-weight: bold;
 }
+
+/* ==========================================
+   PAINEL DO ADMINISTRADOR
+   ========================================== */
+
+.painel-admin {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 30px;
+    border-radius: 16px;
+    background: #f7f3ed;
+}
+
+.painel-admin .titulo-secao {
+    margin-bottom: 25px;
+}
+
+
+/* CONTAINER DOS BOTÕES */
+
+.botoes-admin {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+
+/* BOTÃO */
+
+.botao-admin {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 22px;
+
+    text-decoration: none;
+
+    background: white;
+
+    border-radius: 12px;
+
+    border: 1px solid #e2ddd5;
+
+    transition: 0.2s ease;
+}
+
+
+/* EFEITO AO PASSAR O MOUSE */
+
+.botao-admin:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+
+/* ÍCONE */
+
+.icone-admin {
+    width: 52px;
+    height: 52px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border: 1px solid #9baa91;
+    border-radius: 50%;
+
+    background: #a7b59c;
+}
+
+
+.icone-admin svg {
+    width: 26px;
+    height: 26px;
+
+    fill: none;
+    stroke: #344239;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+/* TEXTO */
+
+.botao-admin {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    padding: 18px 20px;
+
+    text-decoration: none;
+
+    background: #f5f1e8;
+
+    border: 1px solid #a7b59c;
+    border-radius: 14px;
+
+    transition: 0.2s ease;
+}
+
+.botao-admin:hover {
+    background: #e9e4d9;
+    transform: translateY(-2px);
+}
+
+
+.botao-admin strong {
+    font-size: 18px;
+    color: #2c2c2c;
+}
+
+
+.botao-admin small {
+    font-size: 13px;
+    color: #777;
+}

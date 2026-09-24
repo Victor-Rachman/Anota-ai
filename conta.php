@@ -38,9 +38,16 @@ if (!$usuario) {
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $novoNome = trim($_POST['nome'] ?? '');
+    $novoTelefone = trim($_POST['telefone'] ?? '');
 
     if ($novoNome === '') {
+
         $mensagem = "Digite seu nome.";
+
+    } elseif ($novoTelefone === '') {
+
+        $mensagem = "Digite seu telefone.";
+
     } else {
 
         $imagem = $usuario['imagem'];
@@ -126,12 +133,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             $sql = "UPDATE usuario
                     SET nome = :nome,
+                        telefone = :telefone,
                         imagem = :imagem
                     WHERE id_usuario = :id";
 
             $stmt = $conn->prepare($sql);
 
             $stmt->bindParam(':nome', $novoNome);
+            $stmt->bindParam(':telefone', $novoTelefone);
             $stmt->bindParam(':imagem', $imagem);
             $stmt->bindParam(':id', $idUsuario);
 
@@ -142,6 +151,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 // Atualiza os dados mostrados na página
                 $usuario['nome'] = $novoNome;
+                $usuario['telefone'] = $novoTelefone;
                 $usuario['imagem'] = $imagem;
 
                 $mensagem = "Perfil atualizado com sucesso!";
@@ -171,41 +181,41 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             <div class="foto-perfil">
 
-    <?php if (!empty($usuario['imagem'])): ?>
+                <?php if (!empty($usuario['imagem'])): ?>
 
-        <img
-            src="<?= $url_ini . htmlspecialchars($usuario['imagem']) ?>"
-            alt="Foto de perfil"
-            class="imagem-perfil"
-            id="preview-foto"
-        >
+                    <img
+                        src="<?= $url_ini . htmlspecialchars($usuario['imagem']) ?>"
+                        alt="Foto de perfil"
+                        class="imagem-perfil"
+                        id="preview-foto"
+                    >
 
-    <?php else: ?>
+                <?php else: ?>
 
-        <div class="imagem-perfil sem-foto" id="preview-foto">
-            <svg viewBox="0 0 24 24" fill="none"
-                 stroke="currentColor" stroke-width="1.2">
-                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-                <circle cx="12" cy="7" r="4"/>
-            </svg>
-        </div>
+                    <div class="imagem-perfil sem-foto" id="preview-foto">
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                    </div>
 
-    <?php endif; ?>
+                <?php endif; ?>
 
-    <label for="imagem" class="btn-imagem">
-        Escolher foto
-    </label>
+                <label for="imagem" class="btn-imagem">
+                    Escolher foto
+                </label>
 
-    <input
-        type="file"
-        id="imagem"
-        name="imagem"
-        accept=".jpg,.jpeg,.png,.webp"
-    >
+                <input
+                    type="file"
+                    id="imagem"
+                    name="imagem"
+                    accept=".jpg,.jpeg,.png,.webp"
+                >
 
-    <small>JPG, PNG ou WEBP — máximo 2 MB</small>
+                <small>JPG, PNG ou WEBP — máximo 2 MB</small>
 
-</div>
+            </div>
 
 
             <div class="form-grupo">
@@ -237,17 +247,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </div>
 
 
-           <div class="form-grupo">
+            <div class="form-grupo">
 
-            <label for="telefone">Telefone</label>
+                <label for="telefone">Telefone</label>
 
-            <input
-                type="text"
-                id="telefone"
-                name="telefone"
-                value="<?= htmlspecialchars($usuario['telefone']) ?>"
-                required
-            >
+                <input
+                    type="text"
+                    id="telefone"
+                    name="telefone"
+                    value="<?= htmlspecialchars($usuario['telefone']) ?>"
+                    required
+                >
 
             </div>
 
