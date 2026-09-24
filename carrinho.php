@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="css/responsividade.css">
 <link rel="icon" href="img/logo-oficial.jpg" type="image/jpeg">
 
-<script src="js/carrinho.js" defer></script>
+<script src="/js/carrinho.js" defer></script>
 
 <main class="container-carrinho">
     <header class="titulo-secao">
