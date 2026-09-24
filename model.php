@@ -68,6 +68,9 @@
 
     if(!$busca->fetch())
     {
+      $busca = $conn->query("SELECT id_usuario, email, excluido FROM usuario WHERE email = '$paramLogin'");
+      if($busca)
+        $conn->exec("DELETE FROM usuario WHERE email = '$paramLogin'");
       $linhas = $conn->exec("INSERT INTO usuario (nome, email, telefone, senha, imagem, admin, excluido) 
                 VALUES ('$paramNome', '$paramLogin', '$paramTel', '$paramSenha', '$paramFoto', false, false)");
       if($linhas > 0)
