@@ -237,16 +237,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </div>
 
 
-            <div class="form-grupo">
+           <div class="form-grupo">
 
-                <label for="telefone">Telefone</label>
+            <label for="telefone">Telefone</label>
 
-                <input
-                    type="text"
-                    id="telefone"
-                    value="<?= htmlspecialchars($usuario['telefone']) ?>"
-                    disabled
-                >
+            <input
+                type="text"
+                id="telefone"
+                name="telefone"
+                value="<?= htmlspecialchars($usuario['telefone']) ?>"
+                required
+            >
 
             </div>
 
