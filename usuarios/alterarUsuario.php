@@ -23,6 +23,7 @@ SaiSeHacker();
         $email = $linha['email'];
         $senha = $linha['senha'];
         $telefone = $linha['telefone'];
+        $admin = $linha['admin'];
         $excluido = $linha['excluido'];
         $data_exclusao = $linha['data_exclusao'];
     ?>
@@ -41,9 +42,13 @@ SaiSeHacker();
         <input type="password" name="senha" value="<?= $senha ?>"><br><br>
 
         Telefone<br>
-        <input type="text" name="telefone" value="<?= $telefone ?>">
+        <input type="text" name="telefone" value="<?= $telefone ?>"><br><br>
 
-        <br><br>
+        Admin<br>
+        <select name="admin">
+            <option value="0" <?= $admin == false ? 'selected' : '' ?>>Não</option>
+            <option value="1" <?= $admin == true ? 'selected' : '' ?>>Sim</option>
+        </select><br><br>
 
         Excluído<br>
         <select name="excluido">
@@ -68,4 +73,3 @@ SaiSeHacker();
     </form>
     </main>
 <?php include "../_rodape.php";?>
-
