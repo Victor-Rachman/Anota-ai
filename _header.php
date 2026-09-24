@@ -23,7 +23,7 @@
 <!--Cabeçalho de Busca-->
     <header id="topo">
     <div class="logo">
-        <a href="index.php">
+        <a href="/index.php">
             <img src="/img/logo-oficial.jpg" alt="Logo da Anota Aí">
         </a>
     </div>
