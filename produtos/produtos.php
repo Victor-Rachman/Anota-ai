@@ -44,5 +44,5 @@ SaiSeHacker();
                  Adicionar</center>
               </a>";                    
     ?> 
-<main>
+</main>
 <?php include "../_rodape.php";?>
