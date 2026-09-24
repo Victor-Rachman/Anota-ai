@@ -1,5 +1,6 @@
 <?php 
 include "../_header.php";
+SaiSeHacker();
 ?>
 
     <main>
@@ -36,6 +37,7 @@ include "../_header.php";
                     <td>{$linha['email']}</td>
                     <td>{$linha['senha']}</td>
                     <td>{$linha['telefone']}</td>
+                    <td>{$linha['admin']}</td>
                     <td>{$tagImagem}</td>  
                     <td><a href=\"alterarUsuario.php?id=".$linha['id_usuario']."\">Edit</a> <a href=\"excluirUsuario.php?id=".$linha['id_usuario']."\">Del</a></td>
                 </tr>";   

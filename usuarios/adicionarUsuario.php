@@ -1,5 +1,6 @@
 <?php 
 include "../_header.php";
+SaiSeHacker();
 ?>
 
     <main>
@@ -17,6 +18,12 @@ include "../_header.php";
 
             Telefone<br>
             <input type="text" name="telefone"><br><br>
+
+            Admin<br>
+            <select name="admin">
+                <option value="0">Não</option>
+                <option value="1">Sim</option>
+            </select><br><br>
 
             Foto de Perfil<br>
             <input type="file" name="imagem"><br><br>

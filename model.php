@@ -310,4 +310,17 @@
     return $arquivoNovo;  
   }
 
+  function SaiSeHacker() 
+  {
+    $autorizadoAdmin = 
+       ( ( isset( $_SESSION['sessaoAdmin'] ) ) and 
+         ( $_SESSION['sessaoAdmin'] == true ) );
+
+    // se nao for
+    if ( !$autorizadoAdmin ) {
+       echo "<script>window.location.href = '/index.php';</script>";
+       exit;   //// encerra a pagina e qquer conteudo lido 
+    }     
+  }
+
 ?>

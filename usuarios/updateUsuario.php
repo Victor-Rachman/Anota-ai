@@ -1,5 +1,6 @@
 <?php
     include "../model.php";
+    SaiSeHacker();
     
     $conn = conecta();
 

@@ -1,0 +1,316 @@
+/* titulo */
+.titulo-secao h1 {
+    font-family: var(--fonte-titulo);
+    font-size: 2rem;
+    color: var(--verde-escuro);
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.titulo-secao p {
+    font-size: 0.95rem;
+    color: rgba(45, 74, 62, 0.7);
+}
+
+/* body real do carrinho*/
+.container-carrinho {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+.carrinho-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+    margin-top: 30px;
+}
+
+@media (min-width: 850px) {
+    .carrinho-grid {
+        grid-template-columns: 1fr 340px;
+        align-items: start;
+    }
+}
+
+/* Lista de Produtos */
+.carrinho-itens {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.item-carrinho {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background-color: var(--branco);
+    padding: 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(45, 74, 62, 0.12);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.item-carrinho:hover {
+    box-shadow: 0 6px 20px rgba(45, 74, 62, 0.08);
+}
+
+.item-imagem img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+    background-color: rgba(45, 74, 62, 0.04);
+}
+
+.item-detalhes {
+    flex: 1;
+}
+
+.item-detalhes h3 {
+    font-size: 1.05rem;
+    color: var(--texto-escuro);
+    margin-bottom: 4px;
+    font-weight: 600;
+}
+
+.item-categoria {
+    font-size: 0.8rem;
+    color: rgba(0, 0, 0, 0.6);
+    margin-bottom: 6px;
+}
+
+.preco-unitario {
+    font-size: 0.85rem;
+    color: var(--verde-escuro);
+    font-weight: 600;
+}
+
+/* Ações e Controles de Quantidade */
+.item-acoes {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.controle-qtd {
+    display: flex;
+    align-items: center;
+    border: 1px solid rgba(45, 74, 62, 0.2);
+    border-radius: 20px;
+    overflow: hidden;
+    background-color: var(--bege);
+}
+
+.btn-qtd {
+    background: transparent;
+    border: none;
+    width: 28px;
+    height: 28px;
+    cursor: pointer;
+    font-weight: bold;
+    color: var(--texto-escuro);
+    transition: background-color 0.2s ease;
+}
+
+.btn-qtd:hover {
+    background-color: var(--rosa-claro);
+}
+
+.input-qtd {
+    width: 32px;
+    text-align: center;
+    border: none;
+    background: transparent;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--texto-escuro);
+}
+
+/* Esconde as setinhas do input number */
+.input-qtd::-webkit-outer-spin-button,
+.input-qtd::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.btn-remover {
+    background: transparent;
+    border: none;
+    color: #d9534f;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    border-radius: 50%;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-remover:hover {
+    background-color: rgba(217, 83, 79, 0.1);
+    transform: scale(1.1);
+}
+
+.item-subtotal {
+    text-align: right;
+    min-width: 90px;
+}
+
+.label-subtotal {
+    display: block;
+    font-size: 0.75rem;
+    color: rgba(0, 0, 0, 0.5);
+}
+
+.valor-subtotal {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--verde-escuro);
+}
+
+/* Resumo da Compra */
+.resumo-compra {
+    background-color: var(--branco);
+    padding: 24px;
+    border-radius: 12px;
+    border: 1px solid rgba(45, 74, 62, 0.12);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+    position: sticky;
+    top: 20px;
+}
+
+.resumo-compra h2 {
+    font-family: var(--fonte-titulo);
+    font-size: 1.4rem;
+    color: var(--verde-escuro);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--bege);
+}
+
+.linha-resumo {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+    color: var(--texto-escuro);
+}
+
+.cupom-desconto {
+    display: flex;
+    gap: 8px;
+    margin: 20px 0;
+}
+
+.cupom-desconto input {
+    flex: 1;
+    padding: 8px 12px;
+    border: 1px solid var(--rosa-claro);
+    border-radius: 20px;
+    font-size: 0.82rem;
+    outline: none;
+    background-color: rgba(255, 255, 255, 0.65);
+    color: var(--verde-escuro);
+}
+
+.cupom-desconto input:focus {
+    border-color: var(--terracotta);
+    background-color: var(--branco);
+}
+
+.cupom-desconto button {
+    padding: 8px 16px;
+    background-color: var(--verde-escuro);
+    color: var(--branco);
+    border: none;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.cupom-desconto button:hover {
+    background-color: var(--terracotta);
+}
+
+.divisor-resumo {
+    border: none;
+    border-top: 1px solid var(--bege);
+    margin: 16px 0;
+}
+
+.linha-resumo.total {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--verde-escuro);
+    margin-bottom: 20px;
+}
+
+.btn-finalizar {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--terracotta);
+    color: var(--branco);
+    border: none;
+    border-radius: 25px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 12px;
+}
+
+.btn-finalizar:hover {
+    background-color: var(--verde-escuro);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.link-continuar {
+    display: block;
+    text-align: center;
+    color: var(--terracotta);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.link-continuar:hover {
+    color: var(--verde-escuro);
+    text-decoration: underline;
+}
+
+/* Carrinho Vazio */
+.carrinho-vazio {
+    text-align: center;
+    padding: 50px 20px;
+    background: var(--branco);
+    border-radius: 12px;
+    border: 1px solid rgba(45, 74, 62, 0.12);
+}
+
+.carrinho-vazio p {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    color: rgba(0, 0, 0, 0.6);
+}
+
+.carrinho-vazio .btn-voltar {
+    display: inline-block;
+    padding: 10px 24px;
+    background-color: var(--terracotta);
+    color: var(--branco);
+    text-decoration: none;
+    border-radius: 25px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+}
+
+.carrinho-vazio .btn-voltar:hover {
+    background-color: var(--verde-escuro);
+}

@@ -24,6 +24,11 @@
       //salva numa session o id e o nome
       $_SESSION['id'] = $id;
       $_SESSION['nome'] = $paramNome;
+      if($paramAdmim)
+        $_SESSION['sessaoAdmin'] = true;
+      else
+        $_SESSION['sessaoAdmin'] = false;
+      
       echo "<script>window.location.href = 'index.php';</script>";
       exit;
     }

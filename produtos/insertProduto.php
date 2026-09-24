@@ -1,6 +1,7 @@
 <?php
 
 include "../model.php";
+SaiSeHacker();
 
 if (empty($_POST)) {
     header("Location: entradas.php");

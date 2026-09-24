@@ -1,5 +1,6 @@
 <?php 
 include "../_header.php";
+SaiSeHacker();
 ?>
 
     <main>
@@ -43,5 +44,5 @@ include "../_header.php";
                  Adicionar</center>
               </a>";                    
     ?> 
-<main>
+</main>
 <?php include "../_rodape.php";?>
