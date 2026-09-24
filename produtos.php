@@ -65,7 +65,7 @@
 
                         <div class="acoes-produto">
                             <a
-                                href="carrinho.html"
+                                href="carrinho.php"
                                 class="btn-comprar"
                             >
                                 Comprar
@@ -120,7 +120,7 @@
 
                         <div class="acoes-produto">
                             <a
-                                href="carrinho.html"
+                                href="carrinho.php"
                                 class="btn-comprar"
                             >
                                 Comprar
@@ -175,7 +175,7 @@
 
                         <div class="acoes-produto">
                             <a
-                                href="carrinho.html"
+                                href="carrinho.php"
                                 class="btn-comprar"
                             >
                                 Comprar
@@ -230,7 +230,7 @@
 
                         <div class="acoes-produto">
                             <a
-                                href="carrinho.html"
+                                href="carrinho.php"
                                 class="btn-comprar"
                             >
                                 Comprar

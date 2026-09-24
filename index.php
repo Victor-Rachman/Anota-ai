@@ -11,7 +11,7 @@
                 <div class="texto-banner">
                     <h1>Anota Aí</h1>
                     <p>Cadernetas personalizadas para deixar seus estudos ainda mais a sua cara.</p>
-                    <a href="produtos.html">Conheça nossos produtos</a>
+                    <a href="produtos.php">Conheça nossos produtos</a>
                 </div>
             </div>
             <div class="slide">
@@ -19,7 +19,7 @@
                 <div class="texto-banner">
                     <h2>Seu curso, seu estilo.</h2>
                     <p>Encontre uma caderneta que combine com você.</p>
-                    <a href="produtos.html">Ver produtos</a>
+                    <a href="produtos.php">Ver produtos</a>
                 </div>
             </div>
             <div class="slide">
@@ -27,7 +27,7 @@
                 <div class="texto-banner">
                     <h2>Organize suas ideias.</h2>
                     <p>Tenha suas anotações sempre com você.</p>
-                    <a href="produtos.html">Comprar agora</a>
+                    <a href="produtos.php">Comprar agora</a>
                 </div>
             </div>
             <button class="seta-banner anterior" aria-label="Slide anterior">❮</button>
@@ -49,28 +49,28 @@
                             <img src="img/produto1.png" alt="Caderneta personalizada de Informática">
                             <h3>Informática</h3>
                             <p>Caderneta personalizada com adesivos de Informática.</p>
-                            <a href="produtos.html">Ver produto</a>
+                            <a href="produtos.php">Ver produto</a>
                         </article>
                         
                         <article class="produto">
                             <img src="img/produto2.png" alt="Caderneta personalizada de Mecânica">
                             <h3>Mecânica</h3>
                             <p>Caderneta personalizada com adesivos de Mecânica.</p>
-                            <a href="produtos.html">Ver produto</a>
+                            <a href="produtos.php">Ver produto</a>
                         </article>
                         
                         <article class="produto">
                             <img src="img/produto3.png" alt="Caderneta personalizada de Eletrônica">
                             <h3>Eletrônica</h3>
                             <p>Caderneta personalizada com adesivos de Eletrônica.</p>
-                            <a href="produtos.html">Ver produto</a>
+                            <a href="produtos.php">Ver produto</a>
                         </article>
                         
                         <article class="produto">
                             <img src="img/produto4.png" alt="Caderneta personalizada">
                             <h3>Modelo base</h3>
                             <p>Caderneta versátil para o seu dia a dia.</p>
-                            <a href="produtos.html">Ver produto</a>
+                            <a href="produtos.php">Ver produto</a>
                         </article>
                     </div>
                 </div>
@@ -98,7 +98,7 @@
         <section class="chamada">
             <h2>Gostou?</h2>
             <p>Encontre a caderneta perfeita para você.</p>
-            <a href="produtos.html">Ver todos os produtos</a>
+            <a href="produtos.php">Ver todos os produtos</a>
         </section>
     </main>
     <?php include "_rodape.php"; ?>

@@ -121,7 +121,7 @@
                 Que tal conhecer as cadernetas que criamos para você?
             </p>
 
-            <a href="produtos.html">
+            <a href="produtos.php">
                 Conheça nossos produtos
             </a>
 
