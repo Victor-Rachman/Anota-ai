@@ -238,6 +238,7 @@ main {
     color: #ffffff;
     border-color: #2D4A3E;
 }
+
 /* outros */
 .diferenciais {
     width: 100%;
@@ -309,74 +310,60 @@ main {
     padding: 30px;
     border-radius: 16px;
     background: #f7f3ed;
+    box-sizing: border-box; /* Garante que o padding não aumente a largura total */
 }
 
 .painel-admin .titulo-secao {
     margin-bottom: 25px;
 }
 
-
 /* CONTAINER DOS BOTÕES */
-
 .botoes-admin {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); /* Reduzido levemente para ecrãs intermédios */
     gap: 20px;
+    width: 100%;
+    box-sizing: border-box;
 }
 
-
-/* BOTÃO */
-
+/* BOTÃO UNIFICADO */
 .botao-admin {
     display: flex;
     align-items: center;
-    gap: 15px;
-
-    padding: 22px;
-
+    gap: 16px;
+    padding: 18px 20px;
     text-decoration: none;
-
-    background: white;
-
-    border-radius: 12px;
-
-    border: 1px solid #e2ddd5;
-
+    background: #f5f1e8;
+    border: 1px solid #a7b59c;
+    border-radius: 14px;
     transition: 0.2s ease;
+    box-sizing: border-box;
+    width: 100%; /* Força o botão a respeitar a largura da coluna */
 }
 
-
 /* EFEITO AO PASSAR O MOUSE */
-
 .botao-admin:hover {
+    background: #e9e4d9;
     transform: translateY(-3px);
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
 }
 
-
 /* ÍCONE */
-
 .icone-admin {
     width: 52px;
     height: 52px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     flex-shrink: 0;
-
     border: 1px solid #9baa91;
     border-radius: 50%;
-
     background: #a7b59c;
 }
-
 
 .icone-admin svg {
     width: 26px;
     height: 26px;
-
     fill: none;
     stroke: #344239;
     stroke-width: 1.4;
@@ -384,39 +371,72 @@ main {
     stroke-linejoin: round;
 }
 
-
-/* TEXTO */
-
-.botao-admin {
+/* TEXTOS DENTRO DO BOTÃO */
+.botao-admin span {
     display: flex;
-    align-items: center;
-    gap: 16px;
-
-    padding: 18px 20px;
-
-    text-decoration: none;
-
-    background: #f5f1e8;
-
-    border: 1px solid #a7b59c;
-    border-radius: 14px;
-
-    transition: 0.2s ease;
+    flex-direction: column;
+    overflow: hidden; /* Evita que textos muito grandes quebrem o layout */
 }
-
-.botao-admin:hover {
-    background: #e9e4d9;
-    transform: translateY(-2px);
-}
-
 
 .botao-admin strong {
     font-size: 18px;
     color: #2c2c2c;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
-
 
 .botao-admin small {
     font-size: 13px;
     color: #777;
+}
+
+/* ==========================================
+   MEDIA QUERIES (Telas menores)
+   ========================================== */
+@media (max-width: 768px) {
+    /* Ajustes no painel principal no mobile */
+    .painel-admin {
+        width: 100%; /* Usa todo o espaço disponível */
+        padding: 25px 15px; /* Reduz as margens laterais internas */
+        margin: 20px 0;
+        border-radius: 0; /* Opcional: remove as bordas redondas se encostar nas laterais do ecrã */
+    }
+
+    /* A MAGIA ACONTECE AQUI: Força exatamente 1 coluna no telemóvel */
+    .botoes-admin {
+        grid-template-columns: 1fr; 
+        gap: 12px;
+    }
+
+    /* Reduz levemente o tamanho dos botões */
+    .botao-admin {
+        padding: 15px;
+        gap: 15px;
+    }
+
+    /* Diminui os ícones para poupar espaço */
+    .icone-admin {
+        width: 46px;
+        height: 46px;
+    }
+
+    .icone-admin svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    /* Ajusta os textos do admin para telas pequenas */
+    .botao-admin strong {
+        font-size: 17px;
+    }
+
+    .botao-admin small {
+        font-size: 12px;
+    }
+    
+    /* Responsividade extra para os cards de produtos no mobile */
+    .produto {
+        flex: 0 0 100%;
+    }
 }
