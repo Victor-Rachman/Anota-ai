@@ -31,7 +31,7 @@
 
     </div>
 
-    <a href="#topo" id="btnVoltarTopo" aria-label="Voltar ao topo">
+    <a href="javascript:void(0);" id="btnVoltarTopo" aria-label="Voltar ao topo">
         ↑
     </a>
 

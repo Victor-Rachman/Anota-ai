@@ -1,5 +1,11 @@
 <?php 
 include "../_header.php";
+?>
+
+<link rel="stylesheet" href="<?= $url_ini ?>css/responsividade.css">
+<link rel="stylesheet" href="<?= $url_ini ?>css/responsividade-crud.css">
+
+<?php
 SaiSeHacker();
 ?>
 

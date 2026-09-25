@@ -57,14 +57,25 @@ document.addEventListener("DOMContentLoaded", function() {
 // botao topo
     const btnTopo = document.getElementById("btnVoltarTopo");
 
-    window.addEventListener("scroll", function() {
-        if (window.scrollY > 300) {
-            btnTopo.classList.add("mostrar");
-        } else {
-            btnTopo.classList.remove("mostrar");
-        }
-        
-    });
+    if (btnTopo) {
+        window.addEventListener("scroll", function() {
+            if (window.scrollY > 300) {
+                btnTopo.classList.add("mostrar");
+            } else {
+                btnTopo.classList.remove("mostrar");
+            }
+        });
+
+        btnTopo.addEventListener("click", function(event) {
+            event.preventDefault();
+
+            window.scrollTo({
+                top: 0,
+                left: 0,
+                behavior: "smooth"
+            });
+        });
+    }
 
 
 
@@ -80,4 +91,3 @@ document.addEventListener("DOMContentLoaded", function() {
             document.body.classList.remove('menu-expandido');
         });
     }
-
