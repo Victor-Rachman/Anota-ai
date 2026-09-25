@@ -23,11 +23,12 @@ SaiSeHacker();
                 </tr>";
 
         while ( $linha = $select->fetch() ) {
-            if (!empty($linha['imagem']) && file_exists($linha['imagem'])) {
-        $tagImagem = "<img src='{$linha['imagem']}' width='80' alt='{$linha['nome']}'>";
-    } else {
-        $tagImagem = "<i>Sem foto</i>";
-    }
+            $arquivo = $linha['imagem'];
+            if(!empty($linha['imagem']) && file_exists("../".$arquivo)){
+                $tagImagem = "<img src='$url_ini/$arquivo' width='80' height='auto' alt='{$linha['nome']}'>";
+            }else{
+                $tagImagem = "<i>Sem foto</i>";
+            }   
             echo "
                 <tr>
                     <td>{$linha['id_produto']}</td>

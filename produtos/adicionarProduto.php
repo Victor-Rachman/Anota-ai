@@ -16,7 +16,7 @@ SaiSeHacker();
         <input type="number" step="0.01" name="valor_unitario"><br><br>
 
         Imagem<br>
-        <input type="file" name="imagem"><br><br>''
+        <input type="file" name="imagem" accept=".jpg,.jpeg,.png,.webp"><br><br>
 
         <input type="submit" value="Salvar">
 

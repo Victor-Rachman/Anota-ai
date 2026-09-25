@@ -60,20 +60,20 @@ SaiSeHacker();
         <br><br>
         
         Imagem Atual<br>
-        <?php if (!empty($imagem) && file_exists($imagem)): ?>
-            <img src="<?= $imagem ?>" width="100" alt="Imagem do Produto"><br>
+        <?php if (!empty($imagem) && file_exists("../" . $imagem)): ?>
+            <img src="<?= $url_ini . $imagem ?>" width="100" alt="Imagem do Produto"><br>
         <?php else: ?>
             <i>Sem imagem cadastrada</i><br>
         <?php endif; ?>
 
         <br>Trocar Imagem (Opcional)<br>
-        <input type="file" name="imagem">
+        <input type="file" name="imagem" accept=".jpg,.jpeg,.png,.webp">
 
         <br><br>
 
         <input type="submit" value="Salvar">
 
     </form>
-        </main>
+    </main>
 
 <?php include "../_rodape.php";?>
