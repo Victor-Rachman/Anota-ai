@@ -44,11 +44,28 @@
     width: 100%;
 
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
+
+    grid-template-areas: 
+        "missao visao"
+        " valores valores ";
+
 
     gap: 30px;
 
     align-items: start;
+}
+
+.missao{
+    grid-area: missao;
+}
+
+.visao{
+    grid-area: visao;
+}
+
+.valores{
+    grid-area: valores;
 }
 
 
@@ -225,6 +242,7 @@
 ================================ */
 
 .bloco-mvv.aberto .indicador-mvv {
+    
     transform: rotate(45deg);
 
     background-color: var(--terracotta);
@@ -256,13 +274,15 @@
    CONTEÚDO ABERTO
 ================================ */
 
-.bloco-mvv.aberto .conteudo-mvv {
-    max-height: 1600px;
+.bloco-mvv.aberto .conteudo-mvv,
+.bloco-mvv.aberto:hover .conteudo-mvv{
+    max-height: 500px;
 
     padding: 0 35px 40px;
 
     opacity: 1;
 }
+
 
 
 /* ================================
@@ -376,7 +396,8 @@
 @media (max-width: 900px) {
 
     .container-mvv {
-        grid-template-columns: 1fr;
+        display:flex;
+        flex-direction: column;
     }
 
     .cabecalho-mvv {

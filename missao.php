@@ -22,7 +22,7 @@
         <div class="container-mvv">
 
     <!-- MISSÃO -->
-    <article class="bloco-mvv">
+    <article class="bloco-mvv missao">
 
         <button class="cabecalho-mvv" type="button">
 
@@ -68,7 +68,7 @@
 
 
     <!-- VISÃO -->
-    <article class="bloco-mvv">
+    <article class="bloco-mvv visao">
 
         <button class="cabecalho-mvv" type="button">
 
@@ -117,7 +117,7 @@
 
 
     <!-- VALORES -->
-    <article class="bloco-mvv">
+    <article class="bloco-mvv valores">
 
         <button class="cabecalho-mvv" type="button">
 
