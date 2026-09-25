@@ -270,7 +270,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     /* =========================================
-       ABRIR PRODUTO
+       ABRIR PRODUTO sla
     ========================================= */
 
     cards.forEach(function (card) {
