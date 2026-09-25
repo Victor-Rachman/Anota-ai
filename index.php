@@ -94,9 +94,6 @@
     <section class="banner" aria-label="Destaques da Anota Aí">
 
         <div class="slide ativo">
-
-            <img src="img.png" alt="Cadernetas personalizadas da Anota Aí">
-
             <div class="texto-banner">
 
                 <h1>Anota Aí</h1>
@@ -218,7 +215,7 @@
                     <article class="produto">
 
                         <img
-                            src="img/produto1.png"
+                            src="img/produto1.jpg"
                             alt="Caderneta personalizada de Informática"
                         >
 
@@ -238,7 +235,7 @@
                     <article class="produto">
 
                         <img
-                            src="img/produto2.png"
+                            src="img/produto2.jpg"
                             alt="Caderneta personalizada de Mecânica"
                         >
 
@@ -258,7 +255,7 @@
                     <article class="produto">
 
                         <img
-                            src="img/produto3.png"
+                            src="img/produto3.jpg"
                             alt="Caderneta personalizada de Eletrônica"
                         >
 
@@ -278,7 +275,7 @@
                     <article class="produto">
 
                         <img
-                            src="img/produto4.png"
+                            src="img/produto4.jpg"
                             alt="Caderneta personalizada"
                         >
 

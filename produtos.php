@@ -40,7 +40,7 @@
 
                 <div class="imagem-produto">
                     <img
-                        src="<?= $url_ini ?>img/produto1.png"
+                        src="img/produto1.jpg"
                         alt="Caderneta personalizada de Informática"
                     >
                 </div>
@@ -95,7 +95,7 @@
 
                 <div class="imagem-produto">
                     <img
-                        src="<?= $url_ini ?>img/produto2.png"
+                        src="img/produto2.jpg"
                         alt="Caderneta personalizada de Mecânica"
                     >
                 </div>
@@ -150,7 +150,7 @@
 
                 <div class="imagem-produto">
                     <img
-                        src="<?= $url_ini ?>img/produto3.png"
+                        src="img/produto3.jpg"
                         alt="Caderneta personalizada de Eletrônica"
                     >
                 </div>
@@ -205,7 +205,7 @@
 
                 <div class="imagem-produto">
                     <img
-                        src="<?= $url_ini ?>img/produto4.png"
+                        src="img/produto4.jpg"
                         alt="Caderneta modelo base"
                     >
                 </div>

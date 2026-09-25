@@ -54,7 +54,7 @@
             <div class="sobre-imagem">
 
                 <img
-                    src="<?= $url_ini ?>img/sobre-nos.png"
+                    src="img/produto1.jpg"
                     alt="Cadernetas personalizadas da Anota Aí"
                 >
 
@@ -69,7 +69,7 @@
             <div class="sobre-imagem historia-imagem">
 
                 <img
-                    src="<?= $url_ini ?>img/nossa-historia.png"
+                    src="img/nos.jpg"
                     alt="Criação do projeto Anota Aí"
                 >
 
