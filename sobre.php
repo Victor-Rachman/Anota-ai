@@ -99,7 +99,7 @@
     </section>
 
 
-    <!-- DESENVOLVEDORES -->
+    <!-- DESENVOLVEDORES legais -->
     <section class="desenvolvedores">
 
         <div class="desenvolvedores-cabecalho">
