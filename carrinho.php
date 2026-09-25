@@ -20,7 +20,7 @@
             <!-- Item de Exemplo 1 -->
             <article class="item-carrinho" data-id="1" data-preco="35.00">
                 <div class="item-imagem">
-                    <img src="<?= $url_ini ?>img/produto1.png" alt="Caderneta de Informática">
+                    <img src="<?= $url_ini ?>img/produto1.jpg" alt="Caderneta de Informática">
                 </div>
                 <div class="item-detalhes">
                     <h3>Caderneta de Informática</h3>
@@ -49,7 +49,7 @@
             <!-- Item de Exemplo 2 -->
             <article class="item-carrinho" data-id="2" data-preco="35.00">
                 <div class="item-imagem">
-                    <img src="<?= $url_ini ?>img/produto2.png" alt="Caderneta de Mecânica">
+                    <img src="<?= $url_ini ?>img/produto2.jpg" alt="Caderneta de Mecânica">
                 </div>
                 <div class="item-detalhes">
                     <h3>Caderneta de Mecânica</h3>
