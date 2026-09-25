@@ -3,7 +3,7 @@ include "../_header.php";
 SaiSeHacker();
 ?>
 
-    <main>
+<main>
     <?php
         $conn = conecta();
 
@@ -29,12 +29,12 @@ SaiSeHacker();
         $data_entrada = date('Y-m-d', strtotime($linha['data_entrada']));
     ?>
 
-    <form action="updateEntradas.php" method="post">
+    <form action="<?= $url_ini ?>entradas/updateEntradas.php" method="post">
 
         <input type="hidden" name="id_entrada" value="<?= $id ?>">
 
         Produto<br>
-        <select name="id_produto" required>
+        <select name="fk_produto" required>
             <?php
                 $varSql = "SELECT id_produto, nome FROM produto";
                 $select = $conn->query($varSql);
@@ -60,6 +60,6 @@ SaiSeHacker();
         <input type="submit" value="Salvar">
 
     </form>
-    <main>
+</main>
 
 <?php include "../_rodape.php";?>

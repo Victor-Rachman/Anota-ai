@@ -35,12 +35,12 @@ SaiSeHacker();
                     <td>{$linha['descricao']}</td>
                     <td>{$linha['valor_unitario']}</td>
                     <td>{$tagImagem}</td>  
-                    <td><a href=\"alterarProduto.php?id=".$linha['id_produto']."\">Edit</a> <a href=\"excluirProduto.php?id=".$linha['id_produto']."\">Del</a></td>
+                    <td><a href=\"".$url_ini."produtos/alterarProduto.php?id=".$linha['id_produto']."\">Edit</a> <a href=\"".$url_ini."produtos/excluirProduto.php?id=".$linha['id_produto']."\">Del</a></td>
                 </tr>";   
         }
 
         echo "</table>
-              <a href='adicionarProduto.php'>
+              <a href='".$url_ini."produtos/adicionarProduto.php'>
                  Adicionar</center>
               </a>";                    
     ?> 

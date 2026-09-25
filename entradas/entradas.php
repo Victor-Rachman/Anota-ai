@@ -36,15 +36,13 @@ SaiSeHacker();
                 <td>R$ " . number_format($linha['custo_unitario'], 2, ',', '.') . "</td>
                 <td>" . htmlspecialchars($linha['obs'] ?? '') . "</td>
                 <td>" . date('d/m/Y', strtotime($linha['data_entrada'])) . "</td>
-                <td><a href=\"alterarEntradas.php?id=".$linha['id_entrada']."\">Edit</a> <a href=\"excluirEntradas.php?id=".$linha['id_entrada']."\">Del</a></td>
-            </tr>";
+                <td><a href=\"".$url_ini."entradas/alterarEntradas.php?id=".$linha['id_entrada']."\">Edit</a> <a href=\"".$url_ini."entradas/excluirEntradas.php?id=".$linha['id_entrada']."\">Del</a></td>            </tr>";
     }
 
-    echo "</table>
-        <br>
-        <a href='adicionarEntradas.php'>
-            Adicionar
-        </a>";
+        echo "</table>
+              <a href='".$url_ini."entradas/adicionarEntradas.php'>
+                 Adicionar</center>
+              </a>";  
 
     ?>
     </main>

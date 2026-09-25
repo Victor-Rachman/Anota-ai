@@ -4,7 +4,7 @@ SaiSeHacker();
 ?>
 
 <main>
-    <form action="insertProduto.php" method="post" enctype="multipart/form-data">
+    <form action="<?= $url_ini ?>produtos/insertProduto.php" method="post" enctype="multipart/form-data">
 
         Nome<br>
         <input type="text" name="nome"><br><br>
@@ -21,5 +21,5 @@ SaiSeHacker();
         <input type="submit" value="Salvar">
 
     </form>
-    <main>
+</main>
 <?php include "../_rodape.php";?>

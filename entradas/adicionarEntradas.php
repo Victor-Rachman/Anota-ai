@@ -12,7 +12,7 @@ if (!$conn) {
 }
 ?>
  
-    <form action="insertEntradas.php" method="post">
+    <form action="<?= $url_ini ?>entradas/insertEntradas.php" method="post">
 
         <label for="fk_produto">Produto</label><br>
         <select name="fk_produto" id="fk_produto" required>
@@ -40,5 +40,5 @@ if (!$conn) {
 
         <input type="submit" value="Salvar">
     </form>
-<main>
+        </main>
 <?php include "../_rodape.php";?>

@@ -27,7 +27,7 @@ SaiSeHacker();
         $imagem = $linha['imagem'];
     ?>
 
-    <form action="updateProduto.php" method="post" enctype="multipart/form-data">
+    <form action="<?= $url_ini ?>produtos/updateProduto.php" method="post" enctype="multipart/form-data">
 
         <input type="hidden" name="id_produto" value="<?= $id ?>">
         <input type="hidden" name="imagem_atual" value="<?= $imagem ?>"> <!--caso não queira mudar a imagem-->
@@ -74,6 +74,6 @@ SaiSeHacker();
         <input type="submit" value="Salvar">
 
     </form>
-    <main>
+        </main>
 
 <?php include "../_rodape.php";?>
