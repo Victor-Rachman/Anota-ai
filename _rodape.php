@@ -13,7 +13,6 @@
             <a href="<?= $url_ini ?>produtos.php">Produtos</a>
             <a href="<?= $url_ini ?>sobre.php">Sobre nós</a>
             <a href="<?= $url_ini ?>missao.php">Missão, Visão e Valores</a>
-            <a href="<?= $url_ini ?>desenvolvedores.php">Desenvolvedores</a>
             <a href="<?= $url_ini ?>contato.php">Contato</a>
         </nav>
 
