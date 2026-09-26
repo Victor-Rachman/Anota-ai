@@ -61,15 +61,7 @@
         </a>
     </div>
 
-    <form class="busca" role="search">
-        <div class="campo-busca-wrapper">
-            <svg class="icone-busca" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
-                <circle cx="11" cy="11" r="8"/>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-            </svg>
-            <input type="search" id="campo-busca" name="busca" placeholder="Buscar cadernetas, cursos...">
-        </div>
-    </form>
+
 
     <div class="acessos">
         <a href="<?= $hrefDoidao ?>" class="link-login">
