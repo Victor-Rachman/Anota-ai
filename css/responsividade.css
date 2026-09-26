@@ -17,6 +17,7 @@
    Ajusta o carrossel pra 2 produtos por vez e dá um respiro
    no layout antes de chegar no mobile de verdade.
    ============================================================ */
+
 @media (max-width: 1024px) {
 
     .produto {
@@ -38,124 +39,254 @@
    Aqui entram as mudanças estruturais: menu vira barra
    horizontal fixa embaixo, carrossel passa a mostrar 1 produto.
    ============================================================ */
+
 @media (max-width: 768px) {
 
     /* --------- ESTRUTURA GERAL (grid do body) --------- */
+
     body {
         grid-template-columns: 1fr;
+
         grid-template-areas:
             "header"
             "main"
             "footer";
-        /* espaço reservado embaixo pra barra de menu flutuante não
-           cobrir o conteúdo */
+
+        /* Espaço reservado embaixo pra barra de menu flutuante
+           não cobrir o conteúdo */
         padding-bottom: 96px;
+
+        min-width: 0;
+        overflow-x: hidden;
     }
 
-    /* no mobile não existe hover expandindo o menu, então
-       a classe menu-expandido não deve mexer em nada */
-    /* --------- MENU: barra flutuante no RODAPÉ com cores da marca --------- */
+
+    /* ========================================================
+       MENU MOBILE
+       ======================================================== */
+
     .menu-principal {
         position: fixed !important;
-        top: auto !important;             /* Garante que desça para o rodapé */
-        bottom: 18px !important;          /* Distância do fundo da tela */
-        left: 16px !important;
-        right: 16px !important;
+
+        top: auto !important;
+        bottom: 18px !important;
+
+        left: 8px !important;
+        right: 8px !important;
+
         grid-area: unset !important;
+
         width: auto !important;
-        height: 62px !important;
+        height: 72px !important;
+
         border: 1px solid rgba(45, 74, 62, 0.15) !important;
+
         border-radius: 40px !important;
-        background-color: var(--verde-claro) !important; /* Tom verde da marca */
+
+        background-color: var(--verde-claro) !important;
+
         box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15) !important;
+
         z-index: 9999 !important;
+
+        /*
+         * Impede que algum conteúdo do menu
+         * ultrapasse a própria barra.
+         */
+        overflow: hidden !important;
     }
+
+
+    /* --------- LISTA DO MENU --------- */
 
     .menu-principal ul {
         display: flex !important;
+
         flex-direction: row !important;
+
         align-items: center !important;
-        justify-content: space-between !important;
-        padding: 0 10px !important;
-        gap: 4px !important;
+        justify-content: space-around !important;
+
+        width: 100% !important;
         height: 100% !important;
+
+        padding: 0 4px !important;
+        margin: 0 !important;
+
+        gap: 2px !important;
+
+        box-sizing: border-box !important;
     }
 
-    /* Item padrão (inativo): apenas ícone em verde escuro */
+
+    /* --------- CADA ITEM DO MENU --------- */
+
+    .menu-principal li {
+        display: flex !important;
+
+        align-items: center !important;
+        justify-content: center !important;
+
+        flex: 1 1 0 !important;
+
+        min-width: 0 !important;
+    }
+
+
+    /* --------- LINK DO MENU --------- */
+
     .menu-principal a {
-        flex: 0 0 auto !important;
-        flex-direction: row !important;
+        display: flex !important;
+
+        /*
+         * Ícone em cima e texto embaixo.
+         */
+        flex-direction: column !important;
+
         justify-content: center !important;
         align-items: center !important;
-        width: 42px !important;
-        height: 42px !important;
-        padding: 0 !important;
-        gap: 6px !important;
-        border-radius: 21px !important;
+
+        width: 100% !important;
+        max-width: 62px !important;
+
+        height: 58px !important;
+
+        padding: 4px 3px !important;
+        margin: 0 !important;
+
+        gap: 3px !important;
+
+        border-radius: 18px !important;
+
         border: none !important;
+
         background-color: transparent !important;
+
         color: var(--texto-escuro) !important;
+
+        box-sizing: border-box !important;
+
+        min-width: 0 !important;
     }
 
+
+    /* --------- ÍCONE --------- */
+
     .menu-principal a .icone-menu {
+        width: 23px !important;
+        height: 23px !important;
+
+        flex: 0 0 23px !important;
+
         color: var(--texto-escuro) !important;
         stroke: var(--texto-escuro) !important;
     }
+
+
+    /* --------- TEXTO DO MENU --------- */
+
+    .menu-principal .texto-menu {
+        display: block !important;
+
+        width: 100% !important;
+        max-width: 100% !important;
+
+        overflow: hidden !important;
+
+        font-size: 0.60rem !important;
+
+        line-height: 1 !important;
+
+        text-align: center !important;
+
+        white-space: nowrap !important;
+
+        text-overflow: ellipsis !important;
+
+        opacity: 1 !important;
+    }
+
+
+    /* --------- ITEM ATIVO --------- */
+
+    .menu-principal a.ativo {
+        width: 100% !important;
+
+        max-width: 62px !important;
+
+        height: 58px !important;
+
+        padding: 4px 3px !important;
+
+        gap: 3px !important;
+
+        border-radius: 18px !important;
+
+        background-color: var(--verde-escuro) !important;
+
+        color: var(--bege) !important;
+
+        box-sizing: border-box !important;
+    }
+
+
+    .menu-principal a.ativo .icone-menu {
+        width: 23px !important;
+        height: 23px !important;
+
+        flex: 0 0 23px !important;
+
+        color: var(--bege) !important;
+        stroke: var(--bege) !important;
+    }
+
+
+    .menu-principal a.ativo .texto-menu {
+        display: block !important;
+
+        color: var(--bege) !important;
+
+        font-weight: 600 !important;
+
+        max-width: 100% !important;
+    }
+
+
+    /* --------- HOVER --------- */
 
     .menu-principal a:hover {
         background-color: rgba(255, 255, 255, 0.2) !important;
     }
 
-    /* O texto fica oculto nos itens inativos */
-    .menu-principal .texto-menu {
-        display: none !important;
-        opacity: 1 !important;
-        max-width: none !important;
-        font-size: 0.8rem !important;
-    }
 
-    /* ITEM ATIVO: cápsula ("pill") em verde escuro com texto bege */
-    .menu-principal a.ativo {
-        flex: 0 1 auto !important;
-        width: auto !important;
-        padding: 0 16px !important;
-        height: 42px !important;
-        gap: 8px !important;
-        background-color: var(--verde-escuro) !important; /* Destaque verde escuro */
-        border: none !important;
-        color: var(--bege) !important;
-    }
-
-    .menu-principal a.ativo .icone-menu {
-        color: var(--bege) !important;
-        stroke: var(--bege) !important;
-    }
-
-    .menu-principal a.ativo .texto-menu {
-        display: inline !important;
-        color: var(--bege) !important;
-        font-weight: 600 !important;
-    }
+    /* --------- MENU EXPANDIDO --------- */
 
     body.menu-expandido .texto-menu {
-        display: none !important;
+        display: block !important;
     }
 
     body.menu-expandido .menu-principal a.ativo .texto-menu {
-        display: inline !important;
+        display: block !important;
     }
 
 
-    /* --------- HEADER --------- */
+    /* ========================================================
+       HEADER
+       ======================================================== */
+
     #topo {
         flex-wrap: wrap;
+
         padding: 10px 4%;
+
         gap: 12px;
     }
 
     .busca {
         order: 3;
+
         max-width: 100%;
+
         flex-basis: 100%;
     }
 
@@ -168,7 +299,10 @@
     }
 
 
-    /* --------- BANNER --------- */
+    /* ========================================================
+       BANNER
+       ======================================================== */
+
     .banner,
     .slide {
         min-height: 280px;
@@ -181,7 +315,9 @@
     .texto-banner {
         left: 5%;
         right: 5%;
+
         max-width: none;
+
         padding: 18px;
     }
 
@@ -196,53 +332,72 @@
     }
 
 
-    /* --------- PRODUTOS: empilhados, um embaixo do outro (sem carrossel) --------- */
+    /* ========================================================
+       PRODUTOS: empilhados, um embaixo do outro
+       ======================================================== */
+
     .carrossel-produtos {
         flex-direction: column;
+
         gap: 0;
     }
 
     .produtos-viewport {
         overflow: visible;
+
         width: 100%;
     }
 
     .produtos-container {
         flex-direction: column;
+
         gap: 16px;
-        /* garante que fique parado, ignorando qualquer transform
-           que o JS do carrossel tenha aplicado no desktop */
+
+        /*
+         * Garante que fique parado, ignorando qualquer transform
+         * que o JS do carrossel tenha aplicado no desktop.
+         */
         transform: none !important;
     }
 
     .produto {
         flex: 0 0 auto;
+
         width: 100%;
     }
 
-    /* as setas não fazem sentido numa lista empilhada */
+    /* As setas não fazem sentido numa lista empilhada */
     .seta-produto {
         display: none;
     }
 
 
-    /* --------- GRID DE PRODUTOS (páginas de listagem) --------- */
+    /* ========================================================
+       GRID DE PRODUTOS
+       ======================================================== */
+
     .grid-produtos,
     .lista-produtos {
-        grid-template-columns: 1fr !important; /* Força 1 única coluna (um embaixo do outro) */
+        grid-template-columns: 1fr !important;
+
         gap: 20px !important;
     }
 
     .grid-produtos .produto,
     .lista-produtos .produto {
         width: 100% !important;
+
         max-width: 100% !important;
     }
 
 
-    /* --------- OUTRAS SEÇÕES DA HOME --------- */
+    /* ========================================================
+       OUTRAS SEÇÕES DA HOME
+       ======================================================== */
+
     .diferenciais-container {
         grid-template-columns: 1fr;
+
         gap: 20px;
     }
 
@@ -255,22 +410,36 @@
     }
 
 
-    /* --------- FOOTER --------- */
+    /* ========================================================
+       FOOTER
+       ======================================================== */
+
     footer {
         padding: 30px 6% 20px;
-        /* espaço extra pro menu flutuante não cobrir o fim da página */
+
+        /*
+         * Espaço extra pro menu flutuante não cobrir
+         * o fim da página.
+         */
         margin-bottom: 96px;
     }
 
     .footer-container {
         grid-template-columns: 1fr;
+
         gap: 20px;
+
         text-align: center;
     }
 
+
+    /* --------- BOTÃO VOLTAR AO TOPO --------- */
+
     #btnVoltarTopo {
-        bottom: 100px; /* sobe o botão pra não ficar em cima do menu flutuante */
+        bottom: 100px;
+
         right: 16px;
+
         width: 42px;
         height: 42px;
     }
@@ -279,8 +448,9 @@
 
 /* ============================================================
    CELULARES BEM PEQUENOS (até 480px)
-   Só uns ajustes finos de fonte e espaçamento.
+   Ajustes específicos de fonte e espaçamento.
    ============================================================ */
+
 @media (max-width: 480px) {
 
     .logo img {
@@ -297,6 +467,110 @@
 
     .grid-produtos,
     .lista-produtos {
-        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        grid-template-columns: 1fr !important;
+    }
+
+
+    /* ========================================================
+       MENU EM CELULARES PEQUENOS
+       ======================================================== */
+
+    .menu-principal {
+        left: 5px !important;
+        right: 5px !important;
+
+        bottom: 14px !important;
+
+        height: 68px !important;
+    }
+
+
+    .menu-principal ul {
+        padding: 0 2px !important;
+
+        gap: 0 !important;
+    }
+
+
+    .menu-principal li {
+        flex: 1 1 0 !important;
+    }
+
+
+    .menu-principal a {
+        max-width: 58px !important;
+
+        height: 55px !important;
+
+        padding: 3px 2px !important;
+
+        gap: 2px !important;
+    }
+
+
+    .menu-principal a .icone-menu {
+        width: 21px !important;
+        height: 21px !important;
+
+        flex-basis: 21px !important;
+    }
+
+
+    .menu-principal .texto-menu {
+        font-size: 0.56rem !important;
+    }
+
+
+    .menu-principal a.ativo {
+        max-width: 58px !important;
+
+        height: 55px !important;
+    }
+}
+
+
+/* ============================================================
+   CELULARES MUITO PEQUENOS (até 360px)
+   ============================================================ */
+
+@media (max-width: 360px) {
+
+    .menu-principal {
+        left: 3px !important;
+        right: 3px !important;
+
+        height: 66px !important;
+    }
+
+
+    .menu-principal ul {
+        padding: 0 2px !important;
+    }
+
+
+    .menu-principal a {
+        max-width: 55px !important;
+
+        height: 53px !important;
+    }
+
+
+    .menu-principal a .icone-menu {
+        width: 20px !important;
+        height: 20px !important;
+
+        flex-basis: 20px !important;
+    }
+
+
+    .menu-principal .texto-menu {
+        font-size: 0.52rem !important;
+    }
+
+
+    .menu-principal a.ativo {
+        max-width: 55px !important;
+
+        height: 53px !important;
     }
 }
