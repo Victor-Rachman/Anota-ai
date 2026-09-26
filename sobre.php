@@ -124,7 +124,7 @@
                 <div class="desenvolvedor-foto">
 
                     <img
-                        src="img/desenvolvedores/leonardo.jpg"
+                        src="img/Dalastti.jpg"
                         alt="Foto de Leonardo Dalastti"
                     >
 
@@ -147,7 +147,7 @@
                 <div class="desenvolvedor-foto">
 
                     <img
-                        src="img/desenvolvedores/micael.jpg"
+                        src="img/Micael.jpg"
                         alt="Foto de Micael Oliveira"
                     >
 
@@ -170,7 +170,7 @@
                 <div class="desenvolvedor-foto">
 
                     <img
-                        src="img/desenvolvedores/rafaela.jpg"
+                        src="img/Berbel.jpg"
                         alt="Foto de Rafaela Berbel"
                     >
 
@@ -193,8 +193,8 @@
                 <div class="desenvolvedor-foto">
 
                     <img
-                        src="img/desenvolvedores/vitor.jpg"
-                        alt="Foto de Vitor El Rachman"
+                        src="img/Rachman.jpg"
+                        alt="Foto de Victor El Rachman"
                     >
 
                 </div>
@@ -216,7 +216,7 @@
                 <div class="desenvolvedor-foto">
 
                     <img
-                        src="img/desenvolvedores/willian.jpg"
+                        src="img/Willian.jpg"
                         alt="Foto de Willian Omati"
                     >
 
