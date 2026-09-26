@@ -30,6 +30,8 @@
 
         </section>
 
+        <h1>PAGINA ILUSTRATIVA. EM DESENVOLVIMENTO. NÃO É POSSIVEL REALIZAR TRANSAÇÕES. OBRIGADO PELA COMPREENÇÃO! </h1>
+
         <!-- Resumo da Compra -->
         <aside class="resumo-compra">
 
