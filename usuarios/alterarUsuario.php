@@ -40,8 +40,10 @@ SaiSeHacker();
         Email<br>
         <input type="email" name="email" value="<?= $email ?>"><br><br>
 
-        Senha<br>
-        <input type="password" name="senha" value="<?= $senha ?>"><br><br>
+       Senha<br>
+<input type="password" name="senha" value="" placeholder="Preencha apenas se quiser alterar"><br>
+<small style="color: #6E775C;">Deixe em branco para manter a senha atual.</small><br><br> 
+<!--Para segurança do usuário e manter a ordem legal da LGPD rpzd-->
 
         Telefone<br>
         <input type="text" name="telefone" value="<?= $telefone ?>"><br><br>

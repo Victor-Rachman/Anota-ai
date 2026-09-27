@@ -2,6 +2,7 @@
     include "../model.php";
     SaiSeHacker();
     
+    $senhaDigitada = $_POST['senha'];
     $idl = (int)$_POST['id'];
     $caminhoBanco = $_POST['imagem_atual'] ?? '';
 
@@ -25,18 +26,32 @@
 
     $conn = conecta();
 
-    $varSQL = "update usuario set nome = :nome, email = :email,
-                senha = :senha, telefone = :telefone, imagem = :imagem,
-                admin = :admin,
-                excluido = :excluido,
-                data_exclusao = :data_exclusao
-                WHERE id_usuario = :id";
+    if (!empty($senhaDigitada)) {
+        $senhaHash = password_hash($senhaDigitada, PASSWORD_DEFAULT);
 
-    $update = $conn->prepare($varSQL);
+        $varSQL = "update usuario set nome = :nome, email = :email,
+                    senha = :senha, telefone = :telefone, imagem = :imagem,
+                    admin = :admin,
+                    excluido = :excluido,
+                    data_exclusao = :data_exclusao
+                    WHERE id_usuario = :id";
+        $update = $conn->prepare($varSQL);
+        $update->bindParam(':senha', $senhaHash);
+    }
+    else{
+        $varSQL = " update usuario set nome = :nome, 
+                    email = :email,
+                    telefone = :telefone,
+                    imagem = :imagem,
+                    admin = :admin,
+                    excluido = :excluido,
+                    data_exclusao = :data_exclusao
+                    WHERE id_usuario = :id";
+        $update = $conn->prepare($varSQL);
+    }
 
     $update->bindParam(':nome', $_POST['nome']);
     $update->bindParam(':email', $_POST['email']);
-    $update->bindParam(':senha', $_POST['senha']);
     $update->bindParam(':telefone', $_POST['telefone']);
     $update->bindParam(':imagem', $caminhoBanco);
     $update->bindParam(':admin', $_POST['admin']);

@@ -19,7 +19,12 @@
   // inicia a sessao ou reinicia
   session_start();
 
- $url_ini = "/";
+
+  //#####################################################################################################################
+  //Caminho do site só troca pra testar local
+ $url_ini = "/loja5a/";
+ //####################################################################
+
 
   if ( !isset ( $_SESSION['estoqueMinimo'] ) ) {
      $_SESSION['estoqueMinimo'] = 5;
@@ -82,7 +87,7 @@
   }
 
   function Raiz() {
-    return str_replace('\\', '/', $_SERVER['DOCUMENT_ROOT']);
+    return str_replace('\\', '/loja5a/', $_SERVER['DOCUMENT_ROOT']);
   } 
 
   // agosto 2026 - Marcelo C Peres 
