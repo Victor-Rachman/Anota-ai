@@ -236,9 +236,9 @@ document.addEventListener("DOMContentLoaded", function () {
     let indiceAtual = 0;
 
 
-    /* =========================================
+    /* 
        IMAGENS DOS PRODUTOS
-    ========================================= */
+     */
 
     const imagensProdutos = {
 
@@ -269,9 +269,9 @@ document.addEventListener("DOMContentLoaded", function () {
     };
 
 
-    /* =========================================
+    /* 
        ABRIR PRODUTO sla
-    ========================================= */
+     */
 
     cards.forEach(function (card) {
 
@@ -309,9 +309,9 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
-    /* =========================================
+    /* 
        ATUALIZAR IMAGEM
-    ========================================= */
+     */
 
     function atualizarImagem() {
 
@@ -321,9 +321,9 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    /* =========================================
+    /* 
        PRÓXIMA IMAGEM
-    ========================================= */
+     */
 
     proxima.addEventListener("click", function (evento) {
 
@@ -339,9 +339,9 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
-    /* =========================================
+    /* 
        IMAGEM ANTERIOR
-    ========================================= */
+     */
 
     anterior.addEventListener("click", function (evento) {
 
@@ -357,9 +357,9 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
-    /* =========================================
+    /* 
        FECHAR
-    ========================================= */
+     */
 
     fechar.addEventListener("click", function () {
 
@@ -368,9 +368,9 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
-    /* =========================================
+    /* 
        CLICAR FORA DA IMAGEM
-    ========================================= */
+     */
 
     modal.addEventListener("click", function (evento) {
 
@@ -381,9 +381,9 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
-    /* =========================================
+    /* 
        ESC
-    ========================================= */
+     */
 
     document.addEventListener("keydown", function (evento) {
 
@@ -406,9 +406,9 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
-    /* =========================================
+    /* 
        FECHAR MODAL
-    ========================================= */
+     */
 
     function fecharModal() {
 

@@ -1,6 +1,4 @@
-/* ================================
-   PÁGINA MISSÃO, VISÃO E VALORES
-================================ */
+/* PÁGINA MISSÃO, VISÃO E VALORES*/
 
 .pagina-missao {
     width: 100%;
@@ -8,9 +6,7 @@
 }
 
 
-/* ================================
-   TÍTULO
-================================ */
+/* TÍTULO */
 
 .titulo-missao {
     text-align: center;
@@ -36,9 +32,7 @@
 }
 
 
-/* ================================
-   CONTAINER DOS TRÊS BLOCOS
-================================ */
+/* CONTAINER DOS TRÊS BLOCOS */
 
 .container-mvv {
     width: 100%;
@@ -69,9 +63,7 @@
 }
 
 
-/* ================================
-   BLOCO
-================================ */
+/* BLOCO */
 
 .bloco-mvv {
     width: 100%;
@@ -100,9 +92,7 @@
 }
 
 
-/* ================================
-   CABEÇALHO CLICÁVEL
-================================ */
+/* CABEÇALHO CLICÁVEL */
 
 .cabecalho-mvv {
     position: relative;
@@ -140,9 +130,7 @@
 }
 
 
-/* ================================
-   ÍCONE
-================================ */
+/* ÍCONE */
 
 .icone-mvv {
     width: 140px;
@@ -183,9 +171,7 @@
 }
 
 
-/* ================================
-   TÍTULO DO BLOCO
-================================ */
+/* TÍTULO DO BLOCO */
 
 .cabecalho-mvv h2 {
     margin: 0;
@@ -200,9 +186,7 @@
 }
 
 
-/* ================================
-   BOTÃO +
-================================ */
+/* bOTÃO "+" */
 
 .indicador-mvv {
     position: absolute;
@@ -237,9 +221,7 @@
 }
 
 
-/* ================================
-   BOTÃO QUANDO O BLOCO ESTÁ ABERTO
-================================ */
+/* BOTÃO QUANDO O BLOCO ESTÁ ABERTO */
 
 .bloco-mvv.aberto .indicador-mvv {
     
@@ -250,9 +232,7 @@
     color: var(--branco);
 }
 
-/* ================================
-   CONTEÚDO FECHADO
-================================ */
+/* CONTEÚDO FECHADO */
 
 .conteudo-mvv {
     max-height: 0;
@@ -270,9 +250,7 @@
 }
 
 
-/* ================================
-   CONTEÚDO ABERTO
-================================ */
+/* CONTEÚDO ABERTO */
 
 .bloco-mvv.aberto .conteudo-mvv,
 .bloco-mvv.aberto:hover .conteudo-mvv{
@@ -285,9 +263,7 @@
 
 
 
-/* ================================
-   TEXTO
-================================ */
+/* TEXTO */
 
 .conteudo-mvv p {
     margin-bottom: 18px;
@@ -312,9 +288,7 @@
 }
 
 
-/* ================================
-   VALORES
-================================ */
+/* VALORES */
 
 .valor {
     padding: 18px 0;
@@ -351,9 +325,7 @@
 }
 
 
-/* ================================
-   RESPONSIVIDADE
-================================ */
+/* RESPONSIVIDADE */
 
 @media (max-width: 1100px) {
 
@@ -389,9 +361,7 @@
 }
 
 
-/* ================================
-   TABLETS
-================================ */
+/* TABLETS */
 
 @media (max-width: 900px) {
 
@@ -411,9 +381,7 @@
 }
 
 
-/* ================================
-   CELULARES
-================================ */
+/* CELULARES */
 
 @media (max-width: 600px) {
 

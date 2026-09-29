@@ -299,9 +299,7 @@ main {
     font-weight: bold;
 }
 
-/* ==========================================
-   PAINEL DO ADMINISTRADOR
-   ========================================== */
+/* PAINEL DO ADMINISTRADOR */
 
 .painel-admin {
     width: 90%;
@@ -320,7 +318,7 @@ main {
 /* CONTAINER DOS BOTÕES */
 .botoes-admin {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); /* Reduzido levemente para ecrãs intermédios */
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); /* Reduzido levemente para ecrãs (nome esquisito) intermédios */
     gap: 20px;
     width: 100%;
     box-sizing: border-box;
@@ -391,9 +389,7 @@ main {
     color: #777;
 }
 
-/* ==========================================
-   MEDIA QUERIES (Telas menores)
-   ========================================== */
+/* MEDIA QUERIES (Telas menores) */
 @media (max-width: 768px) {
     /* Ajustes no painel principal no mobile */
     .painel-admin {
