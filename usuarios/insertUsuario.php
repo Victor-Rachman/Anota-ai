@@ -28,26 +28,29 @@ if (isset($_FILES['imagem']) && $_FILES['imagem']['error'] === UPLOAD_ERR_OK) {
     }
 }
 
-$conn = conecta();
+if($_POST)
+  {
+    $id = -1;
+    $paramLogin = $_POST['email'];
+    $paramSenha = $_POST['password'];
+    $paramTel = $_POST['telefone'];
+    $paramConfirmaSenha = $_POST['confirm_password'];
+    $paramNome = $_POST['nome'];
+    $paramFoto = '';
 
-$varSQL = "INSERT INTO usuario
-(nome, email, telefone, senha, imagem, admin, excluido)
-VALUES
-(:nome, :email, :telefone, :senha, :imagem, :admin, false)";
-
-$insert = $conn->prepare($varSQL);
-$insert->bindValue(':nome', $_POST['nome']);
-$insert->bindValue(':email', $_POST['email']);
-$insert->bindValue(':telefone', $_POST['telefone']);
-$insert->bindValue(':senha', password_hash($_POST['senha'], PASSWORD_DEFAULT));
-$insert->bindValue(':imagem', $caminhoBanco);
-$insert->bindValue(':admin', isset($_POST['admin']) ? true : false, PDO::PARAM_BOOL);
-
-if ( $insert->execute() ) {
-    header("Location: " . $url_ini . "usuarios/usuarios.php");
-    exit;
-}  else {
-    echo "Erro ao cadastrar usuario !";
-} 
+    if($paramConfirmaSenha == $paramSenha)
+    {
+      $senhaHash = password_hash($paramSenha, PASSWORD_DEFAULT);
+      $id = cadastra($paramLogin, $senhaHash, $paramTel, $paramNome, $paramFoto);
+      if($id > 0)
+      {
+        $_SESSION['id'] = $id;
+        $_SESSION['nome'] = $paramNome;
+        echo "<script>window.location.href = '" . $url_ini . "index.php';</script>";
+        exit;
+      }
+    }
+    echo "Erro ao cadastrar";
+  }
 
 ?>

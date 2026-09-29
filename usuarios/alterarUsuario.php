@@ -35,10 +35,10 @@ SaiSeHacker();
         <input type="hidden" name="imagem_atual" value="<?= $imagem ?>">
 
         Nome<br>
-        <input type="text" name="nome" value="<?= $nome ?>"><br><br>
+        <input type="text" name="nome" value="<?= $nome ?>" required><br><br>
 
         Email<br>
-        <input type="email" name="email" value="<?= $email ?>"><br><br>
+        <input type="email" name="email" value="<?= $email ?>" required><br><br>
 
        Senha<br>
 <input type="password" name="senha" value="" placeholder="Preencha apenas se quiser alterar"><br>
@@ -52,7 +52,7 @@ SaiSeHacker();
         <input type="file" name="imagem" accept=".jpg,.jpeg,.png,.webp"><br><br>
 
         Admin<br>
-        <select name="admin">
+        <select name="admin" required>
             <option value="0" <?= $admin == false ? 'selected' : '' ?>>Não</option>
             <option value="1" <?= $admin == true ? 'selected' : '' ?>>Sim</option>
         </select><br><br>

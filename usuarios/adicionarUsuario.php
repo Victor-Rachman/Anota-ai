@@ -8,13 +8,13 @@ SaiSeHacker();
         <form action="<?= $url_ini ?>usuarios/insertUsuario.php" method="post" enctype="multipart/form-data">
 
             Nome<br>
-            <input type="text" name="nome"><br><br>
+            <input type="text" name="nome" required><br><br>
 
             Email<br>
-            <input type="email" name="email"><br><br>
+            <input type="email" name="email" required><br><br>
 
             Senha<br>
-            <input type="password" name="senha"><br><br>
+            <input type="password" name="senha" required minlength="4"><br><br>
 
             Telefone<br>
             <input type="text" name="telefone"><br><br>
@@ -23,7 +23,7 @@ SaiSeHacker();
             <input type="file" name="imagem" accept=".jpg,.jpeg,.png,.webp"><br><br>
 
             Admin<br>
-            <select name="admin">
+            <select name="admin" required>
                 <option value="0">Não</option>
                 <option value="1">Sim</option>
             </select><br><br>
