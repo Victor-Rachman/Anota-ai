@@ -448,3 +448,20 @@
     }
 
 }
+
+/* PADRONIZAÇÃO VISUAL */
+
+.titulo-missao h1,
+.cabecalho-mvv h2,
+.valor h3 {
+    font-family: var(--fonte-titulo);
+    color: var(--verde-escuro);
+}
+
+.titulo-missao p,
+.conteudo-mvv p,
+.conteudo-mvv strong,
+.valor p {
+    font-family: var(--fonte-texto);
+    color: var(--texto-escuro);
+}

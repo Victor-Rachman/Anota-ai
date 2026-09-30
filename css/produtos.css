@@ -517,3 +517,25 @@
         font-size: 26px;
     }
 }
+
+/* PADRONIZAÇÃO VISUAL */
+
+.titulo-produtos h1,
+.informacoes-produto h2 {
+    font-family: var(--fonte-titulo);
+    color: var(--verde-escuro);
+}
+
+.titulo-produtos p,
+.informacoes-produto p,
+.avaliacao span,
+.rodape-produto strong,
+.btn-comprar,
+.btn-carrinho {
+    font-family: var(--fonte-texto);
+}
+
+.titulo-produtos p,
+.informacoes-produto p {
+    color: rgba(45, 74, 62, 0.7);
+}

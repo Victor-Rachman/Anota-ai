@@ -435,3 +435,25 @@
     }
 
 }
+
+/* PADRONIZAÇÃO VISUAL */
+
+.sobre-apresentacao h1,
+.sobre-texto h2,
+.desenvolvedores-cabecalho h2,
+.sobre-destaque p,
+.chamada-sobre h2 {
+    font-family: var(--fonte-titulo);
+    color: var(--verde-escuro);
+}
+
+.sobre-etiqueta,
+.texto-introducao,
+.sobre-texto p,
+.desenvolvedores-cabecalho p,
+.desenvolvedor-info h3,
+.desenvolvedor-info p,
+.chamada-sobre p {
+    font-family: var(--fonte-texto);
+    color: var(--texto-escuro);
+}

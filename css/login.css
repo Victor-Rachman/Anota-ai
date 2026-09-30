@@ -184,3 +184,53 @@ main {
 .login-rodape a:hover {
   text-decoration: underline;
 }
+
+/* PADRONIZAÇÃO VISUAL */
+
+.login-cabecalho h1 {
+    font-family: var(--fonte-titulo);
+    color: var(--verde-escuro);
+}
+
+.login-cabecalho p,
+.form-grupo label,
+.form-grupo input,
+.form-opcoes,
+.lembrar-me,
+.esqueci-senha,
+.btn-entrar,
+.login-rodape,
+.login-rodape a {
+    font-family: var(--fonte-texto);
+}
+
+.login-cabecalho p {
+    color: rgba(45, 74, 62, 0.7);
+}
+
+/* PADRONIZAÇÃO VISUAL */
+
+.titulo-secao h1,
+.resumo-compra h2,
+.item-detalhes h3 {
+    font-family: var(--fonte-titulo);
+    color: var(--verde-escuro);
+}
+
+.titulo-secao p,
+.item-categoria,
+.preco-unitario,
+.item-acoes,
+.item-subtotal,
+.resumo-compra,
+.linha-resumo,
+.cupom-desconto,
+.btn-finalizar,
+.link-continuar {
+    font-family: var(--fonte-texto);
+}
+
+.titulo-secao p,
+.item-categoria {
+    color: rgba(45, 74, 62, 0.7);
+}

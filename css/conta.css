@@ -174,3 +174,24 @@
 .voltar-conta:hover {
     text-decoration: underline;
 }
+
+/* PADRONIZAÇÃO VISUAL */
+
+.conta-cabecalho h1 {
+    font-family: var(--fonte-titulo);
+    color: var(--verde-escuro);
+}
+
+.conta-cabecalho p,
+.form-grupo label,
+.form-grupo input,
+.btn-imagem,
+.btn-salvar,
+.mensagem-conta,
+.voltar-conta {
+    font-family: var(--fonte-texto);
+}
+
+.conta-cabecalho p {
+    color: rgba(45, 74, 62, 0.7);
+}

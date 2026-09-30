@@ -176,3 +176,21 @@
     }
 
 }
+
+/* PADRONIZAÇÃO VISUAL */
+
+.contato-apresentacao h1,
+.card-contato h2,
+.contato-chamada h2 {
+    font-family: var(--fonte-titulo);
+    color: var(--verde-escuro);
+}
+
+.contato-etiqueta,
+.texto-introducao,
+.card-contato p,
+.card-contato a,
+.contato-chamada p {
+    font-family: var(--fonte-texto);
+    color: var(--texto-escuro);
+}
