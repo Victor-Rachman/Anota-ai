@@ -317,17 +317,19 @@
     return $arquivoNovo;  
   }
 
-  function SaiSeHacker() 
+   function SaiSeHacker()
   {
-    $autorizadoAdmin = 
-       ( ( isset( $_SESSION['sessaoAdmin'] ) ) and 
+    $autorizadoAdmin =
+       ( ( isset( $_SESSION['sessaoAdmin'] ) ) &&
+         ( $_SERVER['HTTP_HOST'] == 'eq.projetoscti.com.br' && strpos($_SERVER['REQUEST_URI'], '/loja5a') !== false ) && 
          ( $_SESSION['sessaoAdmin'] == true ) );
 
     // se nao for
     if ( !$autorizadoAdmin ) {
        echo "<script>window.location.href = ".$url_ini."'index.php';</script>";
-       exit;   //// encerra a pagina e qquer conteudo lido 
-    }     
+      // ou header('HTTP/1.0 403 Forbidden');
+      // echo "Acesso não autorizado.";
+       exit;   //// encerra a pagina e qquer conteudo lido
+    }
   }
-
 ?>
