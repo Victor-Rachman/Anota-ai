@@ -5,8 +5,7 @@
   //faz login
   if($_POST)
   {
-    unset($_SESSION['id']);
-    unset($_SESSION['nome']);
+    fecha_sessao();
 
     $id = -1;
     $paramLogin = $_POST['email'];
@@ -22,12 +21,7 @@
     }else
     {
       //salva numa session o id e o nome
-      $_SESSION['id'] = $id;
-      $_SESSION['nome'] = $paramNome;
-      if($paramAdmim)
-        $_SESSION['sessaoAdmin'] = true;
-      else
-        $_SESSION['sessaoAdmin'] = false;
+      salva_sessao($id, $paramNome, $paramAdmim);
       
       echo "<script>window.location.href = '" . $url_ini . "index.php';</script>";
       exit;

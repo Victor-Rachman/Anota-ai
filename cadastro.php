@@ -6,6 +6,7 @@
   //faz cadastro
   if($_POST)
   {
+    fecha_sessao();
     $id = -1;
     $paramLogin = $_POST['email'];
     $paramSenha = $_POST['password'];
@@ -13,6 +14,7 @@
     $paramConfirmaSenha = $_POST['confirm_password'];
     $paramNome = $_POST['nome'];
     $paramFoto = '';
+    $paramAdmin = false;
 
     if($paramConfirmaSenha == $paramSenha)
     {
@@ -20,8 +22,7 @@
       $id = cadastra($paramLogin, $senhaHash, $paramTel, $paramNome, $paramFoto);
       if($id > 0)
       {
-        $_SESSION['id'] = $id;
-        $_SESSION['nome'] = $paramNome;
+        salva_sessao($id, $paramNome, $paramAdmim);
         echo "<script>window.location.href = '" . $url_ini . "index.php';</script>";
         exit;
       }

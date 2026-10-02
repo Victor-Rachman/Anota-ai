@@ -22,7 +22,7 @@
 
   //#####################################################################################################################
   //Caminho do site só troca pra testar local
- $url_ini = "/";
+ $url_ini = "/loja5a/";
  //####################################################################
 
 
@@ -317,11 +317,11 @@
     return $arquivoNovo;  
   }
 
-   function SaiSeHacker()
+  function SaiSeHacker()
   {
     $autorizadoAdmin =
-       ( ( isset( $_SESSION['sessaoAdmin'] ) ) &&
-         ( $_SERVER['HTTP_HOST'] == 'eq.projetoscti.com.br' && strpos($_SERVER['REQUEST_URI'], '/loja5a') !== false ) && 
+       ( ( isset( $_SESSION['sessaoAdmin'] ) ) and
+         ( $_SESSION['raiz'] == '/loja5a/' ) and 
          ( $_SESSION['sessaoAdmin'] == true ) );
 
     // se nao for
@@ -331,5 +331,24 @@
       // echo "Acesso não autorizado.";
        exit;   //// encerra a pagina e qquer conteudo lido
     }
+  }
+
+  function salva_sessao($id, $paramNome, $paramAdmim)
+  {
+      $_SESSION['id'] = $id;
+      $_SESSION['nome'] = $paramNome;
+      $_SESSION['raiz'] = "/loja5a/";
+      if($paramAdmim)
+        $_SESSION['sessaoAdmin'] = true;
+      else
+        $_SESSION['sessaoAdmin'] = false;
+  }
+
+  function fecha_sessao()
+  {
+    unset($_SESSION['id']);
+    unset($_SESSION['nome']);
+    unset($_SESSION['admin']);
+    unset($_SESSION['raiz']);
   }
 ?>
