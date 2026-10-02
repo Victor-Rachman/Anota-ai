@@ -201,7 +201,7 @@
 
                 <div class="desenvolvedor-info">
 
-                    <h3>Vitor El Rachman</h3>
+                    <h3>Victor El Rachman</h3>
 
                     <p>Desenvolvedor</p>
 
