@@ -217,14 +217,14 @@
 
                     <img
                         src="img/Willian.jpg"
-                        alt="Foto de Willian Omati"
+                        alt="Foto de Willian Omatti"
                     >
 
                 </div>
 
                 <div class="desenvolvedor-info">
 
-                    <h3>Willian Omati</h3>
+                    <h3>Willian Omatti</h3>
 
                     <p>Desenvolvedor</p>
 
