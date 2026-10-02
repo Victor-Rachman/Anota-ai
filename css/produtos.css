@@ -108,6 +108,8 @@
     justify-content: center;
 
     overflow: hidden;
+
+    position: relative;
 }
 
 .imagem-produto img {
@@ -131,7 +133,7 @@
 }
 
 
-/*  AVALIAÇÃO */
+/* AVALIAÇÃO */
 
 .avaliacao {
     margin-bottom: 7px;
@@ -194,9 +196,7 @@
 }
 
 
-/* 
-   BOTÃO COMPRAR
- */
+/* BOTÃO COMPRAR */
 
 .btn-comprar {
     display: flex;
@@ -225,9 +225,7 @@
 }
 
 
-/* 
-   BOTÃO ADICIONAR AO CARRINHO
- */
+/* BOTÃO ADICIONAR AO CARRINHO */
 
 .btn-carrinho {
     width: 34px;
@@ -252,9 +250,76 @@
 }
 
 
-/* 
-   TABLET
- */
+/* SELETOR DE CORES */
+
+.seletor-cores {
+    position: absolute;
+
+    left: 50%;
+    bottom: 12px;
+
+    transform: translateX(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    padding: 6px 10px;
+
+    border-radius: 20px;
+
+    background: rgba(255, 255, 255, 0.92);
+
+    box-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.14);
+
+    z-index: 5;
+}
+
+.cor-caderno {
+    width: 18px;
+    height: 18px;
+
+    padding: 0;
+
+    border-radius: 50%;
+
+    border: 2px solid rgba(45, 74, 62, 0.22);
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.cor-caderno:hover {
+    transform: scale(1.12);
+}
+
+.cor-caderno.selecionada {
+    border-color: var(--verde-escuro);
+
+    box-shadow:
+        0 0 0 2px var(--branco),
+        0 0 0 4px var(--verde-escuro);
+}
+
+.cor-preta {
+    background: #242424;
+}
+
+.cor-kraft {
+    background: #B88755;
+}
+
+
+/* TABLET */
 
 @media (max-width: 900px) {
 
@@ -270,9 +335,7 @@
 }
 
 
-/* 
-   CELULAR
- */
+/* CELULAR */
 
 @media (max-width: 700px) {
 
@@ -283,6 +346,7 @@
     .cabecalho-produtos {
         flex-direction: column;
         align-items: stretch;
+
         gap: 15px;
     }
 
@@ -300,18 +364,31 @@
 
     .lista-produtos {
         grid-template-columns: 1fr;
+
         gap: 25px;
     }
 
     .imagem-produto {
         height: 280px;
     }
+
+    .seletor-cores {
+        bottom: 10px;
+
+        gap: 8px;
+
+        padding: 5px 8px;
+    }
+
+    .cor-caderno {
+        width: 17px;
+        height: 17px;
+    }
+
 }
 
 
-/* 
-   CELULAR PEQUENO
- */
+/* CELULAR PEQUENO */
 
 @media (max-width: 500px) {
 
@@ -329,6 +406,7 @@
 
     .rodape-produto {
         flex-direction: column;
+
         align-items: stretch;
     }
 
@@ -339,11 +417,11 @@
     .btn-comprar {
         flex: 1;
     }
+
 }
 
-/* 
-   MODAL DO PRODUTO
- */
+
+/* MODAL DO PRODUTO */
 
 .modal-produto {
     position: fixed;
@@ -369,15 +447,14 @@
 }
 
 
-/* 
-   CONTEÚDO
- */
+/* CONTEÚDO DO MODAL */
 
 .modal-conteudo {
     width: min(850px, 80vw);
     height: min(750px, 80vh);
 
     display: flex;
+
     align-items: center;
     justify-content: center;
 
@@ -385,9 +462,7 @@
 }
 
 
-/* 
-   IMAGEM
- */
+/* IMAGEM DO MODAL */
 
 .imagem-modal {
     max-width: 100%;
@@ -397,13 +472,12 @@
 
     border-radius: 5px;
 
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.3);
 }
 
 
-/* 
-   BOTÃO FECHAR
- */
+/* BOTÃO FECHAR */
 
 .modal-fechar {
     position: absolute;
@@ -415,6 +489,7 @@
     height: 45px;
 
     border: none;
+
     border-radius: 50%;
 
     background: rgba(255, 255, 255, 0.9);
@@ -438,9 +513,7 @@
 }
 
 
-/* 
-   SETAS
- */
+/* SETAS */
 
 .modal-seta {
     position: absolute;
@@ -453,6 +526,7 @@
     height: 50px;
 
     border: none;
+
     border-radius: 50%;
 
     background: rgba(255, 255, 255, 0.9);
@@ -481,9 +555,7 @@
 }
 
 
-/* 
-   MOBILE
- */
+/* MOBILE DO MODAL */
 
 @media (max-width: 700px) {
 
@@ -516,13 +588,16 @@
 
         font-size: 26px;
     }
+
 }
+
 
 /* PADRONIZAÇÃO VISUAL */
 
 .titulo-produtos h1,
 .informacoes-produto h2 {
     font-family: var(--fonte-titulo);
+
     color: var(--verde-escuro);
 }
 
@@ -538,4 +613,152 @@
 .titulo-produtos p,
 .informacoes-produto p {
     color: rgba(45, 74, 62, 0.7);
+}
+
+/* =========================================
+   RODAPÉ DO CARD
+========================================= */
+
+.card-produto {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* =========================================
+   ÁREA DAS CORES
+========================================= */
+
+.opcoes-cor {
+    position: absolute;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    z-index: 5;
+}
+
+
+/* =========================================
+   BOLINHAS DE COR
+========================================= */
+
+.opcao-cor {
+    width: 18px;
+    height: 18px;
+
+    border-radius: 50%;
+
+    border: 2px solid #ffffff;
+
+    box-shadow:
+        0 1px 4px rgba(0, 0, 0, 0.25);
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+/* Bolinha selecionada */
+
+.opcao-cor.selecionada {
+    transform: scale(1.12);
+
+    box-shadow:
+        0 0 0 2px #6e775c,
+        0 1px 5px rgba(0, 0, 0, 0.25);
+}
+
+
+/* Efeito ao passar o mouse */
+
+.opcao-cor:hover {
+    transform: scale(1.12);
+}
+
+
+/* =========================================
+   ÁREA INFERIOR DO CARD
+========================================= */
+
+.info-produto {
+    position: relative;
+
+    min-height: 185px;
+
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* =========================================
+   PREÇO
+========================================= */
+
+.info-produto .preco {
+    margin-top: auto;
+}
+
+
+/* =========================================
+   BOTÕES
+========================================= */
+
+.info-produto .acoes-produto {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 14px;
+}
+
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .opcoes-cor {
+        bottom: 20px;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .opcoes-cor {
+        bottom: 18px;
+    }
+
+    .opcao-cor {
+        width: 17px;
+        height: 17px;
+    }
+
+}
+
+
+@media (max-width: 400px) {
+
+    .opcoes-cor {
+        gap: 6px;
+        bottom: 16px;
+    }
+
+    .opcao-cor {
+        width: 16px;
+        height: 16px;
+    }
+
 }

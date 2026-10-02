@@ -36,6 +36,8 @@
                 class="card-produto"
                 data-nome="Informática"
                 data-preco="15"
+                data-imagem-preta="img/produto1.jpg"
+                data-imagem-kraft="img/produto1-2.jpg"
             >
 
                 <div class="imagem-produto">
@@ -43,6 +45,26 @@
                         src="img/produto1.jpg"
                         alt="Caderneta personalizada de Informática"
                     >
+                </div>
+
+                <div class="seletor-cores" aria-label="Escolha a cor da caderneta">
+
+                    <button
+                        type="button"
+                        class="cor-caderno cor-preta selecionada"
+                        data-cor="Preta"
+                        aria-label="Caderneta preta"
+                        title="Preta"
+                    ></button>
+
+                    <button
+                        type="button"
+                        class="cor-caderno cor-kraft"
+                        data-cor="Kraft"
+                        aria-label="Caderneta kraft"
+                        title="Kraft"
+                    ></button>
+
                 </div>
 
                 <div class="informacoes-produto">
@@ -63,6 +85,7 @@
                         <strong>R$ 15,00</strong>
 
                         <div class="acoes-produto">
+
                             <a
                                 href="<?= $url_ini ?>carrinho.php"
                                 class="btn-comprar"
@@ -77,6 +100,7 @@
                             >
                                 +
                             </button>
+
                         </div>
 
                     </div>
@@ -90,7 +114,9 @@
             <article
                 class="card-produto"
                 data-nome="Mecânica"
-                data-preco="14"
+                data-preco="15"
+                data-imagem-preta="img/produto2.jpg"
+                data-imagem-kraft="img/produto2-2.jpg"
             >
 
                 <div class="imagem-produto">
@@ -98,6 +124,26 @@
                         src="img/produto2.jpg"
                         alt="Caderneta personalizada de Mecânica"
                     >
+                </div>
+
+                <div class="seletor-cores" aria-label="Escolha a cor da caderneta">
+
+                    <button
+                        type="button"
+                        class="cor-caderno cor-preta selecionada"
+                        data-cor="Preta"
+                        aria-label="Caderneta preta"
+                        title="Preta"
+                    ></button>
+
+                    <button
+                        type="button"
+                        class="cor-caderno cor-kraft"
+                        data-cor="Kraft"
+                        aria-label="Caderneta kraft"
+                        title="Kraft"
+                    ></button>
+
                 </div>
 
                 <div class="informacoes-produto">
@@ -115,9 +161,10 @@
 
                     <div class="rodape-produto">
 
-                        <strong>R$ 14,00</strong>
+                        <strong>R$ 15,00</strong>
 
                         <div class="acoes-produto">
+
                             <a
                                 href="<?= $url_ini ?>carrinho.php"
                                 class="btn-comprar"
@@ -132,6 +179,7 @@
                             >
                                 +
                             </button>
+
                         </div>
 
                     </div>
@@ -145,7 +193,9 @@
             <article
                 class="card-produto"
                 data-nome="Eletrônica"
-                data-preco="13"
+                data-preco="15"
+                data-imagem-preta="img/produto3.jpg"
+                data-imagem-kraft="img/produto3-2.jpg"
             >
 
                 <div class="imagem-produto">
@@ -153,6 +203,26 @@
                         src="img/produto3.jpg"
                         alt="Caderneta personalizada de Eletrônica"
                     >
+                </div>
+
+                <div class="seletor-cores" aria-label="Escolha a cor da caderneta">
+
+                    <button
+                        type="button"
+                        class="cor-caderno cor-preta selecionada"
+                        data-cor="Preta"
+                        aria-label="Caderneta preta"
+                        title="Preta"
+                    ></button>
+
+                    <button
+                        type="button"
+                        class="cor-caderno cor-kraft"
+                        data-cor="Kraft"
+                        aria-label="Caderneta kraft"
+                        title="Kraft"
+                    ></button>
+
                 </div>
 
                 <div class="informacoes-produto">
@@ -170,9 +240,10 @@
 
                     <div class="rodape-produto">
 
-                        <strong>R$ 13,00</strong>
+                        <strong>R$ 15,00</strong>
 
                         <div class="acoes-produto">
+
                             <a
                                 href="<?= $url_ini ?>carrinho.php"
                                 class="btn-comprar"
@@ -187,6 +258,7 @@
                             >
                                 +
                             </button>
+
                         </div>
 
                     </div>
@@ -200,7 +272,9 @@
             <article
                 class="card-produto"
                 data-nome="Modelo Base"
-                data-preco="12"
+                data-preco="15"
+                data-imagem-preta="img/produto4.jpg"
+                data-imagem-kraft="img/produto4-2.jpg"
             >
 
                 <div class="imagem-produto">
@@ -208,6 +282,26 @@
                         src="img/produto4.jpg"
                         alt="Caderneta modelo base"
                     >
+                </div>
+
+                <div class="seletor-cores" aria-label="Escolha a cor da caderneta">
+
+                    <button
+                        type="button"
+                        class="cor-caderno cor-preta selecionada"
+                        data-cor="Preta"
+                        aria-label="Caderneta preta"
+                        title="Preta"
+                    ></button>
+
+                    <button
+                        type="button"
+                        class="cor-caderno cor-kraft"
+                        data-cor="Kraft"
+                        aria-label="Caderneta kraft"
+                        title="Kraft"
+                    ></button>
+
                 </div>
 
                 <div class="informacoes-produto">
@@ -225,9 +319,10 @@
 
                     <div class="rodape-produto">
 
-                        <strong>R$ 12,00</strong>
+                        <strong>R$ 15,00</strong>
 
                         <div class="acoes-produto">
+
                             <a
                                 href="<?= $url_ini ?>carrinho.php"
                                 class="btn-comprar"
@@ -242,6 +337,7 @@
                             >
                                 +
                             </button>
+
                         </div>
 
                     </div>

@@ -44,7 +44,7 @@
 
             <div class="linha-resumo">
                 <span>Frete</span>
-                <span id="resumo-frete">R$ 15,00</span>
+                <span id="resumo-frete">Grátis</span>
             </div>
 
             <div class="cupom-desconto">

@@ -233,7 +233,7 @@
                     <article class="produto">
 
                         <img
-                            src="img/produto2.jpg"
+                            src="img/produto2-2.jpg"
                             alt="Caderneta personalizada de Mecânica"
                         >
 
@@ -273,7 +273,7 @@
                     <article class="produto">
 
                         <img
-                            src="img/produto4.jpg"
+                            src="img/produto4-2.jpg"
                             alt="Caderneta personalizada"
                         >
 

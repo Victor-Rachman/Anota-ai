@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const CHAVE_CARRINHO = 'anotaai_carrinho';
 
-    const FRETE = 15.00;
+    const FRETE = 0.00;
 
 
     function obterCarrinho() {
@@ -310,7 +310,7 @@ document.addEventListener('DOMContentLoaded', () => {
             formatarPreco(subtotalGeral);
 
         resumoFrete.textContent =
-            formatarPreco(frete);
+        "Grátis";
 
         resumoTotal.textContent =
             formatarPreco(total);
