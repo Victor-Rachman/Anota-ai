@@ -245,25 +245,21 @@ document.addEventListener("DOMContentLoaded", function () {
         "Informática": [
             "img/produto1.jpg",
             "img/produto1-2.jpg",
-            "img/produto1-3.jpg"
         ],
 
         "Mecânica": [
             "img/produto2.jpg",
             "img/produto2-2.jpg",
-            "img/produto2-3.jpg"
         ],
 
         "Eletrônica": [
             "img/produto3.jpg",
             "img/produto3-2.jpg",
-            "img/produto3-3.jpg"
         ],
 
         "Modelo Base": [
             "img/produto4.jpg",
             "img/produto4-2.jpg",
-            "img/produto4-3.jpg"
         ]
 
     };
