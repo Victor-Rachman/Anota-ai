@@ -7,11 +7,18 @@ document.addEventListener('DOMContentLoaded', () => {
     const resumoSubtotal = document.getElementById('resumo-subtotal');
     const resumoFrete = document.getElementById('resumo-frete');
     const resumoTotal = document.getElementById('resumo-total');
+    const resumoDesconto = document.getElementById('resumo-desconto');
+
+    const btnCupom = document.getElementById('btn-aplicar-cupom');
+    const inputCupom = document.getElementById('input-cupom');
+    const mensagemCupom = document.getElementById('mensagem-cupom');
+    const linhaDesconto = document.getElementById('linha-desconto');
 
     const CHAVE_CARRINHO = 'anotaai_carrinho';
-
     const FRETE = 0.00;
+    const CUPOM = 'cupom-anotaai';
 
+    let cupomAplicado = false;
 
     function obterCarrinho() {
 
@@ -29,7 +36,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-
     function salvarCarrinho(carrinho) {
 
         localStorage.setItem(
@@ -38,13 +44,11 @@ document.addEventListener('DOMContentLoaded', () => {
         );
     }
 
-
     function formatarPreco(valor) {
 
         return `R$ ${valor.toFixed(2).replace('.', ',')}`;
 
     }
-
 
     function renderizarCarrinho() {
 
@@ -62,10 +66,8 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-
         carrinhoVazio.style.display = 'none';
         resumoCompra.style.display = 'block';
-
 
         carrinho.forEach(produto => {
 
@@ -77,7 +79,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
             item.dataset.id = produto.id;
             item.dataset.preco = produto.preco;
-
 
             item.innerHTML = `
                 <div class="item-imagem">
@@ -163,18 +164,15 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
             `;
 
-
             listaCarrinho.appendChild(item);
 
         });
-
 
         adicionarEventos();
 
         atualizarResumo(carrinho);
 
     }
-
 
     function adicionarEventos() {
 
@@ -187,14 +185,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const botoesRemover =
             document.querySelectorAll('.btn-remover');
 
-
         botoesMais.forEach(btn => {
 
             btn.addEventListener('click', () => {
 
-                const item =
-                    btn.closest('.item-carrinho');
-
+                const item = btn.closest('.item-carrinho');
                 const id = item.dataset.id;
 
                 alterarQuantidade(id, 1);
@@ -203,14 +198,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
         });
 
-
         botoesMenos.forEach(btn => {
 
             btn.addEventListener('click', () => {
 
-                const item =
-                    btn.closest('.item-carrinho');
-
+                const item = btn.closest('.item-carrinho');
                 const id = item.dataset.id;
 
                 alterarQuantidade(id, -1);
@@ -219,14 +211,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
         });
 
-
         botoesRemover.forEach(btn => {
 
             btn.addEventListener('click', () => {
 
-                const item =
-                    btn.closest('.item-carrinho');
-
+                const item = btn.closest('.item-carrinho');
                 const id = item.dataset.id;
 
                 removerProduto(id);
@@ -236,7 +225,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
     }
-
 
     function alterarQuantidade(id, valor) {
 
@@ -250,9 +238,7 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-
         produto.quantidade += valor;
-
 
         if (produto.quantidade <= 0) {
 
@@ -262,13 +248,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
         }
 
-
         salvarCarrinho(carrinho);
 
         renderizarCarrinho();
 
     }
-
 
     function removerProduto(id) {
 
@@ -284,39 +268,70 @@ document.addEventListener('DOMContentLoaded', () => {
 
     }
 
-
     function atualizarResumo(carrinho) {
 
         let subtotalGeral = 0;
-
+        let quantidadeTotal = 0;
 
         carrinho.forEach(produto => {
 
-            subtotalGeral +=
-                produto.preco * produto.quantidade;
+            subtotalGeral += produto.preco * produto.quantidade;
+            quantidadeTotal += produto.quantidade;
 
         });
 
+        const frete = subtotalGeral > 0 ? FRETE : 0;
 
-        const frete =
-            subtotalGeral > 0 ? FRETE : 0;
+        let desconto = 0;
 
+        if (cupomAplicado) {
+            desconto = Math.floor(quantidadeTotal / 2) * 5;
+        }
 
-        const total =
-            subtotalGeral + frete;
+        const total = subtotalGeral + frete - desconto;
 
+        resumoSubtotal.textContent = formatarPreco(subtotalGeral);
+        resumoFrete.textContent = 'Grátis';
+        resumoTotal.textContent = formatarPreco(total);
 
-        resumoSubtotal.textContent =
-            formatarPreco(subtotalGeral);
+        if (resumoDesconto) {
+            resumoDesconto.textContent = `- ${formatarPreco(desconto)}`;
+        }
 
-        resumoFrete.textContent =
-        "Grátis";
-
-        resumoTotal.textContent =
-            formatarPreco(total);
+        if (linhaDesconto) {
+            linhaDesconto.style.display =
+                cupomAplicado ? 'flex' : 'none';
+        }
 
     }
 
+    if (btnCupom) {
+
+        btnCupom.addEventListener('click', () => {
+
+            const codigo = inputCupom.value.trim().toLowerCase();
+
+            if (codigo === CUPOM) {
+
+                cupomAplicado = true;
+
+                mensagemCupom.textContent = 'Cupom aplicado com sucesso!';
+                mensagemCupom.style.color = 'green';
+
+            } else {
+
+                cupomAplicado = false;
+
+                mensagemCupom.textContent = 'Cupom inválido.';
+                mensagemCupom.style.color = 'red';
+
+            }
+
+            atualizarResumo(obterCarrinho());
+
+        });
+
+    }
 
     renderizarCarrinho();
 

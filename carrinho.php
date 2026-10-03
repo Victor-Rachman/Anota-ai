@@ -47,19 +47,29 @@
                 <span id="resumo-frete">Grátis</span>
             </div>
 
+            <div class="area-cupom">
+            <label for="input-cupom">Cupom de desconto</label>
+
             <div class="cupom-desconto">
-                <input
-                    type="text"
-                    placeholder="Cupom de desconto"
-                    id="input-cupom"
+                <input 
+                    type="text" 
+                    id="input-cupom" 
+                    placeholder="Digite seu cupom"
                 >
 
-                <button
-                    type="button"
-                    id="btn-aplicar-cupom"
-                >
+                <button type="button" id="btn-aplicar-cupom">
                     Aplicar
                 </button>
+            </div>
+
+            <p id="mensagem-cupom" class="mensagem-cupom">
+                Utilize seu cupom e aproveite o desconto!
+            </p>
+        </div>
+
+            <div class="linha-resumo linha-desconto" id="linha-desconto" style="display: none;">
+                <span>Desconto</span>
+                <span id="resumo-desconto">- R$ 0,00</span>
             </div>
 
             <hr class="divisor-resumo">
