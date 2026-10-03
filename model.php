@@ -22,7 +22,7 @@
 
   //#####################################################################################################################
   //Caminho do site só troca pra testar local
- $url_ini = "/";
+ $url_ini = "/loja5a/";
  //####################################################################
 
 
@@ -320,9 +320,8 @@
   function SaiSeHacker()
   {
     $autorizadoAdmin =
-       ( ( isset( $_SESSION['sessaoAdmin'] ) ) and
-         ( $_SESSION['raiz'] == '/loja5a/' ) and 
-         ( $_SESSION['sessaoAdmin'] == true ) );
+       ( ( isset( $_SESSION['CarvalhosUnidos'] ) ) and
+         ( $_SESSION['CarvalhosUnidos'] == true ) );
 
     // se nao for
     if ( !$autorizadoAdmin ) {
@@ -337,18 +336,16 @@
   {
       $_SESSION['id'] = $id;
       $_SESSION['nome'] = $paramNome;
-      $_SESSION['raiz'] = "/loja5a/";
       if($paramAdmim)
-        $_SESSION['sessaoAdmin'] = true;
+        $_SESSION['CarvalhosUnidos'] = true;
       else
-        $_SESSION['sessaoAdmin'] = false;
+        $_SESSION['CarvalhosUnidos'] = false;
   }
 
   function fecha_sessao()
   {
     unset($_SESSION['id']);
     unset($_SESSION['nome']);
-    unset($_SESSION['admin']);
-    unset($_SESSION['raiz']);
+    unset($_SESSION['CarvalhosUnidos']);
   }
 ?>
