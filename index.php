@@ -1,4 +1,5 @@
-<?php include "_header.php"; ?>
+<?php include "_header.php";
+?>
 
 <link rel="stylesheet" href="<?= $url_ini ?>css/home.css">
 <link rel="stylesheet" href="<?= $url_ini ?>css/responsividade.css">
