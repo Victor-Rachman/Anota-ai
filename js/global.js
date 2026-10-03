@@ -91,3 +91,52 @@ document.addEventListener("DOMContentLoaded", function() {
             document.body.classList.remove('menu-expandido');
         });
     }
+
+// Carrossel do banner
+document.addEventListener("DOMContentLoaded", function() {
+
+    const slides = document.querySelectorAll(".banner .slide");
+    const btnAnterior = document.querySelector(".seta-banner.anterior");
+    const btnProximo = document.querySelector(".seta-banner.proximo");
+
+    let slideAtual = 0;
+
+    function mostrarSlide(indice) {
+
+        slides.forEach(slide => {
+            slide.classList.remove("ativo");
+        });
+
+        slides[indice].classList.add("ativo");
+
+    }
+
+    if (slides.length > 0 && btnAnterior && btnProximo) {
+
+        btnProximo.addEventListener("click", function() {
+
+            slideAtual++;
+
+            if (slideAtual >= slides.length) {
+                slideAtual = 0;
+            }
+
+            mostrarSlide(slideAtual);
+
+        });
+
+        btnAnterior.addEventListener("click", function() {
+
+            slideAtual--;
+
+            if (slideAtual < 0) {
+                slideAtual = slides.length - 1;
+            }
+
+            mostrarSlide(slideAtual);
+
+        });
+
+    }
+
+});

@@ -92,75 +92,25 @@
     <section class="banner" aria-label="Destaques da Anota Aí">
 
         <div class="slide ativo">
-            <div class="texto-banner">
-
-                <h1>Anota Aí</h1>
-
-                <p>
-                    Cadernetas personalizadas para deixar seus estudos
-                    ainda mais a sua cara.
-                </p>
-
-                <a href="produtos.php">
-                    Conheça nossos produtos
-                </a>
-
-            </div>
-
+            <img src="img/cupomanotaai.png" alt="Cupom do anota ai">
         </div>
-
 
         <div class="slide">
-
-            <img
-                src="img/banner2.png"
-                alt="Cadernetas personalizadas para diferentes cursos"
-            >
-
-            <div class="texto-banner">
-
-                <h2>Seu curso, seu estilo.</h2>
-
-                <p>
-                    Encontre uma caderneta que combine com você.
-                </p>
-
-                <a href="produtos.php">
-                    Ver produtos
-                </a>
-
-            </div>
-
+            <img src="img/produto2-2.jpg" alt="Caderneta de Mecânica">
         </div>
-
 
         <div class="slide">
-
-            <img
-                src="img/banner3.png"
-                alt="Produtos personalizados da Anota Aí"
-            >
-
-            <div class="texto-banner">
-
-                <h2>Organize suas ideias.</h2>
-
-                <p>
-                    Tenha suas anotações sempre com você.
-                </p>
-
-                <a href="produtos.php">
-                    Comprar agora
-                </a>
-
-            </div>
-
+            <img src="img/produto3.jpg" alt="Caderneta de Eletrônica">
         </div>
 
+        <div class="slide">
+            <img src="img/produto4-2.jpg" alt="Caderneta personalizada">
+        </div>
 
         <button
             class="seta-banner anterior"
             aria-label="Slide anterior"
+            type="button"
         >
             ❮
         </button>
@@ -168,6 +118,7 @@
         <button
             class="seta-banner proximo"
             aria-label="Próximo slide"
+            type="button"
         >
             ❯
         </button>
