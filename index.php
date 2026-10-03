@@ -8,7 +8,7 @@
 
     <!-- PAINEL DO ADMINISTRADOR -->
 
-    <?php if (isset($_SESSION['sessaoAdmin']) && $_SESSION['sessaoAdmin'] === true && $_SESSION['raiz'] == "/loja5a/"): ?>
+    <?php if (isset($_SESSION['CarvalhosUnidos']) && $_SESSION['CarvalhosUnidos'] === true ): ?>
 
         <section class="painel-admin">
 

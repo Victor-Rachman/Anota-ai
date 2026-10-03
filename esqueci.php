@@ -1,38 +1,45 @@
 <?php
    include "_header.php";
 ?>
-  <form action='' method='post'>
+
+
+  <?php
+  
+    $mensagem = "";
+    if ( $_POST ) {
+      $conn = conecta();
+      $email = $_POST['email'];
+      $select = $conn->prepare("SELECT nome, senha FROM usuario WHERE email=:email AND excluido = FALSE");
+      $select->bindParam(':email', $email);
+      $select->execute();
+      $linha = $select->fetch();
+
+      if ($linha) {
+
+         $token = $linha['senha'];
+
+         //$mensagem = "<a href=\"" . $url_ini . "redefinir.php?token=" . $token. "\">Redefinir Senha</a>";
+         
+         $_SESSION['sessaoToken'] = $token; //uma sessao com o token
+         $_SESSION[$token] = $email; //uma sessao com o email, pra obter precisa do token (rash da senha)
+      }else{
+        $mensagem = "Email não cadastrado";
+      }
+
+    }
+
+
+?>
+
+<main>
+      <form action='' method='post'>
       Enviar recuperação da senha para<br>
       <input type='email' name='email'>
       <input type='submit' value='Enviar'>
   </form>
+  <p><?= $mensagem ?></p>
+</main>
 
-  <?php
-    if ( $_POST ) {
-      $conn = conecta();
-      $email = $_POST['email'];
-      $select = prepare($conn,"select nome,senha from usuarios where email=':email'");
-      $select->bindParam(':email',$email);
-      $select->open;
-      $linha = $select->fetch();
-      
-      if (!$linha) {
-
-         $token = $linha['senha'];
-
-         $html="<h4>Redefinir sua senha</h4>
-                Clique no link para redefinir sua senha:<br>".
-                $url_ini . "redefinir.php?token=" . $token;
-         
-         $_SESSION['sessaoToken'] = $token;
-         $_SESSION[$token]        = $email;
-
-         if ( EnviaEmail ( $email, 'Recupere a sua senha do ecommerce', $html, 
-                           $pUsuario, $pSenha, $pSMTP ) ) {
-              echo "<b>Email enviado com sucesso</b> (verifique sua caixa de spam se nao encontrar)";
-         }   
-      } 
-
-    }
+<?php
   include "_rodape.php";
 ?>
