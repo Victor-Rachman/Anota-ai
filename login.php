@@ -52,7 +52,7 @@
           </div>
 
           <div class="form-opcoes">
-            <a href="" class="esqueci-senha">Esqueceu a senha?</a>
+            <a href="<?= $url_ini ?>esqueci.php" class="esqueci-senha">Esqueceu a senha?</a>
           </div>
 
           <button type="submit" class="btn-entrar">Entrar</button>
