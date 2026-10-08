@@ -14,7 +14,10 @@ SaiSeHacker();
             <input type="email" name="email" required><br><br>
 
             Senha<br>
-            <input type="password" name="senha" required minlength="4"><br><br>
+            <input type="password" name="password" required minlength="4"><br><br>
+
+            Confirme a senha<br>
+            <input type="password" name="confirm_password" required minlength="4"><br><br>
 
             Telefone<br>
             <input type="text" name="telefone"><br><br>

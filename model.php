@@ -1,11 +1,15 @@
 <?php
  //// PARA ENVIO DE EMAILS PHPMAILER //////
-  require __DIR__.'/PHPMailer/PHPMailer/src/PHPMailer.php';
-  require __DIR__.'/PHPMailer/PHPMailer/src/SMTP.php';
-  # use "use" after include or require
-  use PHPMailer\PHPMailer\PHPMailer;
-  use PHPMailer\PHPMailer\SMTP;
-  ////////////////////////////////////////////
+
+//// PARA ENVIO DE EMAILS PHPMAILER //____
+use PHPMailer\PHPMailer\PHPMailer;
+use PHPMailer\PHPMailer\Exception;
+use PHPMailer\PHPMailer\SMTP;
+
+// Importação dos ficheiros da pasta PHPMailer-master
+require_once __DIR__ . '/PHPMailer-master/src/Exception.php';
+require_once __DIR__ . '/PHPMailer-master/src/PHPMailer.php';
+require_once __DIR__ . '/PHPMailer-master/src/SMTP.php';
 
   // mostra TODOS os erros do php
   ini_set('display_errors', 1); 
@@ -348,4 +352,32 @@
     unset($_SESSION['nome']);
     unset($_SESSION['CarvalhosUnidos']);
   }
+
+  function EnviaEmail($texto, $destino)
+  {
+    $mail = new PHPMailer(true);
+
+    $mail->isSMTP();
+    $mail->Host       = 'smtp.gmail.com';               
+    $mail->SMTPAuth   = true;
+    $mail->Username   = 'el.rachman@unesp.br';         
+    $mail->Password   = 'yjik gaps slkq mukg';      
+    $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
+    $mail->Port       = 587;                          
+    $mail->CharSet    = 'UTF-8';
+
+    
+    $mail->setFrom('el.rachman@unesp.br', 'Anota ai');
+    $mail->addAddress($destino, "Usuario");
+
+    
+    $mail->isHTML(true);
+    $mail->Subject = 'Redefinição de senha';
+    $mail->Body    = $texto;
+    $mail->AltBody = 'E-mail para redefinição de senha';
+
+    $mail->send();
+
+  }
+
 ?>
