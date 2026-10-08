@@ -57,7 +57,7 @@
     <header id="topo">
     <div class="logo">
         <a href="<?= $url_ini ?>index.php">
-            <img src="<?= $url_ini ?>img/logo-oficial.jpg" alt="Logo da Anota Aí">
+            <img src="<?= $url_ini ?>img/logo-oficial.webp" alt="Logo da Anota Aí">
         </a>
     </div>
 

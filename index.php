@@ -3,7 +3,7 @@
 
 <link rel="stylesheet" href="<?= $url_ini ?>css/home.css">
 <link rel="stylesheet" href="<?= $url_ini ?>css/responsividade.css">
-<link rel="icon" href="<?= $url_ini ?>img/logo-oficial.jpg" type="image/jpeg">
+<link rel="icon" href="<?= $url_ini ?>img/logo-oficial.webp" type="image/jpeg">
 
 <main>
 
@@ -97,11 +97,11 @@
     </div>
 
     <div class="slide ">
-        <img src="img/Banner.png" alt="Anota Aí - Feita para seus momentos">
+        <img src="img/Banner.webp" alt="Anota Aí - Feita para seus momentos">
     </div>
 
     <div class="slide">
-        <img src="img/Banner2.png" alt="Anota Aí - Suas ideias do seu jeito">
+        <img src="img/Banner2.webp" alt="Anota Aí - Suas ideias do seu jeito">
     </div>
 
 
@@ -168,7 +168,7 @@
                     <article class="produto">
 
                         <img
-                            src="img/produto1.jpg"
+                            src="img/produto1.webp"
                             alt="Caderneta personalizada de Informática"
                         >
 
@@ -188,7 +188,7 @@
                     <article class="produto">
 
                         <img
-                            src="img/produto2-2.jpg"
+                            src="img/produto2-2.webp"
                             alt="Caderneta personalizada de Mecânica"
                         >
 
@@ -208,7 +208,7 @@
                     <article class="produto">
 
                         <img
-                            src="img/produto3.jpg"
+                            src="img/produto3.webp"
                             alt="Caderneta personalizada de Eletrônica"
                         >
 
@@ -228,7 +228,7 @@
                     <article class="produto">
 
                         <img
-                            src="img/produto4-2.jpg"
+                            src="img/produto4-2.webp"
                             alt="Caderneta personalizada"
                         >
 

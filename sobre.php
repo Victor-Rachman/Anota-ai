@@ -54,7 +54,7 @@
         <div class="sobre-imagem">
 
             <img
-                src="img/produto1.jpg"
+                src="img/produto1.webp"
                 alt="Cadernetas personalizadas da Anota Aí"
             >
 
@@ -69,7 +69,7 @@
         <div class="sobre-imagem historia-imagem">
 
             <img
-                src="img/nos.jpg"
+                src="img/nos.webp"
                 alt="Criação do projeto Anota Aí"
             >
 
@@ -124,7 +124,7 @@
                 <div class="desenvolvedor-foto">
 
                     <img
-                        src="img/Dalastti.jpg"
+                        src="img/Dalastti.webp"
                         alt="Foto de Leonardo Dalastti"
                     >
 
@@ -147,7 +147,7 @@
                 <div class="desenvolvedor-foto">
 
                     <img
-                        src="img/Micael.jpg"
+                        src="img/Micael.webp"
                         alt="Foto de Micael Oliveira"
                     >
 
@@ -170,7 +170,7 @@
                 <div class="desenvolvedor-foto">
 
                     <img
-                        src="img/Berbel.jpg"
+                        src="img/Berbel.webp"
                         alt="Foto de Rafaela Berbel"
                     >
 
@@ -193,7 +193,7 @@
                 <div class="desenvolvedor-foto">
 
                     <img
-                        src="img/Rachman.jpg"
+                        src="img/Rachman.webp"
                         alt="Foto de Victor El Rachman"
                     >
 
@@ -216,7 +216,7 @@
                 <div class="desenvolvedor-foto">
 
                     <img
-                        src="img/Willian.jpg"
+                        src="img/Willian.webp"
                         alt="Foto de Willian Omatti"
                     >
 

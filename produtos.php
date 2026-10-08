@@ -115,7 +115,7 @@ $conn = conecta();
             ?>
                 <!-- Fallback de testes caso a tabela PRODUTO esteja vazia -->
                 <article class="card-produto" data-nome="Informática" data-preco="15">
-                    <div class="imagem-produto"><img src="<?= $url_ini ?>img/produto1.jpg" alt="Informática"></div>
+                    <div class="imagem-produto"><img src="<?= $url_ini ?>img/produto1.webp" alt="Informática"></div>
                     <div class="informacoes-produto">
                         <h2>Informática</h2>
                         <div class="rodape-produto">
