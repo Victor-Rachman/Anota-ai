@@ -69,9 +69,6 @@ $conn = conecta();
 
                     <div class="informacoes-produto">
 
-                        <div class="avaliacao">
-                            <span>★★★★★</span>
-                        </div>
 
                         <h2><?= $nome ?></h2>
 
