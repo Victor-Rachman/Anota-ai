@@ -86,45 +86,48 @@
     <?php endif; ?>
 
 
-    <!-- =
+    <!--
          BANNER
-         = -->
+         -->
 
     <section class="banner" aria-label="Destaques da Anota Aí">
 
-        <div class="slide ativo">
-            <img src="img/cupomanotaai.png" alt="Cupom do anota ai">
-        </div>
+    <div class="slide ativo">
+        <img src="img/CupomAnotaAi.webp" alt="Anota Aí - Cupom de desconto">
+    </div>
 
-        <div class="slide">
-            <img src="img/produto2-2.jpg" alt="Caderneta de Mecânica">
-        </div>
+    <div class="slide ">
+        <img src="img/Banner.png" alt="Anota Aí - Feita para seus momentos">
+    </div>
 
-        <div class="slide">
-            <img src="img/produto3.jpg" alt="Caderneta de Eletrônica">
-        </div>
+    <div class="slide">
+        <img src="img/Banner2.png" alt="Anota Aí - Suas ideias do seu jeito">
+    </div>
 
-        <div class="slide">
-            <img src="img/produto4-2.jpg" alt="Caderneta personalizada">
-        </div>
+
+    <div class="indicadores-banner" aria-label="Navegação dos banners">
 
         <button
-            class="seta-banner anterior"
-            aria-label="Slide anterior"
+            class="indicador-banner ativo"
             type="button"
-        >
-            ❮
+            aria-label="Ir para o banner 1">
         </button>
 
         <button
-            class="seta-banner proximo"
-            aria-label="Próximo slide"
+            class="indicador-banner"
             type="button"
-        >
-            ❯
+            aria-label="Ir para o banner 2">
         </button>
 
-    </section>
+        <button
+            class="indicador-banner"
+            type="button"
+            aria-label="Ir para o banner 3">
+        </button>
+
+    </div>
+
+</section>
 
 
     <!-- =

@@ -95,48 +95,88 @@ document.addEventListener("DOMContentLoaded", function() {
 // Carrossel do banner
 document.addEventListener("DOMContentLoaded", function() {
 
-    const slides = document.querySelectorAll(".banner .slide");
-    const btnAnterior = document.querySelector(".seta-banner.anterior");
-    const btnProximo = document.querySelector(".seta-banner.proximo");
+    const banner = document.querySelector(".banner");
+
+    if (!banner) {
+        return;
+    }
+
+    const slides = banner.querySelectorAll(".slide");
+    const indicadores = banner.querySelectorAll(".indicador-banner");
+
+    if (slides.length === 0) {
+        return;
+    }
 
     let slideAtual = 0;
+    let intervalo = null;
+
+    const tempoTroca = 4000;
 
     function mostrarSlide(indice) {
 
-        slides.forEach(slide => {
-            slide.classList.remove("ativo");
-        });
+        slides.forEach(function(slide, index) {
 
-        slides[indice].classList.add("ativo");
-
-    }
-
-    if (slides.length > 0 && btnAnterior && btnProximo) {
-
-        btnProximo.addEventListener("click", function() {
-
-            slideAtual++;
-
-            if (slideAtual >= slides.length) {
-                slideAtual = 0;
+            if (index === indice) {
+                slide.classList.add("ativo");
+            } else {
+                slide.classList.remove("ativo");
             }
 
-            mostrarSlide(slideAtual);
-
         });
 
-        btnAnterior.addEventListener("click", function() {
+        indicadores.forEach(function(indicador, index) {
 
-            slideAtual--;
-
-            if (slideAtual < 0) {
-                slideAtual = slides.length - 1;
+            if (index === indice) {
+                indicador.classList.add("ativo");
+            } else {
+                indicador.classList.remove("ativo");
             }
 
-            mostrarSlide(slideAtual);
+        });
+
+        slideAtual = indice;
+    }
+
+    function proximoSlide() {
+
+        let proximo = slideAtual + 1;
+
+        if (proximo >= slides.length) {
+            proximo = 0;
+        }
+
+        mostrarSlide(proximo);
+    }
+
+    function iniciarCarrossel() {
+
+        if (intervalo !== null) {
+            clearInterval(intervalo);
+        }
+
+        intervalo = setInterval(function() {
+            proximoSlide();
+        }, tempoTroca);
+    }
+
+    function reiniciarCarrossel() {
+
+        iniciarCarrossel();
+    }
+
+    indicadores.forEach(function(indicador, index) {
+
+        indicador.addEventListener("click", function() {
+
+            mostrarSlide(index);
+            reiniciarCarrossel();
 
         });
 
-    }
+    });
+
+    mostrarSlide(0);
+    iniciarCarrossel();
 
 });

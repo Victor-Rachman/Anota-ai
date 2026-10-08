@@ -29,70 +29,148 @@ main {
 }
 
 /* BANNER */
+
 .banner {
     width: 100%;
+    aspect-ratio: 3 / 1;
     height: auto;
     min-height: 0;
     position: relative;
     overflow: hidden;
-    border-bottom: 1px solid var(--verde-claro);
-    background-color: var(--rosa-claro);
+    background-color: transparent;
+    border: none;
 }
 
 .slide {
+    position: absolute;
+    inset: 0;
     width: 100%;
-    height: auto;
+    height: 100%;
     min-height: 0;
-    position: relative;
-    display: none;
-    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.9s ease-in-out;
+    z-index: 1;
 }
 
 .slide.ativo {
-    display: block;
+    opacity: 1;
+    visibility: visible;
+    z-index: 2;
 }
 
 .banner .slide img {
     display: block;
     width: 100%;
-    height: auto;
-    object-fit: contain;
-    opacity: 1;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    max-width: 100%;
+    object-fit: cover;
+    object-position: center;
 }
 
-.seta-banner {
+/* INDICADORES */
+
+.indicadores-banner {
     position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    padding: 10px;
-    cursor: pointer;
-    background-color: var(--branco);
+    left: 50%;
+    bottom: 15px;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    z-index: 10;
+}
+
+.indicador-banner {
+    width: 8px;
+    height: 8px;
+    padding: 0;
     border: none;
     border-radius: 50%;
-    width: 40px;
-    height: 40px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-    z-index: 2;
+    background-color: rgba(45, 74, 62, 0.35);
+    cursor: pointer;
+    transition: all 0.3s ease;
 }
 
-.seta-banner.anterior {
-    left: 20px;
+.indicador-banner:hover {
+    transform: scale(1.2);
+    background-color: rgba(45, 74, 62, 0.65);
 }
 
-.seta-banner.proximo {
-    right: 20px;
+.indicador-banner.ativo {
+    width: 24px;
+    border-radius: 10px;
+    background-color: var(--verde-escuro);
 }
+
+/* TABLET */
+
+@media (max-width: 1024px) {
+
+    .indicadores-banner {
+        bottom: 12px;
+    }
+}
+
+/* CELULAR */
 
 @media (max-width: 768px) {
-    .seta-banner.anterior {
-        left: 10px;
+
+    .indicadores-banner {
+        bottom: 8px;
+        gap: 6px;
+        padding: 5px 8px;
     }
 
-    .seta-banner.proximo {
-        right: 10px;
+    .indicador-banner {
+        width: 7px;
+        height: 7px;
+    }
+
+    .indicador-banner.ativo {
+        width: 20px;
     }
 }
 
+/* CELULAR PEQUENO */
+
+@media (max-width: 480px) {
+
+    .indicadores-banner {
+        bottom: 6px;
+        padding: 4px 7px;
+    }
+
+    .indicador-banner {
+        width: 6px;
+        height: 6px;
+    }
+
+    .indicador-banner.ativo {
+        width: 18px;
+    }
+}
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .slide {
+        transition: none;
+    }
+
+    .indicador-banner {
+        transition: none;
+    }
+}
 /* produtos */
 .produtos {
     padding: 60px 4%;

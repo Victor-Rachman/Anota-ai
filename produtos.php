@@ -9,23 +9,23 @@
 
         <section class="cabecalho-produtos">
 
-        <div class="titulo-produtos">
-            <h1>Nossos Produtos</h1>
+            <div class="titulo-produtos">
+                <h1>Nossos Produtos</h1>
 
-            <p>
-                Encontre a caderneta perfeita para acompanhar
-                seus estudos e sua rotina.
-            </p>
-        </div>
+                <p>
+                    Encontre a caderneta perfeita para acompanhar
+                    seus estudos e sua rotina.
+                </p>
+            </div>
 
-        <select id="ordenarProdutos">
-            <option value="padrao">Ordenar por</option>
-            <option value="menor-preco">Menor preço</option>
-            <option value="maior-preco">Maior preço</option>
-            <option value="nome">Nome</option>
-        </select>
+            <select id="ordenarProdutos">
+                <option value="padrao">Ordenar por</option>
+                <option value="menor-preco">Menor preço</option>
+                <option value="maior-preco">Maior preço</option>
+                <option value="nome">Nome</option>
+            </select>
 
-    </section>
+        </section>
 
 
         <section class="lista-produtos" aria-label="Produtos">
@@ -47,26 +47,6 @@
                     >
                 </div>
 
-                <div class="seletor-cores" aria-label="Escolha a cor da caderneta">
-
-                    <button
-                        type="button"
-                        class="cor-caderno cor-preta selecionada"
-                        data-cor="Preta"
-                        aria-label="Caderneta preta"
-                        title="Preta"
-                    ></button>
-
-                    <button
-                        type="button"
-                        class="cor-caderno cor-kraft"
-                        data-cor="Kraft"
-                        aria-label="Caderneta kraft"
-                        title="Kraft"
-                    ></button>
-
-                </div>
-
                 <div class="informacoes-produto">
 
                     <div class="avaliacao">
@@ -83,6 +63,26 @@
                     <div class="rodape-produto">
 
                         <strong>R$ 15,00</strong>
+
+                        <div class="seletor-cores" aria-label="Escolha a cor da caderneta">
+
+                            <button
+                                type="button"
+                                class="cor-caderno cor-preta selecionada"
+                                data-cor="Preta"
+                                aria-label="Caderneta preta"
+                                title="Preta"
+                            ></button>
+
+                            <button
+                                type="button"
+                                class="cor-caderno cor-kraft"
+                                data-cor="Kraft"
+                                aria-label="Caderneta kraft"
+                                title="Kraft"
+                            ></button>
+
+                        </div>
 
                         <div class="acoes-produto">
 
@@ -126,26 +126,6 @@
                     >
                 </div>
 
-                <div class="seletor-cores" aria-label="Escolha a cor da caderneta">
-
-                    <button
-                        type="button"
-                        class="cor-caderno cor-preta selecionada"
-                        data-cor="Preta"
-                        aria-label="Caderneta preta"
-                        title="Preta"
-                    ></button>
-
-                    <button
-                        type="button"
-                        class="cor-caderno cor-kraft"
-                        data-cor="Kraft"
-                        aria-label="Caderneta kraft"
-                        title="Kraft"
-                    ></button>
-
-                </div>
-
                 <div class="informacoes-produto">
 
                     <div class="avaliacao">
@@ -162,6 +142,26 @@
                     <div class="rodape-produto">
 
                         <strong>R$ 15,00</strong>
+
+                        <div class="seletor-cores" aria-label="Escolha a cor da caderneta">
+
+                            <button
+                                type="button"
+                                class="cor-caderno cor-preta selecionada"
+                                data-cor="Preta"
+                                aria-label="Caderneta preta"
+                                title="Preta"
+                            ></button>
+
+                            <button
+                                type="button"
+                                class="cor-caderno cor-kraft"
+                                data-cor="Kraft"
+                                aria-label="Caderneta kraft"
+                                title="Kraft"
+                            ></button>
+
+                        </div>
 
                         <div class="acoes-produto">
 
@@ -205,26 +205,6 @@
                     >
                 </div>
 
-                <div class="seletor-cores" aria-label="Escolha a cor da caderneta">
-
-                    <button
-                        type="button"
-                        class="cor-caderno cor-preta selecionada"
-                        data-cor="Preta"
-                        aria-label="Caderneta preta"
-                        title="Preta"
-                    ></button>
-
-                    <button
-                        type="button"
-                        class="cor-caderno cor-kraft"
-                        data-cor="Kraft"
-                        aria-label="Caderneta kraft"
-                        title="Kraft"
-                    ></button>
-
-                </div>
-
                 <div class="informacoes-produto">
 
                     <div class="avaliacao">
@@ -241,6 +221,26 @@
                     <div class="rodape-produto">
 
                         <strong>R$ 15,00</strong>
+
+                        <div class="seletor-cores" aria-label="Escolha a cor da caderneta">
+
+                            <button
+                                type="button"
+                                class="cor-caderno cor-preta selecionada"
+                                data-cor="Preta"
+                                aria-label="Caderneta preta"
+                                title="Preta"
+                            ></button>
+
+                            <button
+                                type="button"
+                                class="cor-caderno cor-kraft"
+                                data-cor="Kraft"
+                                aria-label="Caderneta kraft"
+                                title="Kraft"
+                            ></button>
+
+                        </div>
 
                         <div class="acoes-produto">
 
@@ -284,26 +284,6 @@
                     >
                 </div>
 
-                <div class="seletor-cores" aria-label="Escolha a cor da caderneta">
-
-                    <button
-                        type="button"
-                        class="cor-caderno cor-preta selecionada"
-                        data-cor="Preta"
-                        aria-label="Caderneta preta"
-                        title="Preta"
-                    ></button>
-
-                    <button
-                        type="button"
-                        class="cor-caderno cor-kraft"
-                        data-cor="Kraft"
-                        aria-label="Caderneta kraft"
-                        title="Kraft"
-                    ></button>
-
-                </div>
-
                 <div class="informacoes-produto">
 
                     <div class="avaliacao">
@@ -320,6 +300,26 @@
                     <div class="rodape-produto">
 
                         <strong>R$ 15,00</strong>
+
+                        <div class="seletor-cores" aria-label="Escolha a cor da caderneta">
+
+                            <button
+                                type="button"
+                                class="cor-caderno cor-preta selecionada"
+                                data-cor="Preta"
+                                aria-label="Caderneta preta"
+                                title="Preta"
+                            ></button>
+
+                            <button
+                                type="button"
+                                class="cor-caderno cor-kraft"
+                                data-cor="Kraft"
+                                aria-label="Caderneta kraft"
+                                title="Kraft"
+                            ></button>
+
+                        </div>
 
                         <div class="acoes-produto">
 
@@ -350,6 +350,7 @@
 
     </main>
 
+
     <!-- =========================================
         MODAL DE VISUALIZAÇÃO DO PRODUTO
     ========================================= -->
@@ -360,7 +361,11 @@
             &times;
         </button>
 
-        <button class="modal-seta modal-esquerda" id="modalAnterior" aria-label="Imagem anterior">
+        <button
+            class="modal-seta modal-esquerda"
+            id="modalAnterior"
+            aria-label="Imagem anterior"
+        >
             &#10094;
         </button>
 
@@ -375,7 +380,11 @@
 
         </div>
 
-        <button class="modal-seta modal-direita" id="modalProxima" aria-label="Próxima imagem">
+        <button
+            class="modal-seta modal-direita"
+            id="modalProxima"
+            aria-label="Próxima imagem"
+        >
             &#10095;
         </button>
 
