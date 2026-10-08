@@ -47,7 +47,11 @@ $conn = conecta();
                     $descricao = $produto['descricao'];
                     $preco = number_format($produto['valor_unitario'], 2, ',', '.');
                     $preco_num = $produto['valor_unitario'];
-                    $imagem = $produto['imagem'];
+                    $arquivo = $produto['imagem'];
+                    if($url_ini == "/")
+                        $tagImagem = "<img src='$arquivo' width='80' height='auto' alt='{$produto['nome']}'>";
+                    else
+                        $tagImagem = "<img src='$url_ini$arquivo' width='80' height='auto' alt='{$produto['nome']}'>";
             ?>
 
                 <article
@@ -59,10 +63,7 @@ $conn = conecta();
                 >
 
                     <div class="imagem-produto">
-                        <img
-                            src="<?= $imagem ?>"
-                            alt="<?= $nome ?>"
-                        >
+                        <?= $tagImagem ?>
                     </div>
 
 
