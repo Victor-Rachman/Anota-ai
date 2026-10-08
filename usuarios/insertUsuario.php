@@ -37,15 +37,28 @@ if($_POST)
     $paramConfirmaSenha = $_POST['confirm_password'];
     $paramNome = $_POST['nome'];
     $paramFoto = '';
+    $paramAdmin = $_POST['admin'];
+    $admin = (!empty($_POST['admin']) && $_POST['admin'] == 1) ? 'true' : 'false';
 
     if($paramConfirmaSenha == $paramSenha)
     {
       $senhaHash = password_hash($paramSenha, PASSWORD_DEFAULT);
-      $id = cadastra($paramLogin, $senhaHash, $paramTel, $paramNome, $paramFoto);
+      $conn = conecta();
+
+      $busca = $conn->query("SELECT id_usuario, email, excluido FROM usuario WHERE (not excluido) AND email = '$paramLogin'");
+
+      if(!$busca->fetch())
+      {
+        $busca = $conn->query("SELECT id_usuario, email, excluido FROM usuario WHERE email = '$paramLogin'");
+
+        if($busca)
+          $conn->exec("DELETE FROM usuario WHERE email = '$paramLogin'");
+        $linhas = $conn->exec("INSERT INTO usuario (nome, email, telefone, senha, imagem, admin, excluido) 
+                  VALUES ('$paramNome', '$paramLogin', '$paramTel', '$senhaHash', '$paramFoto', $admin, false)");
+      }
+      $id = $conn->lastInsertId();
       if($id > 0)
       {
-        $_SESSION['id'] = $id;
-        $_SESSION['nome'] = $paramNome;
         echo "<script>window.location.href = '" . $url_ini . "index.php';</script>";
         exit;
       }

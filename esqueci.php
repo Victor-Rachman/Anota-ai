@@ -1,4 +1,9 @@
 <?php
+
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
+
    include "_header.php";
 ?>
 
@@ -18,7 +23,24 @@
 
          $token = $linha['senha'];
 
-         //$mensagem = "<a href=\"" . $url_ini . "redefinir.php?token=" . $token. "\">Redefinir Senha</a>";
+         $linkCompleto = "https://eq.projetoscti.com.br/loja5a/redefinir.php?token=" . urlencode($token);
+
+         $corpoEmail = "
+            <h2>Redefinição de Senha</h2>
+            <p>Olá, " . htmlspecialchars($linha['nome']) . "!</p>
+            <p>Recebemos uma solicitação para redefinir sua senha na Anota ai.</p>
+            <p>Clique no link abaixo para criar uma nova senha:</p>
+            <p><a href='" . $linkCompleto . "'>" . $linkCompleto . "</a></p>
+            <br>
+            <small>Se você não solicitou esta alteração, ignore este e-mail.</small>
+         ";
+        $titulo = "Redefinição de senha Anota ai";
+         try{
+          EnviaEmail($titulo, $corpoEmail, $email);
+          $mensagem = "O e-mail foi enviado com sucesso!";
+         }catch(Exception $e){
+          $mensagem = "Não foi possivel enviar o email";
+         }
          
          $_SESSION['sessaoToken'] = $token; //uma sessao com o token
          $_SESSION[$token] = $email; //uma sessao com o email, pra obter precisa do token (rash da senha)
@@ -32,14 +54,22 @@
 ?>
 
 <main>
+  <?php if($mensagem == ""): ?>
       <form action='' method='post'>
       Enviar recuperação da senha para<br>
       <input type='email' name='email'>
       <input type='submit' value='Enviar'>
   </form>
-  <p><?= $mensagem ?></p>
+  
+  <?php else: ?>
+    <p><?= $mensagem ?></p>
+    <?php endif; ?>
 </main>
 
 <?php
   include "_rodape.php";
 ?>
+
+
+
+
