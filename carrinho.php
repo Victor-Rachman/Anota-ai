@@ -1,11 +1,147 @@
-<?php include "_header.php"; ?>
+<?php
+include "_header.php";
+
+$conn = conecta();
+
+function CriaCarrinho($conn, &$pIdCompra, &$pStatusCompra) {
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
+    
+    $login = isset($_SESSION['sessaoLogin']) ? $_SESSION['sessaoLogin'] : '';
+    $conectado = isset($_SESSION['sessaoConectado']) && $_SESSION['sessaoConectado'] === true;
+    $session_id = session_id();
+
+    $pIdCompra = 0;
+    $pStatusCompra = "carrinho";
+    $id_usuario = null;
+
+    if ($conectado && !empty($login)) {
+        $stmt_user = $conn->prepare("SELECT id_usuario FROM USUARIOS WHERE email = :email AND (excluido IS FALSE OR excluido IS NULL) LIMIT 1");
+        $stmt_user->execute([':email' => $login]);
+        $row_user = $stmt_user->fetch(PDO::FETCH_ASSOC);
+
+        if ($row_user) {
+            $id_usuario = $row_user['id_usuario'];
+
+            $stmt = $conn->prepare("SELECT id_compra, status FROM COMPRA WHERE fk_usuario = :fk_usuario AND status = 'carrinho' LIMIT 1");
+            $stmt->execute([':fk_usuario' => $id_usuario]);
+            $row_compra = $stmt->fetch(PDO::FETCH_ASSOC);
+
+            if ($row_compra) {
+                $pIdCompra = $row_compra['id_compra'];
+                $pStatusCompra = $row_compra['status'];
+            }
+        }
+    }
+
+    if ($pIdCompra == 0 && !empty($session_id)) {
+        $stmt_sess = $conn->prepare("SELECT id_compra, status FROM COMPRA WHERE sessao = :sessao AND status = 'carrinho' LIMIT 1");
+        $stmt_sess->execute([':sessao' => $session_id]);
+        $row_sess = $stmt_sess->fetch(PDO::FETCH_ASSOC);
+
+        if ($row_sess) {
+            $pIdCompra = $row_sess['id_compra'];
+            $pStatusCompra = $row_sess['status'];
+
+            if ($id_usuario !== null) {
+                $stmt_upd = $conn->prepare("UPDATE COMPRA SET fk_usuario = :fk_usuario WHERE id_compra = :id_compra");
+                $stmt_upd->execute([':fk_usuario' => $id_usuario, ':id_compra' => $pIdCompra]);
+            }
+        }
+    }
+
+    if ($pIdCompra == 0) {
+        $hoje = date('Y-m-d H:i:s');
+        
+        if ($id_usuario !== null) {
+            $stmt_ins = $conn->prepare("INSERT INTO COMPRA (status, data, sessao, fk_usuario) VALUES (:status, :hoje, :sessao, :fk_usuario) RETURNING id_compra");
+            $stmt_ins->execute([
+                ':status'     => $pStatusCompra,
+                ':hoje'       => $hoje,
+                ':sessao'     => $session_id,
+                ':fk_usuario' => $id_usuario
+            ]);
+        } else {
+            $stmt_ins = $conn->prepare("INSERT INTO COMPRA (status, data, sessao) VALUES (:status, :hoje, :sessao) RETURNING id_compra");
+            $stmt_ins->execute([
+                ':status' => $pStatusCompra,
+                ':hoje'   => $hoje,
+                ':sessao' => $session_id
+            ]);
+        }
+        
+        $row_new = $stmt_ins->fetch(PDO::FETCH_ASSOC);
+        if ($row_new && isset($row_new['id_compra'])) {
+            $pIdCompra = $row_new['id_compra'];
+        }
+    }
+}
+
+$id_compra = 0;
+$status = "carrinho";
+
+CriaCarrinho($conn, $id_compra, $status);
+
+// Operações de inclusão, exclusão, cancelamento e fechamento do carrinho
+$operacao = isset($_GET['operacao']) ? strtoupper($_GET['operacao']) : '';
+$id_produto = isset($_GET['id_produto']) ? intval($_GET['id_produto']) : 0;
+$mensagem_reserva = "";
+
+if ($id_compra > 0) {
+    $quantidade = 0;
+    if ($id_produto > 0) {
+        $stmt_qtd = $conn->prepare("SELECT quantidade FROM COMPRA_PRODUTO WHERE fk_compra = :fk_compra AND fk_produto = :fk_produto");
+        $stmt_qtd->execute([':fk_compra' => $id_compra, ':fk_produto' => $id_produto]);
+        $row_qtd = $stmt_qtd->fetch(PDO::FETCH_ASSOC);
+        if ($row_qtd) {
+            $quantidade = (int)$row_qtd['quantidade'];
+        }
+    }
+
+    if ($operacao == 'INCLUIR' && $id_produto > 0) {
+        if ($quantidade == 0) {
+            $stmt_inc = $conn->prepare("INSERT INTO COMPRA_PRODUTO (quantidade, fk_compra, fk_produto) VALUES (1, :fk_compra, :fk_produto)");
+            $stmt_inc->execute([':fk_compra' => $id_compra, ':fk_produto' => $id_produto]);
+        } else {
+            $stmt_upd = $conn->prepare("UPDATE COMPRA_PRODUTO SET quantidade = quantidade + 1 WHERE fk_compra = :fk_compra AND fk_produto = :fk_produto");
+            $stmt_upd->execute([':fk_compra' => $id_compra, ':fk_produto' => $id_produto]);
+        }
+        echo "<script>window.location.href='carrinho.php';</script>";
+        exit;
+    } else if ($operacao == 'EXCLUIR' && $id_produto > 0) {
+        if ($quantidade > 1) {
+            $stmt_dec = $conn->prepare("UPDATE COMPRA_PRODUTO SET quantidade = quantidade - 1 WHERE fk_compra = :fk_compra AND fk_produto = :fk_produto");
+            $stmt_dec->execute([':fk_compra' => $id_compra, ':fk_produto' => $id_produto]);
+        } else if ($quantidade == 1) {
+            $stmt_del = $conn->prepare("DELETE FROM COMPRA_PRODUTO WHERE fk_compra = :fk_compra AND fk_produto = :fk_produto");
+            $stmt_del->execute([':fk_compra' => $id_compra, ':fk_produto' => $id_produto]);
+        }
+        echo "<script>window.location.href='carrinho.php';</script>";
+        exit;
+    } else if ($operacao == 'CANCELAR') {
+        $hoje = date('Y-m-d H:i:s');
+        $stmt_canc = $conn->prepare("UPDATE COMPRA SET status = 'cancelado', data = :hoje WHERE id_compra = :id_compra");
+        $stmt_canc->execute([':hoje' => $hoje, ':id_compra' => $id_compra]);
+        echo "<script>window.location.href='produtos.php';</script>";
+        exit;
+    } else if ($operacao == 'FECHAR') {
+        $conectado = isset($_SESSION['sessaoConectado']) && $_SESSION['sessaoConectado'] === true;
+        if ($conectado && $status == 'carrinho') {
+            $hoje = date('Y-m-d H:i:s');
+            $stmt_fechar = $conn->prepare("UPDATE COMPRA SET status = 'reservado', data = :hoje WHERE id_compra = :id_compra");
+            $stmt_fechar->execute([':hoje' => $hoje, ':id_compra' => $id_compra]);
+            $status = "reservado";
+            $mensagem_reserva = "Sua compra foi reservada com sucesso! Vá até a loja na sala do evento e informe o seu celular cadastrado para retirar seus produtos.";
+        }
+    }
+}
+?>
 
 <link rel="stylesheet" href="<?= $url_ini ?>css/global.css">
 <link rel="stylesheet" href="<?= $url_ini ?>css/carrinho.css">
 <link rel="stylesheet" href="<?= $url_ini ?>css/responsividade.css">
 <link rel="icon" href="<?= $url_ini ?>img/logo-oficial.jpg" type="image/jpeg">
-
-<script src="<?= $url_ini ?>js/carrinho.js" defer></script>
 
 <main class="container-carrinho">
     <header class="titulo-secao">
@@ -13,53 +149,97 @@
         <p>Confira seus itens antes de finalizar a compra.</p>
     </header>
 
+    <?php if (!empty($mensagem_reserva)): ?>
+        <div style="background-color: #d4edda; color: #155724; padding: 16px; border-radius: 8px; margin-bottom: 20px; font-weight: bold; text-align: center;">
+            <?= $mensagem_reserva ?>
+        </div>
+    <?php endif; ?>
+
     <div class="carrinho-grid">
 
-        <!-- Lista de Produtos -->
         <section class="carrinho-itens" aria-label="Itens do carrinho">
+            <?php
+            $total = 0;
+            $qtd_itens = 0;
 
-            <div id="lista-carrinho"></div>
+            if ($id_compra > 0) {
+                $sql_grid = "SELECT p.id_produto, p.descricao, p.nome, p.valor_unitario, p.imagem, cp.quantidade, (p.valor_unitario * cp.quantidade) AS subtotal
+                             FROM COMPRA_PRODUTO cp
+                             INNER JOIN PRODUTO p ON cp.fk_produto = p.id_produto
+                             WHERE cp.fk_compra = :fk_compra";
+                
+                $stmt_grid = $conn->prepare($sql_grid);
+                $stmt_grid->execute([':fk_compra' => $id_compra]);
+                $itens = $stmt_grid->fetchAll(PDO::FETCH_ASSOC);
 
-            <!-- Mensagem de Carrinho Vazio -->
-            <div id="carrinho-vazio" class="carrinho-vazio">
-                <p>Seu carrinho está vazio.</p>
-                <a href="<?= $url_ini ?>produtos.php" class="btn-voltar">
-                    Ver produtos
-                </a>
-            </div>
+                if ($itens && count($itens) > 0) {
+                    foreach ($itens as $item) {
+                        $sub = $item['subtotal'];
+                        $total += $sub;
+                        $qtd_itens += $item['quantidade'];
+                        $nome_exibicao = !empty($item['descricao']) ? $item['descricao'] : $item['nome'];
+                        $img_path = !empty($item['imagem']) ? $url_ini . "img/" . $item['imagem'] : $url_ini . "img/produto-padrao.jpg";
+            ?>
+                        <div class="item-carrinho">
+                            <div class="item-imagem">
+                                <img src="<?= $img_path ?>" alt="<?= htmlspecialchars($nome_exibicao) ?>">
+                            </div>
+
+                            <div class="item-detalhes">
+                                <h3><?= htmlspecialchars($nome_exibicao) ?></h3>
+                                <div class="preco-unitario">R$ <?= number_format($item['valor_unitario'], 2, ',', '.') ?></div>
+                            </div>
+
+                            <div class="item-acoes">
+                                <?php if ($status == 'carrinho'): ?>
+                                    <div class="controle-qtd">
+                                        <a href="carrinho.php?operacao=EXCLUIR&id_produto=<?= $item['id_produto'] ?>" class="btn-qtd" style="text-decoration:none;">-</a>
+                                        <input type="text" class="input-qtd" value="<?= $item['quantidade'] ?>" readonly>
+                                        <a href="carrinho.php?operacao=INCLUIR&id_produto=<?= $item['id_produto'] ?>" class="btn-qtd" style="text-decoration:none;">+</a>
+                                    </div>
+                                    <a href="carrinho.php?operacao=EXCLUIR&id_produto=<?= $item['id_produto'] ?>" class="btn-remover" title="Remover item">
+                                        ✕
+                                    </a>
+                                <?php else: ?>
+                                    <span>Qtd: <?= $item['quantidade'] ?></span>
+                                <?php endif; ?>
+                            </div>
+
+                            <div class="item-subtotal">
+                                <span class="label-subtotal">Subtotal</span>
+                                <span class="valor-subtotal">R$ <?= number_format($sub, 2, ',', '.') ?></span>
+                            </div>
+                        </div>
+            <?php
+                    }
+                }
+            }
+
+            if ($qtd_itens == 0):
+            ?>
+                <div id="carrinho-vazio" class="carrinho-vazio">
+                    <p>Seu carrinho está vazio.</p>
+                    <a href="<?= $url_ini ?>produtos.php" class="btn-voltar">
+                        Ver produtos
+                    </a>
+                </div>
+            <?php endif; ?>
 
         </section>
 
-        <h1>PAGINA ILUSTRATIVA. EM DESENVOLVIMENTO. NÃO É POSSIVEL REALIZAR TRANSAÇÕES. OBRIGADO PELA COMPREENÇÃO! </h1>
-
-        <!-- Resumo da Compra -->
         <aside class="resumo-compra">
 
             <h2>Resumo do Pedido</h2>
 
             <div class="linha-resumo">
                 <span>Subtotal</span>
-                <span id="resumo-subtotal">R$ 0,00</span>
+                <span>R$ <?= number_format($total, 2, ',', '.') ?></span>
             </div>
 
             <div class="linha-resumo">
-                <span>Frete</span>
-                <span id="resumo-frete">Grátis</span>
-            </div>
 
-            <div class="area-cupom">
-            <label for="input-cupom">Cupom de desconto</label>
-
-            <div class="cupom-desconto">
-                <input 
-                    type="text" 
-                    id="input-cupom" 
-                    placeholder="Digite seu cupom"
-                >
-
-                <button type="button" id="btn-aplicar-cupom">
-                    Aplicar
-                </button>
+                <span>Retirada</span>
+                <span>Presencial</span>
             </div>
 
             <p id="mensagem-cupom" class="mensagem-cupom">
@@ -76,17 +256,30 @@
 
             <div class="linha-resumo total">
                 <span>Total</span>
-                <span id="resumo-total">R$ 0,00</span>
+                <span>R$ <?= number_format($total, 2, ',', '.') ?></span>
             </div>
 
-            <button class="btn-finalizar">
-                Finalizar Compra
-            </button>
+            <?php 
+            $conectado = isset($_SESSION['sessaoConectado']) && $_SESSION['sessaoConectado'] === true;
 
-            <a
-                href="<?= $url_ini ?>produtos.php"
-                class="link-continuar"
-            >
+            if ($conectado && $total > 0 && $status == "carrinho"): 
+            ?>
+                <a href="carrinho.php?operacao=FECHAR" class="btn-finalizar" style="display:block; text-align:center; text-decoration:none;">
+                    Fechar e Reservar Compra
+                </a>
+            <?php elseif (!$conectado && $total > 0 && $status == "carrinho"): ?>
+                <a href="login.php" class="btn-finalizar" style="display:block; text-align:center; text-decoration:none; background-color: #6c757d;">
+                    Faça Login para Reservar
+                </a>
+            <?php endif; ?>
+
+            <?php if ($status == "carrinho" && $total > 0): ?>
+                <a href="carrinho.php?operacao=CANCELAR" style="display:block; text-align:center; color: #d9534f; margin-top: 10px; font-size: 0.85rem; text-decoration: none;">
+                    Cancelar Carrinho
+                </a>
+            <?php endif; ?>
+
+            <a href="<?= $url_ini ?>produtos.php" class="link-continuar" style="margin-top: 15px;">
                 Continuar comprando
             </a>
 
