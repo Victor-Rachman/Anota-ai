@@ -34,9 +34,9 @@ error_reporting(E_ALL);
             <br>
             <small>Se você não solicitou esta alteração, ignore este e-mail.</small>
          ";
-
+        $titulo = "Redefinição de senha Anota ai";
          try{
-          EnviaEmail($corpoEmail, $email);
+          EnviaEmail($titulo, $corpoEmail, $email);
           $mensagem = "O e-mail foi enviado com sucesso!";
          }catch(Exception $e){
           $mensagem = "Não foi possivel enviar o email";

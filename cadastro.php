@@ -23,6 +23,15 @@
       if($id > 0)
       {
         salva_sessao($id, $paramNome, $paramAdmim);
+        $titulo = "Cadastro Anota ai";
+        $texto = "
+          <h2>Cadastro Realizado com Sucesso!</h2>
+          <p>Olá, " . htmlspecialchars($nome) . "!</p>
+          <p>Sua conta foi criada com sucesso na <strong>Anota ai</strong>.</p>
+          <p>Agora você já pode acessar o sistema com o seu e-mail e senha.</p>
+          <br>
+          <small>Anota ai - Todos os direitos reservados.</small>";
+        EnviaEmail($titulo, $texto, $paramLogin);
         echo "<script>window.location.href = '" . $url_ini . "index.php';</script>";
         exit;
       }

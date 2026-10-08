@@ -353,7 +353,7 @@ require_once __DIR__ . '/PHPMailer-master/src/SMTP.php';
     unset($_SESSION['CarvalhosUnidos']);
   }
 
-  function EnviaEmail($texto, $destino)
+  function EnviaEmail($titulo, $texto, $destino)
   {
     $mail = new PHPMailer(true);
 
@@ -372,9 +372,9 @@ require_once __DIR__ . '/PHPMailer-master/src/SMTP.php';
 
     
     $mail->isHTML(true);
-    $mail->Subject = 'Redefinição de senha';
+    $mail->Subject = $titulo;
     $mail->Body    = $texto;
-    $mail->AltBody = 'E-mail para redefinição de senha';
+    $mail->AltBody = 'E-mail Anota-ai';
 
     $mail->send();
 
