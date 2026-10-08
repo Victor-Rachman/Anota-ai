@@ -92,7 +92,7 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     }
 
-// Carrossel do banner
+// Carrossel do banner +
 document.addEventListener("DOMContentLoaded", function() {
 
     const banner = document.querySelector(".banner");
