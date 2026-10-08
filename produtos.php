@@ -65,25 +65,6 @@ $conn = conecta();
                         >
                     </div>
 
-                    <div class="seletor-cores" aria-label="Escolha a cor da caderneta">
-
-                        <button
-                            type="button"
-                            class="cor-caderno cor-preta selecionada"
-                            data-cor="Preta"
-                            aria-label="Caderneta preta"
-                            title="Preta"
-                        ></button>
-
-                        <button
-                            type="button"
-                            class="cor-caderno cor-kraft"
-                            data-cor="Kraft"
-                            aria-label="Caderneta kraft"
-                            title="Kraft"
-                        ></button>
-
-                    </div>
 
                     <div class="informacoes-produto">
 
