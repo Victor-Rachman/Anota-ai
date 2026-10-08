@@ -31,7 +31,7 @@ SaiSeHacker();
         while ( $linha = $select->fetch() ) {
             $arquivo = $linha['imagem'];
             if(!empty($linha['imagem']) && file_exists("../".$arquivo)){
-                $tagImagem = "<img src='$url_ini/$arquivo' width='80' height='auto' alt='{$linha['nome']}'>";
+                $tagImagem = "<img src='$url_ini$arquivo' width='80' height='auto' alt='{$linha['nome']}'>";
             }else{
                 $tagImagem = "<i>Sem foto</i>";
             }   

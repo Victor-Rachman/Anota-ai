@@ -43,10 +43,11 @@ $conn = conecta();
             if ($produtos && count($produtos) > 0) {
                 foreach ($produtos as $produto) {
                     $id_prod = $produto['id_produto'];
-                    $nome = htmlspecialchars(!empty($produto['descricao']) ? $produto['descricao'] : $produto['nome']);
+                    $nome = htmlspecialchars($produto['nome']);
+                    $descricao = $produto['descricao'];
                     $preco = number_format($produto['valor_unitario'], 2, ',', '.');
                     $preco_num = $produto['valor_unitario'];
-                    $imagem = !empty($produto['imagem']) ? $url_ini . "img/" . $produto['imagem'] : $url_ini . "img/produto1.jpg";
+                    $imagem = $produto['imagem'];
             ?>
 
                 <article
@@ -93,7 +94,7 @@ $conn = conecta();
                         <h2><?= $nome ?></h2>
 
                         <p>
-                            Caderneta personalizada com adesivos de <?= $nome ?>.
+                           <?= $descricao ?>.
                         </p>
 
                         <div class="rodape-produto">
