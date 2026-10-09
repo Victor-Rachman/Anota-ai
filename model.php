@@ -360,14 +360,14 @@ require_once __DIR__ . '/PHPMailer-master/src/SMTP.php';
     $mail->isSMTP();
     $mail->Host       = 'smtp.gmail.com';               
     $mail->SMTPAuth   = true;
-    $mail->Username   = 'el.rachman@unesp.br';         
-    $mail->Password   = 'yjik gaps slkq mukg';      
+    $mail->Username   = 'anotaai.original@gmail.com';         
+    $mail->Password   = 'gikr ivox enrn clsw';      
     $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
     $mail->Port       = 587;                          
     $mail->CharSet    = 'UTF-8';
 
     
-    $mail->setFrom('el.rachman@unesp.br', 'Anota ai');
+    $mail->setFrom('anotaai.original@gmail.com', 'Anota ai');
     $mail->addAddress($destino, "Usuario");
 
     

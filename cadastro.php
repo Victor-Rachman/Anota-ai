@@ -61,8 +61,17 @@
             </div>
           
             <div class="form-grupo">
-                <label for="telefone">Telefone</label>
-                <input type="tel" id="telefone" name="telefone" placeholder="(14) 9991-91991" required>
+              <label for="telefone">Telefone</label>
+              <input 
+                  type="tel" 
+                  id="telefone" 
+                  name="telefone" 
+                  placeholder="(14) 99919-1991" 
+                  pattern="\([1-9]{2}\) 9[0-9]{4}-[0-9]{4}" 
+                  title="Digite um telefone válido no formato (XX) XXXXX-XXXX"
+                  maxlength="15" 
+                  required
+              >
             </div>
           
             <div class="form-grupo">

@@ -42,6 +42,7 @@ error_reporting(E_ALL);
           $mensagem = "Não foi possivel enviar o email";
          }
          
+         $_SESSION['tempo'] = time();
          $_SESSION['sessaoToken'] = $token; //uma sessao com o token
          $_SESSION[$token] = $email; //uma sessao com o email, pra obter precisa do token (rash da senha)
       }else{

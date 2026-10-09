@@ -3,7 +3,11 @@
 ?>
 
 <?php
-  if ( $_POST ) {
+  if(isset($_SESSION['tempo']) && $_SESSION['tempo'] + (15*60) < time())
+  {
+     $mensagem = "Tente novamente, tempo limite ultrapassado";
+     $_SESSION = [];
+  }else if ( $_POST ) {
 
        $conn = conecta();
 

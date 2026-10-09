@@ -58,8 +58,8 @@
                     Entre em contato conosco por e-mail.
                 </p>
 
-                <a href="mailto:el.rachman@unesp.br">
-                    el.rachman@unesp.br
+                <a href="mailto:anotaai.original@gmail.com">
+                    anotaai.original@gmail.com
                 </a>
 
             </article>
