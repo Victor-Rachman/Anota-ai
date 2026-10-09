@@ -55,21 +55,39 @@ error_reporting(E_ALL);
 ?>
 
 <main>
-  <?php if($mensagem == ""): ?>
-      <form action='' method='post'>
-      Enviar recuperação da senha para<br>
-      <input type='email' name='email'>
-      <input type='submit' value='Enviar'>
-  </form>
-  
-  <?php else: ?>
-    <p><?= $mensagem ?></p>
+    <?php if ($mensagem == ""): ?>
+
+        <form action="" method="post" class="form-recuperar">
+
+            <h1>Recuperar senha</h1>
+
+            <p class="subtitulo-recuperar">
+                Informe seu e-mail para receber o link de redefinição.
+            </p>
+
+            <div class="campo-recuperar">
+                <label for="email">E-mail</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="seu@email.com"
+                    required
+                >
+            </div>
+
+            <input type="submit" value="Enviar link de recuperação">
+
+        </form>
+
+    <?php else: ?>
+
+        <div class="mensagem-recuperar">
+            <?= htmlspecialchars($mensagem) ?>
+        </div>
+
     <?php endif; ?>
 </main>
-
-<?php
-  include "_rodape.php";
-?>
 
 
 

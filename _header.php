@@ -50,6 +50,8 @@
     <title>Anota Aí</title>
     <link rel="stylesheet" href="<?= $url_ini ?>css/global.css">
     <script src="<?= $url_ini ?>js/global.js" defer></script>
+     <link rel="stylesheet" href="css/responsividade.css">
+    <link rel="stylesheet" href="css/esqueci.css">
 </head>
 <base href="<?= $url_ini ?>">
 <body>

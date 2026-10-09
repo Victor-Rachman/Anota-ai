@@ -1,0 +1,142 @@
+
+/* RECUPERAÇÃO DE SENHA */
+
+main:has(.form-recuperar) {
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    background-color: #F2EDE2;
+    box-sizing: border-box;
+}
+
+.form-recuperar {
+    width: 100%;
+    max-width: 460px;
+    padding: 44px 32px 36px;
+    background-color: #FFFFFF;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(44, 44, 44, 0.08);
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.form-recuperar h1 {
+    margin: 0 0 10px;
+    color: #6E775C;
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 1.25;
+    text-align: center;
+}
+
+.form-recuperar .subtitulo-recuperar {
+    margin: 0 0 30px;
+    color: #8A8A80;
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.form-recuperar .campo-recuperar {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 22px;
+}
+
+.form-recuperar label {
+    color: #6E775C;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.form-recuperar input[type="email"] {
+    width: 100%;
+    min-height: 44px;
+    padding: 12px 14px;
+    border: 1px solid #E7B9B2;
+    border-radius: 9px;
+    outline: none;
+    background-color: #FCFAF7;
+    color: #2C2C2C;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    box-sizing: border-box;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-recuperar input[type="email"]:focus {
+    border-color: #C47A5C;
+    box-shadow: 0 0 0 3px rgba(196, 122, 92, 0.12);
+}
+
+.form-recuperar input[type="email"]::placeholder {
+    color: #A6A39C;
+}
+
+.form-recuperar input[type="submit"] {
+    width: 100%;
+    min-height: 44px;
+    margin-top: 4px;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 30px;
+    background-color: #C47A5C;
+    color: #FFFFFF;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.form-recuperar input[type="submit"]:hover {
+    background-color: #AD6549;
+    transform: translateY(-1px);
+}
+
+.form-recuperar input[type="submit"]:active {
+    transform: translateY(0);
+}
+
+/* MENSAGENS */
+
+.mensagem-recuperar {
+    width: 100%;
+    max-width: 460px;
+    padding: 20px 24px;
+    border-radius: 14px;
+    background-color: #FFFFFF;
+    box-shadow: 0 10px 35px rgba(44, 44, 44, 0.08);
+    color: #6E775C;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+/* CELULAR */
+
+@media (max-width: 480px) {
+    main:has(.form-recuperar) {
+        min-height: 70vh;
+        padding: 28px 16px;
+    }
+
+    .form-recuperar {
+        padding: 36px 24px 30px;
+        border-radius: 16px;
+    }
+
+    .form-recuperar h1 {
+        font-size: 28px;
+    }
+
+    .form-recuperar .subtitulo-recuperar {
+        margin-bottom: 26px;
+    }
+}
