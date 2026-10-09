@@ -70,7 +70,7 @@
                 <path d="M9.5 14.5 12 17l2.5-2.5"></path>
             </svg>
 
-        </span>
+    </span>
 
         <span>
             <strong>Entradas</strong>
