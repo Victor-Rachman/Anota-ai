@@ -20,7 +20,6 @@ error_reporting(E_ALL);
       $linha = $select->fetch();
 
       if ($linha) {
-
          $token = $linha['senha'];
 
          $linkCompleto = "https://eq.projetoscti.com.br/loja5a/redefinir.php?token=" . urlencode($token);
