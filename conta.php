@@ -44,11 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         $mensagem = "Digite seu nome.";
 
-    } elseif ($novoTelefone === '') {
-
-        $mensagem = "Digite seu telefone.";
-
-    } else {
+    }  else {
 
         $imagem = $usuario['imagem'];
 
@@ -251,12 +247,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 <label for="telefone">Telefone</label>
 
-                <input
-                    type="text"
-                    id="telefone"
-                    name="telefone"
-                    value="<?= htmlspecialchars($usuario['telefone']) ?>"
-                    required
+                <input 
+                  type="tel" 
+                  id="telefone" 
+                  name="telefone" 
+                  placeholder="(14) 99919-1991" 
+                  pattern="\([1-9]{2}\) 9[0-9]{4}-[0-9]{4}" 
+                  title="Digite um telefone válido no formato (XX) XXXXX-XXXX"
+                  maxlength="15" 
                 >
 
             </div>
