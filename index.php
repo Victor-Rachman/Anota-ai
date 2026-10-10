@@ -93,7 +93,7 @@
     <section class="banner" aria-label="Destaques da Anota Aí">
 
     <div class="slide ativo">
-        <img src="img/CupomAnotaAi.webp" alt="Anota Aí - Cupom de desconto">
+        <img src="img/cupom-anotaai.webp" alt="Anota Aí - Cupom de desconto">
     </div>
 
     <div class="slide ">
@@ -102,6 +102,10 @@
 
     <div class="slide">
         <img src="img/Banner2.webp" alt="Anota Aí - Suas ideias do seu jeito">
+    </div>
+
+    <div class="slide">
+        <img src="img/bannerblocos.png" alt="Anota Aí - Blocos">
     </div>
 
 
@@ -123,6 +127,12 @@
             class="indicador-banner"
             type="button"
             aria-label="Ir para o banner 3">
+        </button>
+
+        <button
+            class="indicador-banner"
+            type="button"
+            aria-label="Ir para o banner 4">
         </button>
 
     </div>
