@@ -3,35 +3,21 @@ include "_header.php";
 
 $conn = conecta();
 
-function CriaCarrinho($conn, &$pIdCompra, &$pStatusCompra) {
-    if (session_status() === PHP_SESSION_NONE) {
-        session_start();
-    }
-    
-    $login = isset($_SESSION['sessaoLogin']) ? $_SESSION['sessaoLogin'] : '';
-    $conectado = isset($_SESSION['sessaoConectado']) && $_SESSION['sessaoConectado'] === true;
+function CriaCarrinho($conn, &$pIdCompra, &$pStatusCompra, &$pIdUsuario = null) {
     $session_id = session_id();
 
     $pIdCompra = 0;
     $pStatusCompra = "carrinho";
-    $id_usuario = null;
+    $pIdUsuario = isset($_SESSION['id']) ? (int)$_SESSION['id'] : null;
 
-    if ($conectado && !empty($login)) {
-        $stmt_user = $conn->prepare("SELECT id_usuario FROM USUARIOS WHERE email = :email AND (excluido IS FALSE OR excluido IS NULL) LIMIT 1");
-        $stmt_user->execute([':email' => $login]);
-        $row_user = $stmt_user->fetch(PDO::FETCH_ASSOC);
+    if ($pIdUsuario !== null) {
+        $stmt = $conn->prepare("SELECT id_compra, status FROM COMPRA WHERE fk_usuario = :fk_usuario AND status = 'carrinho' LIMIT 1");
+        $stmt->execute([':fk_usuario' => $pIdUsuario]);
+        $row_compra = $stmt->fetch(PDO::FETCH_ASSOC);
 
-        if ($row_user) {
-            $id_usuario = $row_user['id_usuario'];
-
-            $stmt = $conn->prepare("SELECT id_compra, status FROM COMPRA WHERE fk_usuario = :fk_usuario AND status = 'carrinho' LIMIT 1");
-            $stmt->execute([':fk_usuario' => $id_usuario]);
-            $row_compra = $stmt->fetch(PDO::FETCH_ASSOC);
-
-            if ($row_compra) {
-                $pIdCompra = $row_compra['id_compra'];
-                $pStatusCompra = $row_compra['status'];
-            }
+        if ($row_compra) {
+            $pIdCompra = $row_compra['id_compra'];
+            $pStatusCompra = $row_compra['status'];
         }
     }
 
@@ -44,9 +30,9 @@ function CriaCarrinho($conn, &$pIdCompra, &$pStatusCompra) {
             $pIdCompra = $row_sess['id_compra'];
             $pStatusCompra = $row_sess['status'];
 
-            if ($id_usuario !== null) {
+            if ($pIdUsuario !== null) {
                 $stmt_upd = $conn->prepare("UPDATE COMPRA SET fk_usuario = :fk_usuario WHERE id_compra = :id_compra");
-                $stmt_upd->execute([':fk_usuario' => $id_usuario, ':id_compra' => $pIdCompra]);
+                $stmt_upd->execute([':fk_usuario' => $pIdUsuario, ':id_compra' => $pIdCompra]);
             }
         }
     }
@@ -54,13 +40,13 @@ function CriaCarrinho($conn, &$pIdCompra, &$pStatusCompra) {
     if ($pIdCompra == 0) {
         $hoje = date('Y-m-d H:i:s');
         
-        if ($id_usuario !== null) {
+        if ($pIdUsuario !== null) {
             $stmt_ins = $conn->prepare("INSERT INTO COMPRA (status, data, sessao, fk_usuario) VALUES (:status, :hoje, :sessao, :fk_usuario) RETURNING id_compra");
             $stmt_ins->execute([
                 ':status'     => $pStatusCompra,
                 ':hoje'       => $hoje,
                 ':sessao'     => $session_id,
-                ':fk_usuario' => $id_usuario
+                ':fk_usuario' => $pIdUsuario
             ]);
         } else {
             $stmt_ins = $conn->prepare("INSERT INTO COMPRA (status, data, sessao) VALUES (:status, :hoje, :sessao) RETURNING id_compra");
@@ -80,12 +66,15 @@ function CriaCarrinho($conn, &$pIdCompra, &$pStatusCompra) {
 
 $id_compra = 0;
 $status = "carrinho";
+$id_usuario = null;
 
-CriaCarrinho($conn, $id_compra, $status);
+CriaCarrinho($conn, $id_compra, $status, $id_usuario);
 
-// Operações de inclusão, exclusão, cancelamento e fechamento do carrinho
+$conectado = !empty($_SESSION['id']);
+
 $operacao = isset($_GET['operacao']) ? strtoupper($_GET['operacao']) : '';
 $id_produto = isset($_GET['id_produto']) ? intval($_GET['id_produto']) : 0;
+$is_ajax = isset($_GET['ajax']) && $_GET['ajax'] == '1';
 $mensagem_reserva = "";
 
 if ($id_compra > 0) {
@@ -107,8 +96,14 @@ if ($id_compra > 0) {
             $stmt_upd = $conn->prepare("UPDATE COMPRA_PRODUTO SET quantidade = quantidade + 1 WHERE fk_compra = :fk_compra AND fk_produto = :fk_produto");
             $stmt_upd->execute([':fk_compra' => $id_compra, ':fk_produto' => $id_produto]);
         }
+        
+        if ($is_ajax) {
+            echo "sucesso";
+            exit;
+        }
         echo "<script>window.location.href='carrinho.php';</script>";
         exit;
+
     } else if ($operacao == 'EXCLUIR' && $id_produto > 0) {
         if ($quantidade > 1) {
             $stmt_dec = $conn->prepare("UPDATE COMPRA_PRODUTO SET quantidade = quantidade - 1 WHERE fk_compra = :fk_compra AND fk_produto = :fk_produto");
@@ -117,22 +112,45 @@ if ($id_compra > 0) {
             $stmt_del = $conn->prepare("DELETE FROM COMPRA_PRODUTO WHERE fk_compra = :fk_compra AND fk_produto = :fk_produto");
             $stmt_del->execute([':fk_compra' => $id_compra, ':fk_produto' => $id_produto]);
         }
+
+        if ($is_ajax) {
+            echo "sucesso";
+            exit;
+        }
         echo "<script>window.location.href='carrinho.php';</script>";
         exit;
+
     } else if ($operacao == 'CANCELAR') {
         $hoje = date('Y-m-d H:i:s');
         $stmt_canc = $conn->prepare("UPDATE COMPRA SET status = 'cancelado', data = :hoje WHERE id_compra = :id_compra");
         $stmt_canc->execute([':hoje' => $hoje, ':id_compra' => $id_compra]);
+
+        if ($is_ajax) {
+            echo "sucesso";
+            exit;
+        }
         echo "<script>window.location.href='produtos.php';</script>";
         exit;
+
     } else if ($operacao == 'FECHAR') {
-        $conectado = isset($_SESSION['sessaoConectado']) && $_SESSION['sessaoConectado'] === true;
         if ($conectado && $status == 'carrinho') {
             $hoje = date('Y-m-d H:i:s');
-            $stmt_fechar = $conn->prepare("UPDATE COMPRA SET status = 'reservado', data = :hoje WHERE id_compra = :id_compra");
-            $stmt_fechar->execute([':hoje' => $hoje, ':id_compra' => $id_compra]);
+            
+            if ($id_usuario !== null) {
+                $stmt_fechar = $conn->prepare("UPDATE COMPRA SET status = 'reservado', data = :hoje, fk_usuario = :fk_usuario WHERE id_compra = :id_compra");
+                $stmt_fechar->execute([':hoje' => $hoje, ':fk_usuario' => $id_usuario, ':id_compra' => $id_compra]);
+            } else {
+                $stmt_fechar = $conn->prepare("UPDATE COMPRA SET status = 'reservado', data = :hoje WHERE id_compra = :id_compra");
+                $stmt_fechar->execute([':hoje' => $hoje, ':id_compra' => $id_compra]);
+            }
+
             $status = "reservado";
             $mensagem_reserva = "Sua compra foi reservada com sucesso! Vá até a loja na sala do evento e informe o seu celular cadastrado para retirar seus produtos.";
+            
+            if ($is_ajax) {
+                echo "sucesso";
+                exit;
+            }
         }
     }
 }
@@ -177,8 +195,8 @@ if ($id_compra > 0) {
                         $sub = $item['subtotal'];
                         $total += $sub;
                         $qtd_itens += $item['quantidade'];
-                        $nome_exibicao = !empty($item['descricao']) ? $item['descricao'] : $item['nome'];
-                        $img_path = !empty($item['imagem']) ? $url_ini . "img/" . $item['imagem'] : $url_ini . "img/produto-padrao.jpg";
+                        $nome_exibicao = $item['nome'];
+                        $img_path = !empty($item['imagem']) ? $item['imagem'] : "img/produto-padrao.jpg";
             ?>
                         <div class="item-carrinho">
                             <div class="item-imagem">
@@ -237,7 +255,6 @@ if ($id_compra > 0) {
             </div>
 
             <div class="linha-resumo">
-
                 <span>Retirada</span>
                 <span>Presencial</span>
             </div>
@@ -245,11 +262,10 @@ if ($id_compra > 0) {
             <p id="mensagem-cupom" class="mensagem-cupom">
                 Utilize seu cupom e aproveite o desconto!
             </p>
-        </div>
 
             <div class="linha-resumo linha-desconto" id="linha-desconto" style="display: none;">
                 <span>Desconto</span>
-                <span id="resumo-desconto">- R$ 0,00</span>
+                <span id="resumo-desconto">R$ 0,00</span>
             </div>
 
             <hr class="divisor-resumo">
@@ -260,8 +276,6 @@ if ($id_compra > 0) {
             </div>
 
             <?php 
-            $conectado = isset($_SESSION['sessaoConectado']) && $_SESSION['sessaoConectado'] === true;
-
             if ($conectado && $total > 0 && $status == "carrinho"): 
             ?>
                 <a href="carrinho.php?operacao=FECHAR" class="btn-finalizar" style="display:block; text-align:center; text-decoration:none;">

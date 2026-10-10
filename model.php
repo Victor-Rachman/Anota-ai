@@ -55,6 +55,49 @@ require_once __DIR__ . '/PHPMailer-master/src/SMTP.php';
     }
   }
    
+
+  //
+  // Funcões 
+  //
+  function modificaSQL($sql, $parametros, $conn) {
+    try {
+        $variavel = $conn -> prepare($sql);
+        $variavel -> execute($parametros);
+        return $variavel;
+    } catch (PDOException $e) {
+        mostraInfo("Erro na conexão com o servidor.");
+    }
+}
+
+function mostraInfo($mensagem = "") {
+    if (session_status() !== PHP_SESSION_ACTIVE) session_start();
+    $_SESSION["mensagem"] = $mensagem;
+    header("Location: /info.php");
+    exit;
+}
+
+function voltarPagina($pagina = "") {
+    header("Location: $pagina");
+    exit;
+}
+
+function verificarLogin() {
+    if (session_status() != PHP_SESSION_ACTIVE) session_start();
+    return isset($_SESSION["usuario_id"]) ? true : false;
+}
+
+function verificarAdmin() {
+    if (session_status() != PHP_SESSION_ACTIVE) session_start();
+    if (!($_SESSION["usuario_admin"] ?? false)) voltarInfo("Você não tem permissão para acessar essa página");
+}
+
+function echoFechar($mensagem = "") {
+    echo $mensagem;
+    exit;
+}
+
+
+
   ///////////////////////////////////////////////////////////
   /*
   * ExecutaSQL frases sql
