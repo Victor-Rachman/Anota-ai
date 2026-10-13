@@ -1,6 +1,8 @@
 <?php
-include "_header.php";
 
+ob_start();
+
+include "_header.php";
 $conn = conecta();
 
 function CriaCarrinho($conn, &$pIdCompra, &$pStatusCompra, &$pIdUsuario = null)
@@ -100,6 +102,7 @@ if ($id_compra > 0) {
         }
 
         if ($is_ajax) {
+            ob_clean();
             echo "sucesso";
             exit;
         }
@@ -118,6 +121,7 @@ if ($id_compra > 0) {
         }
 
         if ($is_ajax) {
+            ob_clean();
             echo "sucesso";
             exit;
         }
@@ -133,6 +137,7 @@ if ($id_compra > 0) {
         }
 
         if ($is_ajax) {
+            ob_clean();
             echo "sucesso";
             exit;
         }
@@ -147,6 +152,7 @@ if ($id_compra > 0) {
         $stmt_canc->execute([':hoje' => $hoje, ':id_compra' => $id_compra]);
 
         if ($is_ajax) {
+            ob_clean();
             echo "sucesso";
             exit;
         }
@@ -199,6 +205,7 @@ if ($id_compra > 0) {
             }
 
             if ($is_ajax) {
+                ob_clean();
                 echo "sucesso";
                 exit;
             }
