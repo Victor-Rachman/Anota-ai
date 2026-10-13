@@ -1,0 +1,274 @@
+/* --- PAINEL ADMIN / CONFIRMAÇÃO --- */
+
+.container-admin {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 10px 0 40px;
+}
+
+/* Alertas de Feedback */
+.alert {
+  padding: 14px 18px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.alert-sucesso {
+  background-color: rgba(57, 115, 74, 0.12);
+  color: #215230;
+  border: 1px solid rgba(57, 115, 74, 0.3);
+}
+
+.alert-erro {
+  background-color: rgba(179, 71, 63, 0.12);
+  color: #832721;
+  border: 1px solid rgba(179, 71, 63, 0.3);
+}
+
+/* Filtros e Busca */
+.painel-filtros {
+  background-color: var(--branco);
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid rgba(45, 74, 62, 0.12);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.campo-busca-admin {
+  flex: 1;
+  min-width: 260px;
+  padding: 10px 16px;
+  border: 1px solid var(--rosa-claro);
+  border-radius: 20px;
+  background-color: rgba(255, 255, 255, 0.65);
+  font-size: 0.85rem;
+  color: var(--verde-escuro);
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.campo-busca-admin:focus {
+  background-color: var(--branco);
+  border-color: var(--terracotta);
+  box-shadow: 0 0 0 3px rgba(45, 74, 62, 0.08);
+}
+
+.select-status-admin {
+  padding: 10px 16px;
+  border: 1px solid var(--rosa-claro);
+  border-radius: 20px;
+  background-color: var(--branco);
+  font-size: 0.85rem;
+  color: var(--texto-escuro);
+  outline: none;
+  cursor: pointer;
+}
+
+.btn-filtrar-admin {
+  padding: 10px 22px;
+  background-color: var(--verde-escuro);
+  color: var(--branco);
+  border: none;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.btn-filtrar-admin:hover {
+  background-color: var(--terracotta);
+}
+
+/* Card do Pedido */
+.card-pedido {
+  background-color: var(--branco);
+  border-radius: 16px;
+  border: 1px solid rgba(45, 74, 62, 0.12);
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+}
+
+.pedido-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--bege);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pedido-id {
+  font-family: var(--fonte-titulo);
+  font-size: 1.25rem;
+  color: var(--verde-escuro);
+}
+
+.pedido-data {
+  font-size: 0.8rem;
+  color: rgba(0, 0, 0, 0.5);
+  margin-left: 8px;
+}
+
+/* Badges de Status */
+.badge-status {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badge-reservado {
+  background-color: rgba(196, 122, 92, 0.15);
+  color: var(--terracotta);
+}
+
+.badge-concluido {
+  background-color: rgba(57, 115, 74, 0.15);
+  color: #39734a;
+}
+
+.badge-cancelado {
+  background-color: rgba(179, 71, 63, 0.15);
+  color: #b3473f;
+}
+
+/* Informações do Cliente */
+.pedido-cliente {
+  font-size: 0.88rem;
+  color: var(--texto-escuro);
+  line-height: 1.6;
+  margin-bottom: 18px;
+  background-color: var(--bege);
+  padding: 12px 16px;
+  border-radius: 10px;
+}
+
+/* Tabela de Itens */
+.tabela-itens {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 18px;
+}
+
+.tabela-itens th,
+.tabela-itens td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--bege);
+  font-size: 0.88rem;
+}
+
+.tabela-itens th {
+  color: var(--verde-escuro);
+  font-weight: 600;
+  background-color: rgba(167, 181, 156, 0.15);
+}
+
+.pedido-resumo-valores {
+  text-align: right;
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.pedido-resumo-valores .valor-total {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--verde-escuro);
+}
+
+/* Botões de Ação */
+.pedido-acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  border-top: 1px solid var(--bege);
+  padding-top: 16px;
+}
+
+.btn-confirmar-entrega {
+  padding: 10px 20px;
+  background-color: var(--verde-escuro);
+  color: var(--branco);
+  border: none;
+  border-radius: 25px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.btn-confirmar-entrega:hover {
+  background-color: #39734a;
+}
+
+.btn-cancelar-pedido {
+  padding: 10px 20px;
+  background-color: transparent;
+  color: #b3473f;
+  border: 1px solid #b3473f;
+  border-radius: 25px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-cancelar-pedido:hover {
+  background-color: #b3473f;
+  color: var(--branco);
+}
+
+/* Estado Vazio */
+.admin-vazio {
+  text-align: center;
+  padding: 50px 20px;
+  background-color: var(--branco);
+  border-radius: 16px;
+  border: 1px solid rgba(45, 74, 62, 0.12);
+  color: rgba(0, 0, 0, 0.6);
+}
+
+/* Responsividade Mobile */
+@media (max-width: 768px) {
+  .painel-filtros {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .campo-busca-admin,
+  .select-status-admin,
+  .btn-filtrar-admin {
+    width: 100%;
+  }
+
+  .pedido-acoes {
+    flex-direction: column;
+  }
+
+  .btn-confirmar-entrega,
+  .btn-cancelar-pedido {
+    width: 100%;
+    text-align: center;
+  }
+
+  .tabela-itens th,
+  .tabela-itens td {
+    padding: 8px 6px;
+    font-size: 0.8rem;
+  }
+}
