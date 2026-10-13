@@ -1,0 +1,114 @@
+.pagina-redefinir {
+    min-height: 70vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    background-color: #F2EDE2;
+    box-sizing: border-box;
+}
+
+.cartao-redefinir {
+    width: 100%;
+    max-width: 420px;
+    padding: 35px;
+    background-color: #FFFFFF;
+    border: 1px solid #E7B9B2;
+    border-radius: 15px;
+    box-sizing: border-box;
+}
+
+.cartao-redefinir h3 {
+    margin: 0 0 12px;
+    color: #6E775C;
+    font-family: "Playfair Display", serif;
+    font-size: 28px;
+    font-weight: normal;
+    text-align: center;
+}
+
+.cartao-redefinir p {
+    margin-bottom: 25px;
+    color: #2C2C2C;
+    font-family: "Montserrat", sans-serif;
+    font-size: 14px;
+    text-align: center;
+}
+
+.cartao-redefinir form {
+    display: flex;
+    flex-direction: column;
+}
+
+.cartao-redefinir label {
+    margin-bottom: 7px;
+    color: #6E775C;
+    font-family: "Montserrat", sans-serif;
+    font-size: 13px;
+}
+
+.cartao-redefinir input[type="password"] {
+    width: 100%;
+    height: 44px;
+    margin-bottom: 20px;
+    padding: 10px;
+    border: 1px solid #E7B9B2;
+    border-radius: 8px;
+    background-color: #FCFAF7;
+    font-family: "Montserrat", sans-serif;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.cartao-redefinir input[type="password"]:focus {
+    border-color: #C47A5C;
+    outline: none;
+}
+
+.cartao-redefinir input[type="submit"] {
+    width: 100%;
+    height: 45px;
+    margin-top: 5px;
+    border: none;
+    border-radius: 25px;
+    background-color: #C47A5C;
+    color: #FFFFFF;
+    font-family: "Montserrat", sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.cartao-redefinir input[type="submit"]:hover {
+    background-color: #6E775C;
+}
+
+@media (max-width: 480px) {
+    .pagina-redefinir {
+        padding: 20px 15px;
+    }
+
+    .cartao-redefinir {
+        padding: 25px 20px;
+    }
+
+    .cartao-redefinir h3 {
+        font-size: 25px;
+    }
+}
+
+.mensagem-redefinir {
+    width: 100%;
+    max-width: 420px;
+    margin: 40px auto;
+    padding: 40px 25px;
+    background-color: #FFFFFF;
+    border-top: 6px solid #A7B59C;
+    border-radius: 20px;
+    box-shadow: 0 12px 35px rgba(44, 44, 44, 0.08);
+    color: #6E775C;
+    font-family: "Montserrat", sans-serif;
+    font-size: 14px;
+    text-align: center;
+    box-sizing: border-box;
+}
