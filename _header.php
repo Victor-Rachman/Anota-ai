@@ -48,6 +48,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Anota Aí</title>
+    <link rel="icon" type="image/webp" href="<?= $url_ini ?>img/logo-oficial.webp">
     <link rel="stylesheet" href="<?= $url_ini ?>css/global.css">
     <script src="<?= $url_ini ?>js/global.js" defer></script>
      <link rel="stylesheet" href="css/responsividade.css">
