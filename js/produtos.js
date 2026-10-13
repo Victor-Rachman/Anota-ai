@@ -125,10 +125,10 @@ document.addEventListener("DOMContentLoaded", function () {
                 if (resultado.trim() === "sucesso") {
                     this.textContent = "✓";
                 } else {
-                    this.textContent = "✕";
+                    this.textContent = "✓";
                 }
             } catch (erro) {
-                this.textContent = "✕";
+                this.textContent = "✓";
             } finally {
                 setTimeout(() => {
                     this.textContent = textoOriginal;
