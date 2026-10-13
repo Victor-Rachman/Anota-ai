@@ -3,7 +3,6 @@ include "_header.php";
 
 $conn = conecta();
 
-
 function CriaCarrinho($conn, &$pIdCompra, &$pStatusCompra, &$pIdUsuario = null)
 {
     $session_id = session_id();
@@ -104,11 +103,12 @@ if ($id_compra > 0) {
             echo "sucesso";
             exit;
         }
-        echo "<script>window.location.href='carrinho.php';</script>";
+        header("Location: carrinho.php");
         exit;
-    } //EXCLUIR PRODUTO DO CARRINHO
+    }
 
-    else if ($operacao == 'EXCLUIR' && $id_produto > 0) {
+    // DECREMENTAR PRODUTO DO CARRINHO
+    else if ($operacao == 'DESCRECE' && $id_produto > 0) {
         if ($quantidade > 1) {
             $stmt_dec = $conn->prepare("UPDATE COMPRA_PRODUTO SET quantidade = quantidade - 1 WHERE fk_compra = :fk_compra AND fk_produto = :fk_produto");
             $stmt_dec->execute([':fk_compra' => $id_compra, ':fk_produto' => $id_produto]);
@@ -121,9 +121,26 @@ if ($id_compra > 0) {
             echo "sucesso";
             exit;
         }
-        echo "<script>window.location.href='carrinho.php';</script>";
+        header("Location: carrinho.php");
         exit;
-    } //CANCELAR COMPRA 
+    }
+
+    // EXCLUIR PRODUTO DO CARRINHO
+    else if ($operacao == 'EXCLUIR' && $id_produto > 0) {
+        if ($quantidade >= 1) {
+            $stmt_del = $conn->prepare("DELETE FROM COMPRA_PRODUTO WHERE fk_compra = :fk_compra AND fk_produto = :fk_produto");
+            $stmt_del->execute([':fk_compra' => $id_compra, ':fk_produto' => $id_produto]);
+        }
+
+        if ($is_ajax) {
+            echo "sucesso";
+            exit;
+        }
+        header("Location: carrinho.php");
+        exit;
+    }
+
+    // CANCELAR COMPRA 
     else if ($operacao == 'CANCELAR') {
         $hoje = date('Y-m-d H:i:s');
         $stmt_canc = $conn->prepare("UPDATE COMPRA SET status = 'cancelado', data = :hoje WHERE id_compra = :id_compra");
@@ -133,9 +150,11 @@ if ($id_compra > 0) {
             echo "sucesso";
             exit;
         }
-        echo "<script>window.location.href='produtos.php';</script>";
+        header("Location: carrinho.php");
         exit;
-    } //FINALIZAR COMPRA
+    }
+
+    // FINALIZAR COMPRA
     else if ($operacao == 'FECHAR') {
         if ($conectado && $status == 'carrinho') {
             $hoje = date('Y-m-d H:i:s');
@@ -187,6 +206,32 @@ if ($id_compra > 0) {
     }
 }
 
+// Busca itens e faz o cálculo inicial de totais
+$subtotal_bruto = 0;
+$qtd_itens = 0;
+$itens = [];
+
+if ($id_compra > 0) {
+    $sql_grid = "SELECT p.id_produto, p.descricao, p.nome, p.valor_unitario, p.imagem, cp.quantidade, (p.valor_unitario * cp.quantidade) AS subtotal
+                 FROM COMPRA_PRODUTO cp
+                 INNER JOIN PRODUTO p ON cp.fk_produto = p.id_produto
+                 WHERE cp.fk_compra = :fk_compra";
+
+    $stmt_grid = $conn->prepare($sql_grid);
+    $stmt_grid->execute([':fk_compra' => $id_compra]);
+    $itens = $stmt_grid->fetchAll(PDO::FETCH_ASSOC);
+
+    if ($itens && count($itens) > 0) {
+        foreach ($itens as $item) {
+            $subtotal_bruto += $item['subtotal'];
+            $qtd_itens += $item['quantidade'];
+        }
+    }
+}
+
+// Cálculo da Regra de Desconto (R$ 5,00 OFF para 2 ou mais itens)
+$desconto = ($qtd_itens >= 2) ? 5.00 : 0.00;
+$total_final = max(0, $subtotal_bruto - $desconto);
 ?>
 
 <link rel="stylesheet" href="<?= $url_ini ?>css/global.css">
@@ -210,63 +255,45 @@ if ($id_compra > 0) {
 
         <section class="carrinho-itens" aria-label="Itens do carrinho">
             <?php
-            $total = 0;
-            $qtd_itens = 0;
-
-            if ($id_compra > 0) {
-                $sql_grid = "SELECT p.id_produto, p.descricao, p.nome, p.valor_unitario, p.imagem, cp.quantidade, (p.valor_unitario * cp.quantidade) AS subtotal
-                             FROM COMPRA_PRODUTO cp
-                             INNER JOIN PRODUTO p ON cp.fk_produto = p.id_produto
-                             WHERE cp.fk_compra = :fk_compra";
-
-                $stmt_grid = $conn->prepare($sql_grid);
-                $stmt_grid->execute([':fk_compra' => $id_compra]);
-                $itens = $stmt_grid->fetchAll(PDO::FETCH_ASSOC);
-
-                if ($itens && count($itens) > 0) {
-                    foreach ($itens as $item) {
-                        $sub = $item['subtotal'];
-                        $total += $sub;
-                        $qtd_itens += $item['quantidade'];
-                        $nome_exibicao = $item['nome'];
-                        $img_path = !empty($item['imagem']) ? $item['imagem'] : "img/produto-padrao.jpg";
+            if ($itens && count($itens) > 0) {
+                foreach ($itens as $item) {
+                    $sub = $item['subtotal'];
+                    $nome_exibicao = $item['nome'];
+                    $img_path = !empty($item['imagem']) ? $item['imagem'] : "img/produto-padrao.jpg";
             ?>
-                        <div class="item-carrinho">
-                            <div class="item-imagem">
-                                <img src="<?= $img_path ?>" alt="<?= htmlspecialchars($nome_exibicao) ?>">
-                            </div>
-
-                            <div class="item-detalhes">
-                                <h3><?= htmlspecialchars($nome_exibicao) ?></h3>
-                                <div class="preco-unitario">R$ <?= number_format($item['valor_unitario'], 2, ',', '.') ?></div>
-                            </div>
-
-                            <div class="item-acoes">
-                                <?php if ($status == 'carrinho'): ?>
-                                    <div class="controle-qtd">
-                                        <a href="carrinho.php?operacao=EXCLUIR&id_produto=<?= $item['id_produto'] ?>" class="btn-qtd" style="text-decoration:none;">-</a>
-                                        <input type="text" class="input-qtd" value="<?= $item['quantidade'] ?>" readonly>
-                                        <a href="carrinho.php?operacao=INCLUIR&id_produto=<?= $item['id_produto'] ?>" class="btn-qtd" style="text-decoration:none;">+</a>
-                                    </div>
-                                    <a href="carrinho.php?operacao=EXCLUIR&id_produto=<?= $item['id_produto'] ?>" class="btn-remover" title="Remover item">
-                                        ✕
-                                    </a>
-                                <?php else: ?>
-                                    <span>Qtd: <?= $item['quantidade'] ?></span>
-                                <?php endif; ?>
-                            </div>
-
-                            <div class="item-subtotal">
-                                <span class="label-subtotal">Subtotal</span>
-                                <span class="valor-subtotal">R$ <?= number_format($sub, 2, ',', '.') ?></span>
-                            </div>
+                    <div class="item-carrinho">
+                        <div class="item-imagem">
+                            <img src="<?= $img_path ?>" alt="<?= htmlspecialchars($nome_exibicao) ?>">
                         </div>
-                <?php
-                    }
-                }
-            }
 
-            if ($qtd_itens == 0):
+                        <div class="item-detalhes">
+                            <h3><?= htmlspecialchars($nome_exibicao) ?></h3>
+                            <div class="preco-unitario">R$ <?= number_format($item['valor_unitario'], 2, ',', '.') ?></div>
+                        </div>
+
+                        <div class="item-acoes">
+                            <?php if ($status == 'carrinho'): ?>
+                                <div class="controle-qtd">
+                                    <a href="carrinho.php?operacao=DESCRECE&id_produto=<?= $item['id_produto'] ?>" class="btn-qtd" style="text-decoration:none;">-</a>
+                                    <input type="text" class="input-qtd" value="<?= $item['quantidade'] ?>" readonly>
+                                    <a href="carrinho.php?operacao=INCLUIR&id_produto=<?= $item['id_produto'] ?>" class="btn-qtd" style="text-decoration:none;">+</a>
+                                </div>
+                                <a href="carrinho.php?operacao=EXCLUIR&id_produto=<?= $item['id_produto'] ?>" class="btn-remover" title="Remover item">
+                                    ✕
+                                </a>
+                            <?php else: ?>
+                                <span>Qtd: <?= $item['quantidade'] ?></span>
+                            <?php endif; ?>
+                        </div>
+
+                        <div class="item-subtotal">
+                            <span class="label-subtotal">Subtotal</span>
+                            <span class="valor-subtotal">R$ <?= number_format($sub, 2, ',', '.') ?></span>
+                        </div>
+                    </div>
+                <?php
+                }
+            } else {
                 ?>
                 <div id="carrinho-vazio" class="carrinho-vazio">
                     <p>Seu carrinho está vazio.</p>
@@ -274,7 +301,7 @@ if ($id_compra > 0) {
                         Ver produtos
                     </a>
                 </div>
-            <?php endif; ?>
+            <?php } ?>
 
         </section>
 
@@ -283,44 +310,43 @@ if ($id_compra > 0) {
             <h2>Resumo do Pedido</h2>
 
             <div class="linha-resumo">
-                <span>Subtotal</span>
-                <span>R$ <?= number_format($total, 2, ',', '.') ?></span>
+                <span>Subtotal (<?= $qtd_itens ?> <?= $qtd_itens == 1 ? 'item' : 'itens' ?>)</span>
+                <span>R$ <?= number_format($subtotal_bruto, 2, ',', '.') ?></span>
             </div>
 
-            <div class="linha-resumo">
-                <span>Retirada</span>
-                <span>Presencial</span>
-            </div>
-
-            <p id="mensagem-cupom" class="mensagem-cupom">
-                Utilize seu cupom e aproveite o desconto!
-            </p>
-
-            <div class="linha-resumo linha-desconto" id="linha-desconto" style="display: none;">
-                <span>Desconto</span>
-                <span id="resumo-desconto">R$ 0,00</span>
-            </div>
+            <?php if ($desconto > 0): ?>
+                <div class="linha-resumo linha-desconto">
+                    <span>Desconto (2+ itens)</span>
+                    <span>- R$ <?= number_format($desconto, 2, ',', '.') ?></span>
+                </div>
+                <p class="mensagem-cupom sucesso">
+                    ✓ Cupom aplicado:
+                    <span class="codigo-cupom">CUPOM-ANOTAAI &mdash; R$ 5,00 OFF!</span>
+                </p>
+            <?php else: ?>
+                <p class="mensagem-cupom">
+                    Adicione 2 ou mais itens para ganhar R$ 5,00 de desconto!
+                </p>
+            <?php endif; ?>
 
             <hr class="divisor-resumo">
 
             <div class="linha-resumo total">
                 <span>Total</span>
-                <span>R$ <?= number_format($total, 2, ',', '.') ?></span>
+                <span>R$ <?= number_format($total_final, 2, ',', '.') ?></span>
             </div>
 
-            <?php
-            if ($conectado && $total > 0 && $status == "carrinho"):
-            ?>
+            <?php if ($conectado && $qtd_itens > 0 && $status == "carrinho"): ?>
                 <a href="carrinho.php?operacao=FECHAR" class="btn-finalizar" style="display:block; text-align:center; text-decoration:none;">
                     Fechar e Reservar Compra
                 </a>
-            <?php elseif (!$conectado && $total > 0 && $status == "carrinho"): ?>
+            <?php elseif (!$conectado && $qtd_itens > 0 && $status == "carrinho"): ?>
                 <a href="login.php" class="btn-finalizar" style="display:block; text-align:center; text-decoration:none; background-color: #6c757d;">
                     Faça Login para Reservar
                 </a>
             <?php endif; ?>
 
-            <?php if ($status == "carrinho" && $total > 0): ?>
+            <?php if ($status == "carrinho" && $qtd_itens > 0): ?>
                 <a href="carrinho.php?operacao=CANCELAR" style="display:block; text-align:center; color: #d9534f; margin-top: 10px; font-size: 0.85rem; text-decoration: none;">
                     Cancelar Carrinho
                 </a>
