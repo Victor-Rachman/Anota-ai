@@ -91,10 +91,15 @@ if ($id_compra > 0) {
         }
     }
 
-    // INCLUIR PRODUTO NO CARRINHO
+    // INCLUIR PRODUTO NO CARRINHO (GRAVA O VALOR UNITÁRIO NO BANCO)
     if ($operacao == 'INCLUIR' && $id_produto > 0) {
         if ($quantidade == 0) {
-            $stmt_inc = $conn->prepare("INSERT INTO COMPRA_PRODUTO (quantidade, fk_compra, fk_produto) VALUES (1, :fk_compra, :fk_produto)");
+            $stmt_inc = $conn->prepare("
+                INSERT INTO COMPRA_PRODUTO (quantidade, fk_compra, fk_produto, valor_unitario) 
+                SELECT 1, :fk_compra, :fk_produto, valor_unitario 
+                FROM PRODUTO 
+                WHERE id_produto = :fk_produto
+            ");
             $stmt_inc->execute([':fk_compra' => $id_compra, ':fk_produto' => $id_produto]);
         } else {
             $stmt_upd = $conn->prepare("UPDATE COMPRA_PRODUTO SET quantidade = quantidade + 1 WHERE fk_compra = :fk_compra AND fk_produto = :fk_produto");
@@ -213,7 +218,7 @@ if ($id_compra > 0) {
     }
 }
 
-// Busca itens e faz o cálculo inicial de totais
+// Busca itens padrão
 $subtotal_bruto = 0;
 $qtd_itens = 0;
 $itens = [];
@@ -236,7 +241,7 @@ if ($id_compra > 0) {
     }
 }
 
-// Cálculo da Regra de Desconto (R$ 5,00 OFF para 2 ou mais itens)
+// Cálculo da Regra de Desconto
 $desconto = ($qtd_itens >= 2) ? 5.00 : 0.00;
 $total_final = max(0, $subtotal_bruto - $desconto);
 ?>
@@ -324,7 +329,7 @@ $total_final = max(0, $subtotal_bruto - $desconto);
             <?php if ($desconto > 0): ?>
                 <div class="linha-resumo linha-desconto">
                     <span>Desconto (2+ itens)</span>
-                    <span>- R$ <?= number_format($desconto, 2, ',', '.') ?></span>
+                    <span>R$ <?= number_format($desconto, 2, ',', '.') ?></span>
                 </div>
                 <p class="mensagem-cupom sucesso">
                     ✓ Cupom aplicado:
