@@ -336,7 +336,7 @@
 }
 
 .informacoes-adicionais p {
-  font-size: 0rem;
+  font-size: 0.98rem;
   color: var(--verde-escuro);
   line-height: 1.45;
   margin: 0;
