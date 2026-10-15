@@ -188,8 +188,8 @@ main {
 /* PADRONIZAÇÃO VISUAL */
 
 .login-cabecalho h1 {
-    font-family: var(--fonte-titulo);
-    color: var(--verde-escuro);
+  font-family: var(--fonte-titulo);
+  color: var(--verde-escuro);
 }
 
 .login-cabecalho p,
@@ -201,11 +201,11 @@ main {
 .btn-entrar,
 .login-rodape,
 .login-rodape a {
-    font-family: var(--fonte-texto);
+  font-family: var(--fonte-texto);
 }
 
 .login-cabecalho p {
-    color: rgba(45, 74, 62, 0.7);
+  color: rgba(45, 74, 62, 0.7);
 }
 
 /* PADRONIZAÇÃO VISUAL */
@@ -213,8 +213,8 @@ main {
 .titulo-secao h1,
 .resumo-compra h2,
 .item-detalhes h3 {
-    font-family: var(--fonte-titulo);
-    color: var(--verde-escuro);
+  font-family: var(--fonte-titulo);
+  color: var(--verde-escuro);
 }
 
 .titulo-secao p,
@@ -227,10 +227,30 @@ main {
 .cupom-desconto,
 .btn-finalizar,
 .link-continuar {
-    font-family: var(--fonte-texto);
+  font-family: var(--fonte-texto);
 }
 
 .titulo-secao p,
 .item-categoria {
-    color: rgba(45, 74, 62, 0.7);
+  color: rgba(45, 74, 62, 0.7);
+}
+
+/* Estilização do link de cadastro como botão */
+.login-rodape a {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 8px 20px;
+  background-color: var(--rosa-claro);
+  color: var(--texto-escuro);
+  border-radius: 20px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.login-rodape a:hover {
+  background-color: var(--terracotta);
+  color: var(--branco);
+  transform: translateY(-1px);
+  text-decoration: none;
 }

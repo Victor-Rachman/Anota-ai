@@ -2,6 +2,9 @@
 
 ob_start();
 
+// Define o fuso horário oficial para o Brasil (Brasília)
+date_default_timezone_set('America/Sao_Paulo');
+
 include "_header.php";
 $conn = conecta();
 
@@ -81,6 +84,17 @@ $is_ajax = isset($_GET['ajax']) && $_GET['ajax'] == '1';
 $mensagem_reserva = "";
 
 if ($id_compra > 0) {
+    // Garante que qualquer produto nesta compra sem valor_unitario seja preenchido
+    $stmt_fix_precos = $conn->prepare("
+        UPDATE COMPRA_PRODUTO cp 
+        SET valor_unitario = p.valor_unitario 
+        FROM PRODUTO p 
+        WHERE cp.fk_produto = p.id_produto 
+          AND cp.fk_compra = :fk_compra 
+          AND cp.valor_unitario IS NULL
+    ");
+    $stmt_fix_precos->execute([':fk_compra' => $id_compra]);
+
     $quantidade = 0;
     if ($id_produto > 0) {
         $stmt_qtd = $conn->prepare("SELECT quantidade FROM COMPRA_PRODUTO WHERE fk_compra = :fk_compra AND fk_produto = :fk_produto");
@@ -91,7 +105,7 @@ if ($id_compra > 0) {
         }
     }
 
-    // INCLUIR PRODUTO NO CARRINHO (GRAVA O VALOR UNITÁRIO NO BANCO)
+    // INCLUIR PRODUTO NO CARRINHO
     if ($operacao == 'INCLUIR' && $id_produto > 0) {
         if ($quantidade == 0) {
             $stmt_inc = $conn->prepare("
@@ -102,7 +116,12 @@ if ($id_compra > 0) {
             ");
             $stmt_inc->execute([':fk_compra' => $id_compra, ':fk_produto' => $id_produto]);
         } else {
-            $stmt_upd = $conn->prepare("UPDATE COMPRA_PRODUTO SET quantidade = quantidade + 1 WHERE fk_compra = :fk_compra AND fk_produto = :fk_produto");
+            $stmt_upd = $conn->prepare("
+                UPDATE COMPRA_PRODUTO 
+                SET quantidade = quantidade + 1,
+                    valor_unitario = COALESCE(valor_unitario, (SELECT valor_unitario FROM PRODUTO WHERE id_produto = :fk_produto))
+                WHERE fk_compra = :fk_compra AND fk_produto = :fk_produto
+            ");
             $stmt_upd->execute([':fk_compra' => $id_compra, ':fk_produto' => $id_produto]);
         }
 
@@ -170,12 +189,44 @@ if ($id_compra > 0) {
         if ($conectado && $status == 'carrinho') {
             $hoje = date('Y-m-d H:i:s');
 
+            // Recalcula o total de itens para validar o desconto de R$ 5,00
+            $stmt_count = $conn->prepare("SELECT SUM(quantidade) AS total_qtd FROM COMPRA_PRODUTO WHERE fk_compra = :fk_compra");
+            $stmt_count->execute([':fk_compra' => $id_compra]);
+            $res_count = $stmt_count->fetch(PDO::FETCH_ASSOC);
+            $total_qtd = (int)($res_count['total_qtd'] ?? 0);
+
+            // Se tiver 2 ou mais itens, aplica o desconto de R$ 5,00 (-5.00 no acréscimo)
+            $acrescimo_desconto = ($total_qtd >= 2) ? -5.00 : 0.00;
+
+            // Atualiza o status, data e grava o desconto em acrescimo_total
             if ($id_usuario !== null) {
-                $stmt_fechar = $conn->prepare("UPDATE COMPRA SET status = 'reservado', data = :hoje, fk_usuario = :fk_usuario WHERE id_compra = :id_compra");
-                $stmt_fechar->execute([':hoje' => $hoje, ':fk_usuario' => $id_usuario, ':id_compra' => $id_compra]);
+                $stmt_fechar = $conn->prepare("
+                    UPDATE COMPRA 
+                    SET status = 'reservado', 
+                        data = :hoje, 
+                        fk_usuario = :fk_usuario, 
+                        acrescimo_total = :acrescimo 
+                    WHERE id_compra = :id_compra
+                ");
+                $stmt_fechar->execute([
+                    ':hoje'       => $hoje,
+                    ':fk_usuario' => $id_usuario,
+                    ':acrescimo'  => $acrescimo_desconto,
+                    ':id_compra'  => $id_compra
+                ]);
             } else {
-                $stmt_fechar = $conn->prepare("UPDATE COMPRA SET status = 'reservado', data = :hoje WHERE id_compra = :id_compra");
-                $stmt_fechar->execute([':hoje' => $hoje, ':id_compra' => $id_compra]);
+                $stmt_fechar = $conn->prepare("
+                    UPDATE COMPRA 
+                    SET status = 'reservado', 
+                        data = :hoje, 
+                        acrescimo_total = :acrescimo 
+                    WHERE id_compra = :id_compra
+                ");
+                $stmt_fechar->execute([
+                    ':hoje'      => $hoje,
+                    ':acrescimo' => $acrescimo_desconto,
+                    ':id_compra' => $id_compra
+                ]);
             }
 
             $status = "reservado";
@@ -347,6 +398,14 @@ $total_final = max(0, $subtotal_bruto - $desconto);
                 <span>Total</span>
                 <span>R$ <?= number_format($total_final, 2, ',', '.') ?></span>
             </div>
+
+            <hr class="divisor-resumo">
+
+            <div class="informacoes-adicionais">
+                <p>Após a reserva, você receberá um e-mail de confirmação com as instruções para concluir a compra.</p>
+                <p>A reserva é válida até 00h. Após esse período, a compra será cancelada automaticamente.</p>
+            </div>
+            <hr class="divisor-resumo">
 
             <?php if ($conectado && $qtd_itens > 0 && $status == "carrinho"): ?>
                 <a href="carrinho.php?operacao=FECHAR" class="btn-finalizar" style="display:block; text-align:center; text-decoration:none;">

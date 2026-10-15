@@ -323,6 +323,36 @@
   white-space: nowrap;
 }
 
+/*Informções adicionais*/
+.informacoes-adicionais {
+  background-color: rgba(242, 237, 226, 0.5); /* Fundo bege suave */
+  border-left: 3px solid var(--verde-escuro); /* Detalhe lateral verde */
+  border-radius: 6px;
+  padding: 12px 14px;
+  margin-top: 12px; /* Aumentado para afastar do botão acima */
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.informacoes-adicionais p {
+  font-size: 0rem;
+  color: var(--verde-escuro);
+  line-height: 1.45;
+  margin: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.informacoes-adicionais p::before {
+  content: "•";
+  color: var(--terracotta);
+  font-weight: bold;
+  font-size: 1rem;
+  line-height: 1;
+}
+
 /* Cupom */
 
 .cupom-desconto {
@@ -412,7 +442,7 @@
 
   color: var(--verde-escuro);
 
-  margin-bottom: 20px;
+  margin-bottom: 5px;
 }
 
 /* Finalizar */
