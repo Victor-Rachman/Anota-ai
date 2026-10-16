@@ -18,7 +18,7 @@
 
        $mensagem = "";
        
-       // recupera o email salvo como var sessao em esqueci.php       
+       // recupera o email salvo como var sessao em esqueci.php resenha   
           $token = $_GET['token'] ?? '';       
           $email = $_SESSION[$token] ?? null;
           unset($_SESSION['token']);
