@@ -117,7 +117,7 @@
         </div>
 
         <div class="slide">
-            <img src="img/bannerblocos.png" alt="Anota Aí - Blocos">
+            <img src="img/bannerBlocos.webp" alt="Anota Aí - Blocos">
         </div>
 
 
@@ -226,7 +226,7 @@
                     <article class="produto">
 
                         <img
-                            src="img/produto3.webp"
+                            src="img/produtos/blc-ele.webp"
                             alt="Caderneta personalizada de Eletrônica">
 
                         <h3>Eletrônica</h3>
@@ -245,7 +245,7 @@
                     <article class="produto">
 
                         <img
-                            src="img/produto4-2.webp"
+                            src="img/produtos/preto.webp"
                             alt="Caderneta personalizada">
 
                         <h3>Modelo base</h3>

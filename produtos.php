@@ -1,8 +1,5 @@
 <?php
-
 include "_header.php";
-$conn = conecta();
-
 ?>
 
 <link rel="stylesheet" href="<?= $url_ini ?>css/produtos.css">
@@ -13,14 +10,9 @@ $conn = conecta();
 <main class="pagina-produtos">
 
     <section class="cabecalho-produtos">
-
         <div class="titulo-produtos">
             <h1>Nossos Produtos</h1>
-
-            <p>
-                Encontre a caderneta perfeita para acompanhar
-                seus estudos e sua rotina.
-            </p>
+            <p>Encontre a caderneta perfeita para acompanhar seus estudos e sua rotina.</p>
         </div>
 
         <select id="ordenarProdutos">
@@ -29,111 +21,88 @@ $conn = conecta();
             <option value="maior-preco">Maior preço</option>
             <option value="nome">Nome</option>
         </select>
-
     </section>
 
     <section class="lista-produtos" aria-label="Produtos">
 
-        <?php
-        // Busca os produtos ativos (não excluídos) usando PDO
-        $sql_prod = "SELECT id_produto, nome, descricao, valor_unitario, imagem FROM PRODUTO WHERE (excluido IS FALSE OR excluido IS NULL)";
-        $stmt = $conn->query($sql_prod);
-        $produtos = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        <!-- CARD 1: CADERNETA Bege -->
+        <article class="card-produto" data-produto="caderneta-preto" data-nome="Caderneta Preto" data-preco="35.00">
+            <div class="imagem-produto">
+                <button type="button" class="seta-card seta-esquerda" aria-label="Foto anterior">&#10094;</button>
+                
+                <!-- Foto Inicial (coloque o caminho da Foto 1) -->
+                <img src="../img/produtos/bege.webp" alt="Caderneta Preto">
+                
+                <button type="button" class="seta-card seta-direita" aria-label="Próxima foto">&#10095;</button>
+            </div>
 
-        if ($produtos && count($produtos) > 0) {
-            foreach ($produtos as $produto) {
-                $id_prod = $produto['id_produto'];
-                $nome = htmlspecialchars($produto['nome']);
-                $descricao = $produto['descricao'];
-                $preco = number_format($produto['valor_unitario'], 2, ',', '.');
-                $preco_num = $produto['valor_unitario'];
-                $arquivo = $produto['imagem'];
-                if ($url_ini == "/")
-                    $tagImagem = "<img src='$arquivo' width='80' height='auto' alt='{$produto['nome']}'>";
-                else
-                    $tagImagem = "<img src='$url_ini$arquivo' width='80' height='auto' alt='{$produto['nome']}'>";
-        ?>
+            <div class="informacoes-produto">
+                <h2>Caderneta Bege</h2>
+                <p>Caderneta de anotações com capa dura preta elegante e papel de alta gramatura.</p>
 
-                <article
-                    class="card-produto"
-                    data-nome="<?= $nome ?>"
-                    data-preco="<?= $preco_num ?>"
-                    data-imagem-preta="<?= $arquivo ?>"
-                    data-imagem-kraft="<?= $arquivo ?>">
-
-                    <div class="imagem-produto">
-                        <?= $tagImagem ?>
-                    </div>
-
-
-                    <div class="informacoes-produto">
-
-
-                        <h2><?= $nome ?></h2>
-
-                        <p>
-                            <?= $descricao ?>.
-                        </p>
-
-                        <div class="rodape-produto">
-
-                            <strong>R$ <?= $preco ?></strong>
-
-                            <div class="acoes-produto">
-
-                                <a
-                                    href="<?= $url_ini ?>carrinho.php?operacao=INCLUIR&id_produto=<?= $id_prod ?>"
-                                    class="btn-comprar">
-                                    COMPRAR
-                                </a>
-
-                                <a
-                                    href="<?= $url_ini ?>carrinho.php?operacao=INCLUIR&id_produto=<?= $id_prod ?>"
-                                    class="btn-carrinho"
-                                    aria-label="Adicionar <?= $nome ?> ao carrinho"
-                                    style="display: flex; align-items: center; justify-content: center; text-decoration: none;">
-                                    +
-                                </a>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </article>
-
-            <?php
-            }
-        } else {
-            ?>
-            <!-- Fallback de testes caso a tabela PRODUTO esteja vazia -->
-            <article class="card-produto" data-nome="Informática" data-preco="15">
-                <div class="imagem-produto"><img src="<?= $url_ini ?>img/produto1.webp" alt="Informática"></div>
-                <div class="informacoes-produto">
-                    <h2>Informática</h2>
-                    <div class="rodape-produto">
-                        <strong>R$ 15,00</strong>
-                        <div class="acoes-produto">
-                            <a href="<?= $url_ini ?>carrinho.php?operacao=INCLUIR&id_produto=1" class="btn-comprar">Comprar</a>
-                            <a href="<?= $url_ini ?>carrinho.php?operacao=INCLUIR&id_produto=1" class="btn-carrinho" style="display:flex;align-items:center;justify-content:center;text-decoration:none;">+</a>
-                        </div>
+                <div class="rodape-produto">
+                    <strong>R$ 35,00</strong>
+                    <div class="acoes-produto">
+                        <a href="<?= $url_ini ?>carrinho.php?operacao=INCLUIR&id_produto=29" class="btn-comprar">COMPRAR</a>
+                        <a href="<?= $url_ini ?>carrinho.php?operacao=INCLUIR&id_produto=29" class="btn-carrinho" style="display:flex;align-items:center;justify-content:center;text-decoration:none;">+</a>
                     </div>
                 </div>
-            </article>
-        <?php } ?>
+            </div>
+        </article>
+
+
+        <!-- CARD 2: CADERNETA Preto -->
+        <article class="card-produto" data-produto="caderneta-bege" data-nome="Caderneta Bege" data-preco="35.00">
+            <div class="imagem-produto">
+                <button type="button" class="seta-card seta-esquerda" aria-label="Foto anterior">&#10094;</button>
+                
+                <!-- Foto Inicial (coloque o caminho da Foto 5) -->
+                <img src="../img/produtos/preto.webp" alt="Caderneta Bege">
+                
+                <button type="button" class="seta-card seta-direita" aria-label="Próxima foto">&#10095;</button>
+            </div>
+
+            <div class="informacoes-produto">
+                <h2>Caderneta Preta</h2>
+                <p>Caderneta de anotações com tom bege suave e acabamento premium.</p>
+
+                <div class="rodape-produto">
+                    <strong>R$ 35,00</strong>
+                    <div class="acoes-produto">
+                        <a href="<?= $url_ini ?>carrinho.php?operacao=INCLUIR&id_produto=28" class="btn-comprar">COMPRAR</a>
+                        <a href="<?= $url_ini ?>carrinho.php?operacao=INCLUIR&id_produto=28" class="btn-carrinho" style="display:flex;align-items:center;justify-content:center;text-decoration:none;">+</a>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+
+        <!-- CARD 3: BLOQUINHO -->
+        <article class="card-produto" data-produto="bloquinho" data-nome="Bloquinho" data-preco="20.00">
+            <div class="imagem-produto">
+                <button type="button" class="seta-card seta-esquerda" aria-label="Foto anterior">&#10094;</button>
+                
+                <!-- Foto Inicial (coloque o caminho da Foto 9) -->
+                <img src="../img/produtos/blc-base.webp" alt="Bloquinho">
+                
+                <button type="button" class="seta-card seta-direita" aria-label="Próxima foto">&#10095;</button>
+            </div>
+
+            <div class="informacoes-produto">
+                <h2>Bloquinho</h2>
+                <p>Bloquinho prático para anotações rápidas do dia a dia.</p>
+
+                <div class="rodape-produto">
+                    <strong>R$ 20,00</strong>
+                    <div class="acoes-produto">
+                        <a href="<?= $url_ini ?>carrinho.php?operacao=INCLUIR&id_produto=33" class="btn-comprar">COMPRAR</a>
+                        <a href="<?= $url_ini ?>carrinho.php?operacao=INCLUIR&id_produto=33" class="btn-carrinho" style="display:flex;align-items:center;justify-content:center;text-decoration:none;">+</a>
+                </div>
+            </div>
+        </article>
 
     </section>
 
 </main>
-
-<div class="modal-produto" id="modalProduto">
-    <button class="modal-fechar" id="modalFechar" aria-label="Fechar">&times;</button>
-    <button class="modal-seta modal-esquerda" id="modalAnterior" aria-label="Imagem anterior">&#10094;</button>
-    <div class="modal-conteudo">
-        <img src="" alt="" id="imagemModal" class="imagem-modal">
-    </div>
-    <button class="modal-seta modal-direita" id="modalProxima" aria-label="Próxima imagem">&#10095;</button>
-</div>
 
 <?php include "_rodape.php"; ?>

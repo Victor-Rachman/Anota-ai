@@ -40,6 +40,7 @@ if ($_POST) {
 
 <link rel="stylesheet" href="<?= $url_ini ?>css/login.css" />
 <link rel="stylesheet" href="<?= $url_ini ?>css/responsividade.css">
+<script src="js/telefone.js" defer></script>
 
 <!-- CONTEÚDO PRINCIPAL (LOGIN) -->
 <main>
@@ -57,16 +58,19 @@ if ($_POST) {
       </div>
 
       <div class="form-grupo">
-        <label for="telefone">Telefone</label>
-        <input
-          type="tel"
-          id="telefone"
-          name="telefone"
-          placeholder="(14) 99919-1991"
-          pattern="\([1-9]{2}\) 9[0-9]{4}-[0-9]{4}"
-          title="Digite um telefone válido no formato (XX) XXXXX-XXXX"
-          maxlength="15">
-      </div>
+      <label for="telefone">Telefone</label>
+      <input
+        type="tel"
+        id="telefone"
+        name="telefone"
+        placeholder="(14) 99999-9999"
+        inputmode="numeric"
+        maxlength="15"
+        autocomplete="tel"
+        required
+        pattern="\(\d{2}\)\s\d{4,5}-\d{4}"
+        title="Digite o telefone completo no formato (XX) XXXXX-XXXX">
+    </div>
 
       <div class="form-grupo">
         <label for="email">E-mail</label>

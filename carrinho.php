@@ -404,6 +404,7 @@ $total_final = max(0, $subtotal_bruto - $desconto);
             <div class="informacoes-adicionais">
                 <p>Após a reserva, você receberá um e-mail de confirmação com as instruções para concluir a compra.</p>
                 <p>A reserva é válida até 00h. Após esse período, a compra será cancelada automaticamente.</p>
+                <p>Escolha seu adeviso na hora da compra!</p>
             </div>
             <hr class="divisor-resumo">
 
