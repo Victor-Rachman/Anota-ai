@@ -26,7 +26,7 @@ include "_header.php";
     <section class="lista-produtos" aria-label="Produtos">
 
         <!-- CARD 1: CADERNETA Bege -->
-        <article class="card-produto" data-produto="caderneta-preto" data-nome="Caderneta Preto" data-preco="35.00">
+        <article class="card-produto" data-produto="caderneta-preto" data-nome="Caderneta Preto" data-preco="14.00">
             <div class="imagem-produto">
                 <button type="button" class="seta-card seta-esquerda" aria-label="Foto anterior">&#10094;</button>
                 
@@ -41,7 +41,7 @@ include "_header.php";
                 <p>Caderneta de anotações com capa dura preta elegante e papel de alta gramatura.</p>
 
                 <div class="rodape-produto">
-                    <strong>R$ 35,00</strong>
+                    <strong>R$ 14,00</strong>
                     <div class="acoes-produto">
                         <a href="<?= $url_ini ?>carrinho.php?operacao=INCLUIR&id_produto=29" class="btn-comprar">COMPRAR</a>
                         <a href="<?= $url_ini ?>carrinho.php?operacao=INCLUIR&id_produto=29" class="btn-carrinho" style="display:flex;align-items:center;justify-content:center;text-decoration:none;">+</a>
@@ -52,7 +52,7 @@ include "_header.php";
 
 
         <!-- CARD 2: CADERNETA Preto -->
-        <article class="card-produto" data-produto="caderneta-bege" data-nome="Caderneta Bege" data-preco="35.00">
+        <article class="card-produto" data-produto="caderneta-bege" data-nome="Caderneta Bege" data-preco="14.00">
             <div class="imagem-produto">
                 <button type="button" class="seta-card seta-esquerda" aria-label="Foto anterior">&#10094;</button>
                 
@@ -67,7 +67,7 @@ include "_header.php";
                 <p>Caderneta de anotações com tom bege suave e acabamento premium.</p>
 
                 <div class="rodape-produto">
-                    <strong>R$ 35,00</strong>
+                    <strong>R$ 14,00</strong>
                     <div class="acoes-produto">
                         <a href="<?= $url_ini ?>carrinho.php?operacao=INCLUIR&id_produto=28" class="btn-comprar">COMPRAR</a>
                         <a href="<?= $url_ini ?>carrinho.php?operacao=INCLUIR&id_produto=28" class="btn-carrinho" style="display:flex;align-items:center;justify-content:center;text-decoration:none;">+</a>
@@ -93,7 +93,7 @@ include "_header.php";
                 <p>Bloquinho prático para anotações rápidas do dia a dia.</p>
 
                 <div class="rodape-produto">
-                    <strong>R$ 20,00</strong>
+                    <strong>R$ 13,00</strong>
                     <div class="acoes-produto">
                         <a href="<?= $url_ini ?>carrinho.php?operacao=INCLUIR&id_produto=33" class="btn-comprar">COMPRAR</a>
                         <a href="<?= $url_ini ?>carrinho.php?operacao=INCLUIR&id_produto=33" class="btn-carrinho" style="display:flex;align-items:center;justify-content:center;text-decoration:none;">+</a>
