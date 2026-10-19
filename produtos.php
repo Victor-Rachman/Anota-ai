@@ -31,7 +31,7 @@ include "_header.php";
                 <button type="button" class="seta-card seta-esquerda" aria-label="Foto anterior">&#10094;</button>
                 
                 <!-- Foto Inicial (coloque o caminho da Foto 1) -->
-                <img src="../img/produtos/bege.webp" alt="Caderneta Preto">
+                <img src="/loja5a/img/bege.webp" alt="Caderneta Preto">
                 
                 <button type="button" class="seta-card seta-direita" aria-label="Próxima foto">&#10095;</button>
             </div>
@@ -57,7 +57,7 @@ include "_header.php";
                 <button type="button" class="seta-card seta-esquerda" aria-label="Foto anterior">&#10094;</button>
                 
                 <!-- Foto Inicial (coloque o caminho da Foto 5) -->
-                <img src="../img/produtos/preto.webp" alt="Caderneta Bege">
+                <img src="/loja5a/img/preto.webp" alt="Caderneta Bege">
                 
                 <button type="button" class="seta-card seta-direita" aria-label="Próxima foto">&#10095;</button>
             </div>
@@ -83,7 +83,7 @@ include "_header.php";
                 <button type="button" class="seta-card seta-esquerda" aria-label="Foto anterior">&#10094;</button>
                 
                 <!-- Foto Inicial (coloque o caminho da Foto 9) -->
-                <img src="../img/produtos/blc-base.webp" alt="Bloquinho">
+                <img src="/loja5a/img/blc-base.webp" alt="Bloquinho">
                 
                 <button type="button" class="seta-card seta-direita" aria-label="Próxima foto">&#10095;</button>
             </div>

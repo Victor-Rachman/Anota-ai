@@ -6,26 +6,26 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // ARRAY 1: Caderneta Preto (4 fotos)
     const fotosCadernetaPreto = [
-        "../img/produtos/bege.webp", // Foto 1
-        "../img/produtos/inf-bege.webp", // Foto 2
-        "../img/produtos/ele-bege.webp", // Foto 3
-        "../img/produtos/mec-bege.webp"  // Foto 4
+        "/loja5a/img/bege.webp", // Foto 1
+        "/loja5a/img/inf-bege.webp", // Foto 2
+        "/loja5a/img/ele-bege.webp", // Foto 3
+        "/loja5a/img/mec-bege.webp"  // Foto 4
     ];
 
     // ARRAY 2: Caderneta Bege (4 fotos)
     const fotosCadernetaBege = [
-         "../img/produtos/preto.webp", // Foto 1
-        "../img/produtos/inf-preto.webp", // Foto 2
-        "../img/produtos/ele-preto.webp", // Foto 3
-        "../img/produtos/mec-preto.webp"  // Foto 4
+         "/loja5a/img/preto.webp", // Foto 1
+        "/loja5a/img/inf-preto.webp", // Foto 2
+        "/loja5a/img/ele-preto.webp", // Foto 3
+        "/loja5a/img/mec-preto.webp"  // Foto 4
     ];
 
     // ARRAY 3: Bloquinho (4 fotos)
     const fotosBloquinho = [
-         "../img/produtos/blc-base.webp", // Foto 1
-        "../img/produtos/blc-inf.webp", // Foto 2
-        "../img/produtos/blc-ele.webp", // Foto 3
-        "../img/produtos/blc-mec.webp"  // Foto 4
+         "/loja5a/img/blc-base.webp", // Foto 1
+        "/loja5a/img/blc-inf.webp", // Foto 2
+        "/loja5a/img/blc-ele.webp", // Foto 3
+        "/loja5a/img/blc-mec.webp"  // Foto 4
     ];
 
     // Mapeamento dos produtos para os arrays correspondentes
