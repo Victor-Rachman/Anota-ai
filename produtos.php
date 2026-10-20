@@ -3,10 +3,11 @@ include "_header.php";
 
 $conn = conecta();
 
-// Calcula o estoque atual de cada produto (28, 29, 33) no banco
+// Busca o produto, o preço e calcula o estoque atual dos produtos (28, 29, 33)
 $select = $conn->query("
     SELECT 
         p.id_produto, 
+        p.valor_unitario,
         (
             COALESCE((SELECT SUM(quantidade) FROM ENTRADA WHERE fk_produto = p.id_produto), 0) - 
             COALESCE((
@@ -19,7 +20,12 @@ $select = $conn->query("
     FROM PRODUTO p 
     WHERE p.id_produto IN (28, 29, 33)
 ");
-$estoques = $select->fetchAll(PDO::FETCH_KEY_PAIR);
+
+// Organiza os dados em um array indexado pelo id_produto
+$produtos = [];
+while ($row = $select->fetch(PDO::FETCH_ASSOC)) {
+    $produtos[$row['id_produto']] = $row;
+}
 ?>
 
 <link rel="stylesheet" href="<?= $url_ini ?>css/produtos.css">
@@ -46,7 +52,8 @@ $estoques = $select->fetchAll(PDO::FETCH_KEY_PAIR);
     <section class="lista-produtos" aria-label="Produtos">
 
         <!-- CARD 1: CADERNETA Bege (ID 29) -->
-        <article class="card-produto" data-produto="caderneta-preto" data-nome="Caderneta Preto" data-preco="14.00">
+        <?php $p29 = $produtos[29] ?? ['valor_unitario' => 0, 'estoque' => 0]; ?>
+        <article class="card-produto" data-produto="caderneta-preto" data-nome="Caderneta Preto" data-preco="<?= number_format($p29['valor_unitario'], 2, '.', '') ?>">
             <div class="imagem-produto">
                 <button type="button" class="seta-card seta-esquerda" aria-label="Foto anterior">&#10094;</button>
                 <img src="<?= $url_ini ?>img/bege.webp" alt="Caderneta Preto">
@@ -58,9 +65,9 @@ $estoques = $select->fetchAll(PDO::FETCH_KEY_PAIR);
                 <p>Caderneta de anotações com capa dura preta elegante e papel de alta gramatura.</p>
 
                 <div class="rodape-produto">
-                    <strong>R$ 14,00</strong>
+                    <strong>R$ <?= number_format($p29['valor_unitario'], 2, ',', '.') ?></strong>
                     <div class="acoes-produto">
-                        <?php if (isset($estoques[29]) && $estoques[29] <= 0): ?>
+                        <?php if ($p29['estoque'] <= 0): ?>
                             <button class="btn-comprar esgotado" disabled>Indisponível</button>
                             <button class="btn-carrinho esgotado" disabled title="Produto Esgotado">✕</button>
                         <?php else: ?>
@@ -74,7 +81,8 @@ $estoques = $select->fetchAll(PDO::FETCH_KEY_PAIR);
 
 
         <!-- CARD 2: CADERNETA Preto (ID 28) -->
-        <article class="card-produto" data-produto="caderneta-bege" data-nome="Caderneta Bege" data-preco="14.00">
+        <?php $p28 = $produtos[28] ?? ['valor_unitario' => 0, 'estoque' => 0]; ?>
+        <article class="card-produto" data-produto="caderneta-bege" data-nome="Caderneta Bege" data-preco="<?= number_format($p28['valor_unitario'], 2, '.', '') ?>">
             <div class="imagem-produto">
                 <button type="button" class="seta-card seta-esquerda" aria-label="Foto anterior">&#10094;</button>
                 <img src="<?= $url_ini ?>img/preto.webp" alt="Caderneta Bege">
@@ -86,9 +94,9 @@ $estoques = $select->fetchAll(PDO::FETCH_KEY_PAIR);
                 <p>Caderneta de anotações com tom bege suave e acabamento premium.</p>
 
                 <div class="rodape-produto">
-                    <strong>R$ 14,00</strong>
+                    <strong>R$ <?= number_format($p28['valor_unitario'], 2, ',', '.') ?></strong>
                     <div class="acoes-produto">
-                        <?php if (isset($estoques[28]) && $estoques[28] <= 0): ?>
+                        <?php if ($p28['estoque'] <= 0): ?>
                             <button class="btn-comprar esgotado" disabled>Indisponível</button>
                             <button class="btn-carrinho esgotado" disabled title="Produto Esgotado">✕</button>
                         <?php else: ?>
@@ -102,7 +110,8 @@ $estoques = $select->fetchAll(PDO::FETCH_KEY_PAIR);
 
 
         <!-- CARD 3: BLOQUINHO (ID 33) -->
-        <article class="card-produto" data-produto="bloquinho" data-nome="Bloquinho" data-preco="20.00">
+        <?php $p33 = $produtos[33] ?? ['valor_unitario' => 0, 'estoque' => 0]; ?>
+        <article class="card-produto" data-produto="bloquinho" data-nome="Bloquinho" data-preco="<?= number_format($p33['valor_unitario'], 2, '.', '') ?>">
             <div class="imagem-produto">
                 <button type="button" class="seta-card seta-esquerda" aria-label="Foto anterior">&#10094;</button>
                 <img src="<?= $url_ini ?>img/blc-base.webp" alt="Bloquinho">
@@ -114,9 +123,9 @@ $estoques = $select->fetchAll(PDO::FETCH_KEY_PAIR);
                 <p>Bloquinho prático para anotações rápidas do dia a dia.</p>
 
                 <div class="rodape-produto">
-                    <strong>R$ 13,00</strong>
+                    <strong>R$ <?= number_format($p33['valor_unitario'], 2, ',', '.') ?></strong>
                     <div class="acoes-produto">
-                        <?php if (isset($estoques[33]) && $estoques[33] <= 0): ?>
+                        <?php if ($p33['estoque'] <= 0): ?>
                             <button class="btn-comprar esgotado" disabled>Indisponível</button>
                             <button class="btn-carrinho esgotado" disabled title="Produto Esgotado">✕</button>
                         <?php else: ?>
