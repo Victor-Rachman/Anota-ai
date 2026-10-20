@@ -226,7 +226,7 @@
                     <article class="produto">
 
                         <img
-                            src="img/blc-ele.webp"
+                            src="img                                                           /blc-ele.webp"
                             alt="Caderneta personalizada de Eletrônica">
 
                         <h3>Eletrônica</h3>
