@@ -105,24 +105,43 @@ if ($id_compra > 0) {
         }
     }
 
-    // INCLUIR PRODUTO NO CARRINHO
+    // INCLUIR PRODUTO NO CARRINHO (Com verificação de estoque)
     if ($operacao == 'INCLUIR' && $id_produto > 0) {
-        if ($quantidade == 0) {
-            $stmt_inc = $conn->prepare("
-                INSERT INTO COMPRA_PRODUTO (quantidade, fk_compra, fk_produto, valor_unitario) 
-                SELECT 1, :fk_compra, :fk_produto, valor_unitario 
-                FROM PRODUTO 
-                WHERE id_produto = :fk_produto
-            ");
-            $stmt_inc->execute([':fk_compra' => $id_compra, ':fk_produto' => $id_produto]);
-        } else {
-            $stmt_upd = $conn->prepare("
-                UPDATE COMPRA_PRODUTO 
-                SET quantidade = quantidade + 1,
-                    valor_unitario = COALESCE(valor_unitario, (SELECT valor_unitario FROM PRODUTO WHERE id_produto = :fk_produto))
-                WHERE fk_compra = :fk_compra AND fk_produto = :fk_produto
-            ");
-            $stmt_upd->execute([':fk_compra' => $id_compra, ':fk_produto' => $id_produto]);
+
+        // Consulta o estoque disponível do produto
+        $stmt_est = $conn->prepare("
+            SELECT (
+                COALESCE((SELECT SUM(quantidade) FROM ENTRADA WHERE fk_produto = :fk_produto), 0) - 
+                COALESCE((
+                    SELECT SUM(cp.quantidade) 
+                    FROM COMPRA_PRODUTO cp 
+                    JOIN COMPRA c ON cp.fk_compra = c.id_compra 
+                    WHERE cp.fk_produto = :fk_produto AND c.status IN ('reservado', 'entregue')
+                ), 0)
+            ) AS estoque
+        ");
+        $stmt_est->execute([':fk_produto' => $id_produto]);
+        $estoque_disponivel = (int)($stmt_est->fetchColumn() ?? 0);
+
+        // Só adiciona se o estoque suportar mais uma unidade
+        if ($estoque_disponivel > $quantidade) {
+            if ($quantidade == 0) {
+                $stmt_inc = $conn->prepare("
+                    INSERT INTO COMPRA_PRODUTO (quantidade, fk_compra, fk_produto, valor_unitario) 
+                    SELECT 1, :fk_compra, :fk_produto, valor_unitario 
+                    FROM PRODUTO 
+                    WHERE id_produto = :fk_produto
+                ");
+                $stmt_inc->execute([':fk_compra' => $id_compra, ':fk_produto' => $id_produto]);
+            } else {
+                $stmt_upd = $conn->prepare("
+                    UPDATE COMPRA_PRODUTO 
+                    SET quantidade = quantidade + 1,
+                        valor_unitario = COALESCE(valor_unitario, (SELECT valor_unitario FROM PRODUTO WHERE id_produto = :fk_produto))
+                    WHERE fk_compra = :fk_compra AND fk_produto = :fk_produto
+                ");
+                $stmt_upd->execute([':fk_compra' => $id_compra, ':fk_produto' => $id_produto]);
+            }
         }
 
         if ($is_ajax) {
@@ -269,13 +288,22 @@ if ($id_compra > 0) {
     }
 }
 
-// Busca itens padrão
+// Busca itens trazendo também a quantidade em estoque disponível
 $subtotal_bruto = 0;
 $qtd_itens = 0;
 $itens = [];
 
 if ($id_compra > 0) {
-    $sql_grid = "SELECT p.id_produto, p.descricao, p.nome, p.valor_unitario, p.imagem, cp.quantidade, (p.valor_unitario * cp.quantidade) AS subtotal
+    $sql_grid = "SELECT p.id_produto, p.descricao, p.nome, p.valor_unitario, p.imagem, cp.quantidade, (p.valor_unitario * cp.quantidade) AS subtotal,
+                 (
+                     COALESCE((SELECT SUM(quantidade) FROM ENTRADA WHERE fk_produto = p.id_produto), 0) - 
+                     COALESCE((
+                         SELECT SUM(cp2.quantidade) 
+                         FROM COMPRA_PRODUTO cp2 
+                         JOIN COMPRA c2 ON cp2.fk_compra = c2.id_compra 
+                         WHERE cp2.fk_produto = p.id_produto AND c2.status IN ('reservado', 'entregue')
+                     ), 0)
+                 ) AS estoque_disponivel
                  FROM COMPRA_PRODUTO cp
                  INNER JOIN PRODUTO p ON cp.fk_produto = p.id_produto
                  WHERE cp.fk_compra = :fk_compra";
@@ -323,6 +351,8 @@ $total_final = max(0, $subtotal_bruto - $desconto);
                     $sub = $item['subtotal'];
                     $nome_exibicao = $item['nome'];
                     $img_path = !empty($item['imagem']) ? $item['imagem'] : "img/produto-padrao.jpg";
+                    $estoque_disponivel = (int)($item['estoque_disponivel'] ?? 0);
+                    $atingiu_limite_estoque = ($item['quantidade'] >= $estoque_disponivel);
             ?>
                     <div class="item-carrinho">
                         <div class="item-imagem">
@@ -339,7 +369,12 @@ $total_final = max(0, $subtotal_bruto - $desconto);
                                 <div class="controle-qtd">
                                     <a href="carrinho.php?operacao=DESCRECE&id_produto=<?= $item['id_produto'] ?>" class="btn-qtd" style="text-decoration:none;">-</a>
                                     <input type="text" class="input-qtd" value="<?= $item['quantidade'] ?>" readonly>
-                                    <a href="carrinho.php?operacao=INCLUIR&id_produto=<?= $item['id_produto'] ?>" class="btn-qtd" style="text-decoration:none;">+</a>
+                                    
+                                    <?php if ($atingiu_limite_estoque): ?>
+                                        <span class="btn-qtd" style="opacity: 0.4; cursor: not-allowed; text-decoration:none;" title="Estoque máximo atingido">+</span>
+                                    <?php else: ?>
+                                        <a href="carrinho.php?operacao=INCLUIR&id_produto=<?= $item['id_produto'] ?>" class="btn-qtd" style="text-decoration:none;">+</a>
+                                    <?php endif; ?>
                                 </div>
                                 <a href="carrinho.php?operacao=EXCLUIR&id_produto=<?= $item['id_produto'] ?>" class="btn-remover" title="Remover item">
                                     ✕
@@ -383,7 +418,7 @@ $total_final = max(0, $subtotal_bruto - $desconto);
                     <span>R$ <?= number_format($desconto, 2, ',', '.') ?></span>
                 </div>
                 <p class="mensagem-cupom sucesso">
-                    ✓ Cupom aplicado:
+                    ✓ Cupom applied:
                     <span class="codigo-cupom">CUPOM-ANOTAAI &mdash; R$ 5,00 OFF!</span>
                 </p>
             <?php else: ?>
