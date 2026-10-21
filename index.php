@@ -318,13 +318,12 @@
 
 
         <div class="video-container">
-
             <iframe
-                src="https://www.youtube.com/embed/VIDEO_AQUI"
-                title="Vídeo de apresentação da Anota Aí"
+                src="https://www.youtube.com/embed/pX-5XrZwdJ4"
+                title="Vídeo do YouTube"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowfullscreen>
             </iframe>
-
         </div>
 
     </section>
