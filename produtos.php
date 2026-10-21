@@ -51,46 +51,7 @@ while ($row = $select->fetch(PDO::FETCH_ASSOC)) {
 
     <section class="lista-produtos" aria-label="Produtos">
 
-        <!-- CARD 1: CADERNETA Bege (ID 29) -->
-        <?php 
-            $p29 = $produtos[29] ?? ['valor_unitario' => 0, 'estoque' => 0];
-            $estoque_atual = $p29['estoque'];
-            $esgotado = $estoque_atual <= 0;
-        ?>
-        <article class="card-produto" data-produto="caderneta-preto" data-nome="Caderneta Preto" data-preco="<?= number_format($p29['valor_unitario'], 2, '.', '') ?>">
-            <div class="imagem-produto">
-                <?php if ($esgotado): ?>
-                    <span class="badge-esgotado">Esgotado</span>
-                <?php else: ?>
-                    <span class="badge-estoque"><?= $estoque_atual ?> em estoque</span>
-                <?php endif; ?>
-
-                <button type="button" class="seta-card seta-esquerda" aria-label="Foto anterior">&#10094;</button>
-                <img src="<?= $url_ini ?>img/bege.webp" alt="Caderneta Preto">
-                <button type="button" class="seta-card seta-direita" aria-label="Próxima foto">&#10095;</button>
-            </div>
-
-            <div class="informacoes-produto">
-                <h2>Caderneta Bege</h2>
-                <p>Caderneta de anotações com capa dura preta elegante e papel de alta gramatura.</p>
-
-                <div class="rodape-produto">
-                    <strong>R$ <?= number_format($p29['valor_unitario'], 2, ',', '.') ?></strong>
-                    <div class="acoes-produto">
-                        <?php if ($esgotado): ?>
-                            <button class="btn-comprar esgotado" disabled>Indisponível</button>
-                            <button class="btn-carrinho esgotado" disabled title="Produto Esgotado">✕</button>
-                        <?php else: ?>
-                            <a href="<?= $url_ini ?>carrinho.php?operacao=INCLUIR&id_produto=29" class="btn-comprar">COMPRAR</a>
-                            <a href="<?= $url_ini ?>carrinho.php?operacao=INCLUIR&id_produto=29" class="btn-carrinho" style="display:flex;align-items:center;justify-content:center;text-decoration:none;">+</a>
-                        <?php endif; ?>
-                    </div>
-                </div>
-            </div>
-        </article>
-
-
-        <!-- CARD 2: CADERNETA Preto (ID 28) -->
+        <!-- CARD 1: CADERNETA BEGE (ID 28) -->
         <?php 
             $p28 = $produtos[28] ?? ['valor_unitario' => 0, 'estoque' => 0];
             $estoque_atual = $p28['estoque'];
@@ -105,12 +66,12 @@ while ($row = $select->fetch(PDO::FETCH_ASSOC)) {
                 <?php endif; ?>
 
                 <button type="button" class="seta-card seta-esquerda" aria-label="Foto anterior">&#10094;</button>
-                <img src="<?= $url_ini ?>img/preto.webp" alt="Caderneta Bege">
+                <img src="<?= $url_ini ?>img/bege.webp" alt="Caderneta Bege">
                 <button type="button" class="seta-card seta-direita" aria-label="Próxima foto">&#10095;</button>
             </div>
 
             <div class="informacoes-produto">
-                <h2>Caderneta Preta</h2>
+                <h2>Caderneta Bege</h2>
                 <p>Caderneta de anotações com tom bege suave e acabamento premium.</p>
 
                 <div class="rodape-produto">
@@ -122,6 +83,45 @@ while ($row = $select->fetch(PDO::FETCH_ASSOC)) {
                         <?php else: ?>
                             <a href="<?= $url_ini ?>carrinho.php?operacao=INCLUIR&id_produto=28" class="btn-comprar">COMPRAR</a>
                             <a href="<?= $url_ini ?>carrinho.php?operacao=INCLUIR&id_produto=28" class="btn-carrinho" style="display:flex;align-items:center;justify-content:center;text-decoration:none;">+</a>
+                        <?php endif; ?>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+
+        <!-- CARD 2: CADERNETA PRETA (ID 29) -->
+        <?php 
+            $p29 = $produtos[29] ?? ['valor_unitario' => 0, 'estoque' => 0];
+            $estoque_atual = $p29['estoque'];
+            $esgotado = $estoque_atual <= 0;
+        ?>
+        <article class="card-produto" data-produto="caderneta-preto" data-nome="Caderneta Preta" data-preco="<?= number_format($p29['valor_unitario'], 2, '.', '') ?>">
+            <div class="imagem-produto">
+                <?php if ($esgotado): ?>
+                    <span class="badge-esgotado">Esgotado</span>
+                <?php else: ?>
+                    <span class="badge-estoque"><?= $estoque_atual ?> em estoque</span>
+                <?php endif; ?>
+
+                <button type="button" class="seta-card seta-esquerda" aria-label="Foto anterior">&#10094;</button>
+                <img src="<?= $url_ini ?>img/preto.webp" alt="Caderneta Preta">
+                <button type="button" class="seta-card seta-direita" aria-label="Próxima foto">&#10095;</button>
+            </div>
+
+            <div class="informacoes-produto">
+                <h2>Caderneta Preta</h2>
+                <p>Caderneta de anotações com capa dura preta elegante e papel de alta gramatura.</p>
+
+                <div class="rodape-produto">
+                    <strong>R$ <?= number_format($p29['valor_unitario'], 2, ',', '.') ?></strong>
+                    <div class="acoes-produto">
+                        <?php if ($esgotado): ?>
+                            <button class="btn-comprar esgotado" disabled>Indisponível</button>
+                            <button class="btn-carrinho esgotado" disabled title="Produto Esgotado">✕</button>
+                        <?php else: ?>
+                            <a href="<?= $url_ini ?>carrinho.php?operacao=INCLUIR&id_produto=29" class="btn-comprar">COMPRAR</a>
+                            <a href="<?= $url_ini ?>carrinho.php?operacao=INCLUIR&id_produto=29" class="btn-carrinho" style="display:flex;align-items:center;justify-content:center;text-decoration:none;">+</a>
                         <?php endif; ?>
                     </div>
                 </div>
