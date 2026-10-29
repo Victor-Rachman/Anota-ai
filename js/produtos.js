@@ -28,10 +28,19 @@ document.addEventListener("DOMContentLoaded", function () {
         "/loja5a/img/blc-mec.webp"   // Foto 4
     ];
 
-    // Mapeamento dos produtos para os arrays correspondentes
+    // =========================================================================
+    // MAPEAMENTO ATUALIZADO (Suporta IDs do banco e variações de slug)
+    // =========================================================================
     const galeriaProdutos = {
-        "caderneta-preto": fotosCadernetaPreto,
+        // Mapeamento por ID do banco
+        "28": fotosCadernetaBege,
+        "29": fotosCadernetaPreto,
+        "33": fotosBloquinho,
+
+        // Mapeamento por Slug
         "caderneta-bege": fotosCadernetaBege,
+        "caderneta-preto": fotosCadernetaPreto,
+        "caderneta-preta": fotosCadernetaPreto,
         "bloquinho": fotosBloquinho
     };
 
@@ -41,8 +50,9 @@ document.addEventListener("DOMContentLoaded", function () {
     const cards = document.querySelectorAll(".card-produto");
 
     cards.forEach(function (card) {
-        const idProduto = card.dataset.produto;
-        const fotos = galeriaProdutos[idProduto] || [];
+        // Busca a galeria pelo data-produto ou pelo id
+        const chaveProduto = card.dataset.produto || card.dataset.id;
+        const fotos = galeriaProdutos[chaveProduto] || [];
         const img = card.querySelector(".imagem-produto img");
         const btnEsq = card.querySelector(".seta-esquerda");
         const btnDir = card.querySelector(".seta-direita");
