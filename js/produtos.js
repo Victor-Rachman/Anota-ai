@@ -4,40 +4,33 @@ document.addEventListener("DOMContentLoaded", function () {
     // 12 IMAGENS - 3 ARRAYS COM OS CAMINHOS DAS FOTOS DE CADA PRODUTO
     // =========================================================================
 
-    // ARRAY 1: Caderneta Preto (4 fotos)
     const fotosCadernetaPreto = [
-        "/loja5a/img/preto.webp",     // Foto 1
-        "/loja5a/img/inf-preto.webp", // Foto 2
-        "/loja5a/img/ele-preto.webp", // Foto 3
-        "/loja5a/img/mec-preto.webp"  // Foto 4
+        "/loja5a/img/preto.webp",
+        "/loja5a/img/inf-preto.webp",
+        "/loja5a/img/ele-preto.webp",
+        "/loja5a/img/mec-preto.webp"
     ];
 
-    // ARRAY 2: Caderneta Bege (4 fotos)
     const fotosCadernetaBege = [
-        "/loja5a/img/bege.webp",     // Foto 1
-        "/loja5a/img/inf-bege.webp", // Foto 2
-        "/loja5a/img/ele-bege.webp", // Foto 3
-        "/loja5a/img/mec-bege.webp"  // Foto 4
+        "/loja5a/img/bege.webp",
+        "/loja5a/img/inf-bege.webp",
+        "/loja5a/img/ele-bege.webp",
+        "/loja5a/img/mec-bege.webp"
     ];
 
-    // ARRAY 3: Bloquinho (4 fotos)
     const fotosBloquinho = [
-        "/loja5a/img/blc-base.webp", // Foto 1
-        "/loja5a/img/blc-inf.webp",  // Foto 2
-        "/loja5a/img/blc-ele.webp",  // Foto 3
-        "/loja5a/img/blc-mec.webp"   // Foto 4
+        "/loja5a/img/blc-base.webp",
+        "/loja5a/img/blc-inf.webp",
+        "/loja5a/img/blc-ele.webp",
+        "/loja5a/img/blc-mec.webp"
     ];
 
-    // =========================================================================
-    // MAPEAMENTO ATUALIZADO (Suporta IDs do banco e variações de slug)
-    // =========================================================================
+    // Mapeamento por ID do banco e Slugs comuns
     const galeriaProdutos = {
-        // Mapeamento por ID do banco
         "28": fotosCadernetaBege,
         "29": fotosCadernetaPreto,
         "33": fotosBloquinho,
 
-        // Mapeamento por Slug
         "caderneta-bege": fotosCadernetaBege,
         "caderneta-preto": fotosCadernetaPreto,
         "caderneta-preta": fotosCadernetaPreto,
@@ -50,9 +43,23 @@ document.addEventListener("DOMContentLoaded", function () {
     const cards = document.querySelectorAll(".card-produto");
 
     cards.forEach(function (card) {
-        // Busca a galeria pelo data-produto ou pelo id
-        const chaveProduto = card.dataset.produto || card.dataset.id;
-        const fotos = galeriaProdutos[chaveProduto] || [];
+        const idProduto = (card.dataset.id || "").trim();
+        const slugProduto = (card.dataset.produto || "").toLowerCase().trim();
+
+        // Tenta buscar por ID, depois por Slug
+        let fotos = galeriaProdutos[idProduto] || galeriaProdutos[slugProduto] || [];
+
+        // Fallback por palavra-chave caso o slug do banco seja diferente
+        if (fotos.length === 0) {
+            if (slugProduto.includes("bloqu") || idProduto === "33") {
+                fotos = fotosBloquinho;
+            } else if (slugProduto.includes("bege") || idProduto === "28") {
+                fotos = fotosCadernetaBege;
+            } else if (slugProduto.includes("pret") || idProduto === "29") {
+                fotos = fotosCadernetaPreto;
+            }
+        }
+
         const img = card.querySelector(".imagem-produto img");
         const btnEsq = card.querySelector(".seta-esquerda");
         const btnDir = card.querySelector(".seta-direita");

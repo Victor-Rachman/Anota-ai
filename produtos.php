@@ -57,7 +57,7 @@ $produtos = $select->fetchAll(PDO::FETCH_ASSOC);
                 $estoque_atual = $p['estoque'];
                 $esgotado      = $estoque_atual <= 0;
             ?>
-            <article class="card-produto" data-produto="<?= $slug ?>" data-nome="<?= htmlspecialchars($nome) ?>" data-preco="<?= number_format($preco, 2, '.', '') ?>">
+            <article class="card-produto" data-id="<?= $id ?>" data-produto="<?= $slug ?>" data-nome="<?= htmlspecialchars($nome) ?>" data-preco="<?= number_format($preco, 2, '.', '') ?>">
                 <div class="imagem-produto">
                     <?php if ($esgotado): ?>
                         <span class="badge-esgotado">Esgotado</span>
