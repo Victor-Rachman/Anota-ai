@@ -9,7 +9,7 @@
 
     <!-- PAINEL DO ADMINISTRADOR -->
 
-    <?php if (isset($_SESSION['CarvalhosUnidos']) && $_SESSION['CarvalhosUnidos'] === true ): ?>
+    <?php if (isset($_SESSION['CarvalhosUnidos']) && $_SESSION['CarvalhosUnidos'] === true): ?>
 
         <section class="painel-admin">
 
@@ -18,68 +18,86 @@
                 <p>Acesse rapidamente as áreas de gerenciamento.</p>
             </header>
 
-           <div class="botoes-admin">
+            <div class="botoes-admin">
 
-    <a href="<?= $url_ini ?>usuarios/usuarios.php" class="botao-admin">
+                <a href="<?= $url_ini ?>usuarios/usuarios.php" class="botao-admin">
 
-        <span class="icone-admin">
+                    <span class="icone-admin">
 
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="12" cy="8" r="3.5"></circle>
-                <path d="M5 20c0-3.5 2.8-6 7-6s7 2.5 7 6"></path>
-            </svg>
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="8" r="3.5"></circle>
+                            <path d="M5 20c0-3.5 2.8-6 7-6s7 2.5 7 6"></path>
+                        </svg>
 
-        </span>
+                    </span>
 
-        <span>
-            <strong>Usuários</strong>
-            <small>Gerenciar usuários</small>
-        </span>
+                    <span>
+                        <strong>Usuários</strong>
+                        <small>Gerenciar usuários</small>
+                    </span>
 
-    </a>
-
-
-    <a href="<?= $url_ini ?>produtos/produtos.php" class="botao-admin">
-
-        <span class="icone-admin">
-
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M20 12.5V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-7.5"></path>
-                <path d="M3 7h18l-2 5H5L3 7Z"></path>
-                <path d="M7 7l1-4h8l1 4"></path>
-            </svg>
-
-        </span>
-
-        <span>
-            <strong>Produtos</strong>
-            <small>Gerenciar produtos</small>
-        </span>
-
-    </a>
+                </a>
 
 
-    <a href="<?= $url_ini ?>entradas/entradas.php" class="botao-admin">
+                <a href="<?= $url_ini ?>produtos/produtos.php" class="botao-admin">
 
-        <span class="icone-admin">
+                    <span class="icone-admin">
 
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M4 7h16v13H4z"></path>
-                <path d="M8 7V4h8v3"></path>
-                <path d="M12 11v6"></path>
-                <path d="M9.5 14.5 12 17l2.5-2.5"></path>
-            </svg>
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M20 12.5V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-7.5"></path>
+                            <path d="M3 7h18l-2 5H5L3 7Z"></path>
+                            <path d="M7 7l1-4h8l1 4"></path>
+                        </svg>
 
-    </span>
+                    </span>
 
-        <span>
-            <strong>Entradas</strong>
-            <small>Gerenciar entradas</small>
-        </span>
+                    <span>
+                        <strong>Produtos</strong>
+                        <small>Gerenciar produtos</small>
+                    </span>
 
-    </a>
+                </a>
 
-</div>
+
+                <a href="<?= $url_ini ?>entradas/entradas.php" class="botao-admin">
+
+                    <span class="icone-admin">
+
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M4 7h16v13H4z"></path>
+                            <path d="M8 7V4h8v3"></path>
+                            <path d="M12 11v6"></path>
+                            <path d="M9.5 14.5 12 17l2.5-2.5"></path>
+                        </svg>
+
+                    </span>
+
+                    <span>
+                        <strong>Entradas</strong>
+                        <small>Gerenciar entradas</small>
+                    </span>
+
+                </a>
+
+                <a href="<?= $url_ini ?>relatorio.php" class="botao-admin">
+                    <span class="icone-admin">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 4C4 3.44772 4.44772 3 5 3H14.5858C14.851 3 15.1054 3.10536 15.2929 3.29289L19.7071 7.70711C19.8946 7.89464 20 8.149 20 8.41421V20C20 20.5523 19.5523 21 19 21H5C4.44772 21 4 20.5523 4 20V4Z"></path>
+                            <path d="M20 8H15V3"></path>
+                            <path d="M7 17V13h0.75C8.44 13 9 13.56 9 14.25v0C9 14.94 8.44 15.5 7.75 15.5H7"></path>
+                            <path d="M11 13h0.5C12.6 13 13.5 13.9 13.5 15s-0.9 2-2 2H11V13z"></path>
+                            <path d="M15.5 17V13h2"></path>
+                            <path d="M15.5 15h1.5"></path>
+                        </svg>
+                    </span>
+                    <span>
+                        <strong>Relatório</strong>
+                        <small>Gerar relatórios de vendas</small>
+                    </span>
+
+                </a>
+
+            </div>
 
         </section>
 
@@ -92,42 +110,42 @@
 
     <section class="banner" aria-label="Destaques da Anota Aí">
 
-    <div class="slide ativo">
-        <img src="img/CupomAnotaAi.webp" alt="Anota Aí - Cupom de desconto">
-    </div>
+        <div class="slide ativo">
+            <img src="img/CupomAnotaAi.webp" alt="Anota Aí - Cupom de desconto">
+        </div>
 
-    <div class="slide ">
-        <img src="img/Banner.webp" alt="Anota Aí - Feita para seus momentos">
-    </div>
+        <div class="slide ">
+            <img src="img/Banner.webp" alt="Anota Aí - Feita para seus momentos">
+        </div>
 
-    <div class="slide">
-        <img src="img/Banner2.webp" alt="Anota Aí - Suas ideias do seu jeito">
-    </div>
+        <div class="slide">
+            <img src="img/Banner2.webp" alt="Anota Aí - Suas ideias do seu jeito">
+        </div>
 
 
-    <div class="indicadores-banner" aria-label="Navegação dos banners">
+        <div class="indicadores-banner" aria-label="Navegação dos banners">
 
-        <button
-            class="indicador-banner ativo"
-            type="button"
-            aria-label="Ir para o banner 1">
-        </button>
+            <button
+                class="indicador-banner ativo"
+                type="button"
+                aria-label="Ir para o banner 1">
+            </button>
 
-        <button
-            class="indicador-banner"
-            type="button"
-            aria-label="Ir para o banner 2">
-        </button>
+            <button
+                class="indicador-banner"
+                type="button"
+                aria-label="Ir para o banner 2">
+            </button>
 
-        <button
-            class="indicador-banner"
-            type="button"
-            aria-label="Ir para o banner 3">
-        </button>
+            <button
+                class="indicador-banner"
+                type="button"
+                aria-label="Ir para o banner 3">
+            </button>
 
-    </div>
+        </div>
 
-</section>
+    </section>
 
 
     <!-- =
@@ -152,8 +170,7 @@
             <button
                 class="seta-produto"
                 id="btnVoltar"
-                aria-label="Produtos anteriores"
-            >
+                aria-label="Produtos anteriores">
                 ❮
             </button>
 
@@ -162,15 +179,13 @@
 
                 <div
                     class="produtos-container"
-                    id="produtos"
-                >
+                    id="produtos">
 
                     <article class="produto">
 
                         <img
                             src="img/produto1.webp"
-                            alt="Caderneta personalizada de Informática"
-                        >
+                            alt="Caderneta personalizada de Informática">
 
                         <h3>Informática</h3>
 
@@ -189,8 +204,7 @@
 
                         <img
                             src="img/produto2-2.webp"
-                            alt="Caderneta personalizada de Mecânica"
-                        >
+                            alt="Caderneta personalizada de Mecânica">
 
                         <h3>Mecânica</h3>
 
@@ -209,8 +223,7 @@
 
                         <img
                             src="img/produto3.webp"
-                            alt="Caderneta personalizada de Eletrônica"
-                        >
+                            alt="Caderneta personalizada de Eletrônica">
 
                         <h3>Eletrônica</h3>
 
@@ -229,8 +242,7 @@
 
                         <img
                             src="img/produto4-2.webp"
-                            alt="Caderneta personalizada"
-                        >
+                            alt="Caderneta personalizada">
 
                         <h3>Modelo base</h3>
 
@@ -252,8 +264,7 @@
             <button
                 class="seta-produto"
                 id="btnAvancar"
-                aria-label="Próximos produtos"
-            >
+                aria-label="Próximos produtos">
                 ❯
             </button>
 
@@ -307,8 +318,7 @@
             <iframe
                 src="https://www.youtube.com/embed/VIDEO_AQUI"
                 title="Vídeo de apresentação da Anota Aí"
-                allowfullscreen
-            >
+                allowfullscreen>
             </iframe>
 
         </div>
