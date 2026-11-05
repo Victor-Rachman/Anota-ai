@@ -1,9 +1,4 @@
 <?php
-
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
-error_reporting(E_ALL);
-
    include "_header.php";
 ?>
 
@@ -12,13 +7,15 @@ error_reporting(E_ALL);
   
     $mensagem = "";
     if ( $_POST ) {
-      $conn = conecta();
+        //pega o email do usuario e senha pra fazer token     
+         $conn = conecta();
       $email = $_POST['email'];
       $select = $conn->prepare("SELECT nome, senha FROM usuario WHERE email=:email AND excluido = FALSE");
       $select->bindParam(':email', $email);
       $select->execute();
       $linha = $select->fetch();
 
+      //verifica se o usuario existe e manda um email
       if ($linha) {
          $token = $linha['senha'];
 
@@ -54,7 +51,7 @@ error_reporting(E_ALL);
 ?>
 
 <main>
-    <?php if ($mensagem == ""): ?>
+    <?php if ($mensagem == ""): ?> //se nao ha msg, logo faca o formulario
 
         <form action="" method="post" class="form-recuperar">
 
@@ -79,7 +76,7 @@ error_reporting(E_ALL);
 
         </form>
 
-    <?php else: ?>
+    <?php else: ?> //se a msg, mostre-a
 
         <div class="mensagem-recuperar">
             <?= htmlspecialchars($mensagem) ?>

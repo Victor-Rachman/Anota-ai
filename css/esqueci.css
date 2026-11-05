@@ -1,7 +1,7 @@
 
-/* ========================================
+/* 
    RECUPERAÇÃO DE SENHA
-======================================== */
+ */
 
 /* ÁREA PRINCIPAL DO FORMULÁRIO */
 
@@ -109,9 +109,9 @@ main:has(.form-recuperar) {
     transform: translateY(0);
 }
 
-/* ========================================
+/* 
    MENSAGEM DE RETORNO
-======================================== */
+ */
 
 main:has(.mensagem-recuperar) {
     min-height: 75vh;
@@ -176,9 +176,9 @@ main:has(.mensagem-recuperar) {
     }
 }
 
-/* ========================================
+/* 
    RESPONSIVIDADE
-======================================== */
+ */
 
 @media (max-width: 480px) {
 

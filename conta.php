@@ -32,9 +32,9 @@ if (!$usuario) {
 }
 
 
-// ===============================
+// 
 // SALVAR ALTERAÇÕES
-// ===============================
+// 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $novoNome = trim($_POST['nome'] ?? '');
@@ -48,9 +48,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         $imagem = $usuario['imagem'];
 
-        // ===============================
+        // 
         // UPLOAD DA FOTO
-        // ===============================
+        // 
         if (
             isset($_FILES['imagem']) &&
             $_FILES['imagem']['error'] === UPLOAD_ERR_OK
@@ -122,9 +122,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
 
-        // ===============================
+        // 
         // ATUALIZA BANCO
-        // ===============================
+        // 
         if ($mensagem === "") {
 
             $sql = "UPDATE usuario
