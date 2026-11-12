@@ -244,9 +244,8 @@
                     <article class="produto">
 
                         <img
-                            <<<<<<< HEAD
-                            src="img/produto3.webp"=======src="img/blc-ele.webp">>>>>>> main
-                        alt="Caderneta personalizada de Eletrônica">
+                            src="img/blc-ele.webp"
+                            alt="Caderneta personalizada de Eletrônica">
 
                         <h3>Eletrônica</h3>
 
@@ -338,11 +337,9 @@
 
         <div class="video-container">
             <iframe
-                <<<<<<< HEAD
-                src="https://www.youtube.com/embed/VIDEO_AQUI"
-                title="Vídeo de apresentação da Anota Aí"=======src="https://www.youtube.com/embed/pX-5XrZwdJ4"
+                src="https://www.youtube.com/embed/pX-5XrZwdJ4"
                 title="Vídeo do YouTube"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">>>>>>> main
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowfullscreen>
             </iframe>
         </div>
