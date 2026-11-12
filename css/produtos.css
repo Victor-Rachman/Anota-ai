@@ -503,6 +503,7 @@
     transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+<<<<<<< HEAD
 /* Estado intermediário durante a troca de foto no card */
 .img-card-principal.trocando-imagem {
   opacity: 0.15;
@@ -525,6 +526,58 @@
 .imagem-modal.trocando-imagem {
   opacity: 0.15;
   transform: scale(0.96);
+=======
+/* 
+   RODAPÉ DO CARD
+ */
+
+.card-produto {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* 
+   ÁREA DAS CORES
+ */
+
+.opcoes-cor {
+    position: absolute;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    z-index: 5;
+}
+
+
+/* 
+   BOLINHAS DE COR
+ */
+
+.opcao-cor {
+    width: 18px;
+    height: 18px;
+
+    border-radius: 50%;
+
+    border: 2px solid #ffffff;
+
+    box-shadow:
+        0 1px 4px rgba(0, 0, 0, 0.25);
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+>>>>>>> main
 }
 
 /* SELEÇÃO DE ADESIVO */
@@ -542,6 +595,7 @@
   color: var(--verde-escuro, #2d4a3e);
 }
 
+<<<<<<< HEAD
 .grupo-adesivos {
   display: flex;
   gap: 6px;
@@ -574,3 +628,163 @@
   color: #ffffff;
   font-weight: 600;
 }
+=======
+
+/* 
+   ÁREA INFERIOR DO CARD
+ */
+
+.info-produto {
+    position: relative;
+
+    min-height: 185px;
+
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* 
+   PREÇO
+ */
+
+.info-produto .preco {
+    margin-top: auto;
+}
+
+
+/* 
+   BOTÕES
+ */
+
+.info-produto .acoes-produto {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 14px;
+}
+
+
+/* 
+   RESPONSIVIDADE
+ */
+
+@media (max-width: 900px) {
+
+    .opcoes-cor {
+        bottom: 20px;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .opcoes-cor {
+        bottom: 18px;
+    }
+
+    .opcao-cor {
+        width: 17px;
+        height: 17px;
+    }
+
+}
+
+
+@media (max-width: 400px) {
+
+    .opcoes-cor {
+        gap: 6px;
+        bottom: 16px;
+    }
+
+    .opcao-cor {
+        width: 16px;
+        height: 16px;
+    }
+
+}
+
+/* 
+   SETAS DE NAVEGAÇÃO DE IMAGEM NO CARD
+ */
+
+.imagem-produto {
+    position: relative;
+}
+
+.seta-card {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    
+    width: 32px;
+    height: 32px;
+    
+    border: none;
+    border-radius: 50%;
+    
+    background: rgba(255, 255, 255, 0.85);
+    color: #333;
+    
+    font-size: 16px;
+    line-height: 1;
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    cursor: pointer;
+    z-index: 10;
+    
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    transition: background 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+}
+
+.seta-card:hover {
+    background: #ffffff;
+    transform: translateY(-50%) scale(1.1);
+}
+
+.seta-esquerda {
+    left: 8px;
+}
+
+.seta-direita {
+    right: 8px;
+}
+
+/* 
+   BADGES FLUTUANTES DE ESTOQUE
+ */
+
+.badge-estoque,
+.badge-esgotado {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 8;
+
+    padding: 5px 11px;
+    border-radius: 20px;
+
+    font-size: 11px;
+    font-weight: 600;
+    font-family: var(--fonte-texto);
+    line-height: 1;
+
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.badge-estoque {
+    background-color: var(--verde-escuro, #2d4a3e);
+    color: #ffffff;
+}
+
+.badge-esgotado {
+    background-color: #6b7280;
+    color: #ffffff;
+}
+>>>>>>> main

@@ -1,5 +1,7 @@
-<?php 
+                                     <?php 
   include "_header.php";
+
+  $mensagem = "";
 ?>
 
 <?php
@@ -16,7 +18,7 @@
 
        $mensagem = "";
        
-       // recupera o email salvo como var sessao em esqueci.php       
+       // recupera o email salvo como var sessao em esqueci.php resenha   
           $token = $_GET['token'] ?? '';       
           $email = $_SESSION[$token] ?? null;
           unset($_SESSION['token']);
@@ -59,23 +61,37 @@
   }
 ?>
 
+<link rel="stylesheet" href="<?= $url_ini ?>css/redefinir.css">
+
 <?php if($mensagem == "") :?>
-<main>
-     <h3>Redefinir a senha</h3>
-     <form action='' method='post'>  
-          Senha<br>
-          <input type='password' name='senha1'><br>
-          Redigite a senha<br>
-          <input type='password' name='senha2'><br>    
-          <input type='submit' value='Alterar'>
-     </form>
+
+<main class="pagina-redefinir">
+    <div class="cartao-redefinir">
+        <h3>Redefinir a senha</h3>
+
+        <p>Digite sua nova senha nos dois campos abaixo.</p>
+
+        <form action='' method='post'>
+            <label for="senha1">Nova senha</label>
+            <input type="password" id="senha1" name="senha1" required>
+
+            <label for="senha2">Redigite a senha</label>
+            <input type="password" id="senha2" name="senha2" required>
+
+            <input type="submit" value="Alterar senha">
+        </form>
+    </div>
 </main>
 
 <?php else: ?>
- <p> <main><?= $mensagem ?> </main></p>
+
+<main class="pagina-redefinir">
+    <div class="mensagem-redefinir">
+        <?= $mensagem ?>
+    </div>
+</main>
 
 <?php endif; ?>
-
 
 <?php
   include "_rodape.php";       

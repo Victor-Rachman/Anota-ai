@@ -32,9 +32,9 @@ if (!$usuario) {
 }
 
 
-// ===============================
+// 
 // SALVAR ALTERAÇÕES
-// ===============================
+// 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $novoNome = trim($_POST['nome'] ?? '');
@@ -48,9 +48,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         $imagem = $usuario['imagem'];
 
-        // ===============================
+        // 
         // UPLOAD DA FOTO
-        // ===============================
+        // 
         if (
             isset($_FILES['imagem']) &&
             $_FILES['imagem']['error'] === UPLOAD_ERR_OK
@@ -122,9 +122,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
 
-        // ===============================
+        // 
         // ATUALIZA BANCO
-        // ===============================
+        // 
         if ($mensagem === "") {
 
             $sql = "UPDATE usuario
@@ -163,6 +163,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 <link rel="stylesheet" href="<?= $url_ini ?>css/conta.css">
 <link rel="stylesheet" href="<?= $url_ini ?>css/responsividade.css">
+<script src="js/telefone.js" defer></script>
 
 <main class="pagina-conta">
 
@@ -244,20 +245,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 
             <div class="form-grupo">
-
-                <label for="telefone">Telefone</label>
-
-                <input 
-                  type="tel" 
-                  id="telefone" 
-                  name="telefone" 
-                  placeholder="(14) 99919-1991" 
-                  pattern="\([1-9]{2}\) 9[0-9]{4}-[0-9]{4}" 
-                  title="Digite um telefone válido no formato (XX) XXXXX-XXXX"
-                  maxlength="15" 
-                >
-
+            <label for="telefone">Telefone</label>
+            <input
+                type="tel"
+                id="telefone"
+                name="telefone"
+                placeholder="(14) 99999-9999"
+                inputmode="numeric"
+                maxlength="15"
+                autocomplete="tel"
+                required
+                pattern="\(\d{2}\)\s\d{4,5}-\d{4}"
+                title="Digite o telefone completo no formato (XX) XXXXX-XXXX">
             </div>
+
 
 
             <button type="submit" class="btn-salvar">

@@ -417,26 +417,31 @@ function fecha_sessao()
 
 function EnviaEmail($titulo, $texto, $destino)
 {
-  $mail = new PHPMailer(true);
+  try{
+    $mail = new PHPMailer(true);
 
-  $mail->isSMTP();
-  $mail->Host       = 'smtp.gmail.com';
-  $mail->SMTPAuth   = true;
-  $mail->Username   = 'anotaai.original@gmail.com';
-  $mail->Password   = 'gikr ivox enrn clsw';
-  $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
-  $mail->Port       = 587;
-  $mail->CharSet    = 'UTF-8';
-
-
-  $mail->setFrom('anotaai.original@gmail.com', 'Anota ai');
-  $mail->addAddress($destino, "Usuario");
+    $mail->isSMTP();
+    $mail->Host       = 'smtp.gmail.com';
+    $mail->SMTPAuth   = true;
+    $mail->Username   = 'anotaai.original@gmail.com';
+    $mail->Password   = 'gikr ivox enrn clsw';
+    $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
+    $mail->Port       = 587;
+    $mail->CharSet    = 'UTF-8';
 
 
-  $mail->isHTML(true);
-  $mail->Subject = $titulo;
-  $mail->Body    = $texto;
-  $mail->AltBody = 'E-mail Anota-ai';
+    $mail->setFrom('anotaai.original@gmail.com', 'Anota ai');
+    $mail->addAddress($destino, "Usuario");
 
-  $mail->send();
+
+    $mail->isHTML(true);
+    $mail->Subject = $titulo;
+    $mail->Body    = $texto;
+    $mail->AltBody = 'E-mail Anota-ai';
+
+    $mail->send();
+  }catch(Exception $e){
+
+  }
+
 }

@@ -275,6 +275,7 @@
   white-space: nowrap;
 }
 
+<<<<<<< HEAD
 /* INFORMAÇÕES ADICIONAIS */
 .informacoes-adicionais {
   background-color: rgba(242, 237, 226, 0.5);
@@ -282,6 +283,14 @@
   border-radius: 6px;
   padding: 12px 14px;
   margin-top: 12px;
+=======
+/*Informções adicionais*/
+.informacoes-adicionais {
+  background-color: rgba(242, 237, 226, 0.5); /* Fundo bege suave */
+  border-left: 3px solid var(--verde-escuro); /* Detalhe lateral verde */
+  border-radius: 6px;
+  padding: 12px 14px;
+  margin-top: 12px; /* Aumentado para afastar do botão acima */
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -299,6 +308,127 @@
 
 .informacoes-adicionais p::before {
   content: "•";
+  color: var(--terracotta);
+  font-weight: bold;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+/* Cupom */
+
+.cupom-desconto {
+>>>>>>> main
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.informacoes-adicionais p {
+  font-size: 0.98rem;
+  color: var(--verde-escuro);
+  line-height: 1.45;
+  margin: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+<<<<<<< HEAD
+.informacoes-adicionais p::before {
+  content: "•";
+=======
+.cupom-desconto input:focus {
+  border-color: var(--terracotta);
+
+  background-color: var(--branco);
+}
+
+.cupom-desconto button {
+  flex-shrink: 0;
+
+  padding: 8px 16px;
+
+  background-color: var(--verde-escuro);
+
+  color: var(--branco);
+
+  border: none;
+
+  border-radius: 20px;
+
+  font-size: 0.8rem;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: background-color 0.2s ease;
+}
+
+.cupom-desconto button:hover {
+  background-color: var(--terracotta);
+}
+
+/* Divisor */
+
+.divisor-resumo {
+  border: none;
+
+  border-top: 1px solid var(--bege);
+
+  margin: 16px 0;
+}
+
+/* Total */
+
+.linha-resumo.total {
+  font-size: 1.15rem;
+
+  font-weight: 600;
+
+  color: var(--verde-escuro);
+
+  margin-bottom: 5px;
+}
+
+/* Finalizar */
+
+.btn-finalizar {
+  width: 100%;
+
+  padding: 12px;
+
+  background-color: var(--terracotta);
+
+  color: var(--branco);
+
+  border: none;
+
+  border-radius: 25px;
+
+  font-size: 0.95rem;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+
+  margin-bottom: 12px;
+}
+
+.btn-finalizar:hover {
+  background-color: var(--verde-escuro);
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.link-continuar {
+  display: block;
+
+  text-align: center;
+
+>>>>>>> main
   color: var(--terracotta);
   font-weight: bold;
   font-size: 1rem;

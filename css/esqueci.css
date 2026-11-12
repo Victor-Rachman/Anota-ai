@@ -1,5 +1,9 @@
 
-/* RECUPERAÇÃO DE SENHA */
+/* 
+   RECUPERAÇÃO DE SENHA
+ */
+
+/* ÁREA PRINCIPAL DO FORMULÁRIO */
 
 main:has(.form-recuperar) {
     min-height: 75vh;
@@ -11,19 +15,22 @@ main:has(.form-recuperar) {
     box-sizing: border-box;
 }
 
+/* FORMULÁRIO */
+
 .form-recuperar {
     width: 100%;
     max-width: 460px;
     padding: 44px 32px 36px;
     background-color: #FFFFFF;
-    border-radius: 18px;
-    box-shadow: 0 10px 35px rgba(44, 44, 44, 0.08);
+    border: 1px solid rgba(167, 181, 156, 0.25);
+    border-radius: 20px;
+    box-shadow: 0 12px 35px rgba(44, 44, 44, 0.08);
     box-sizing: border-box;
     font-family: 'Montserrat', sans-serif;
 }
 
 .form-recuperar h1 {
-    margin: 0 0 10px;
+    margin: 0 0 12px;
     color: #6E775C;
     font-family: 'Playfair Display', serif;
     font-size: 32px;
@@ -36,7 +43,7 @@ main:has(.form-recuperar) {
     margin: 0 0 30px;
     color: #8A8A80;
     font-size: 14px;
-    line-height: 1.6;
+    line-height: 1.7;
     text-align: center;
 }
 
@@ -55,10 +62,10 @@ main:has(.form-recuperar) {
 
 .form-recuperar input[type="email"] {
     width: 100%;
-    min-height: 44px;
+    min-height: 46px;
     padding: 12px 14px;
     border: 1px solid #E7B9B2;
-    border-radius: 9px;
+    border-radius: 10px;
     outline: none;
     background-color: #FCFAF7;
     color: #2C2C2C;
@@ -79,7 +86,7 @@ main:has(.form-recuperar) {
 
 .form-recuperar input[type="submit"] {
     width: 100%;
-    min-height: 44px;
+    min-height: 46px;
     margin-top: 4px;
     padding: 12px 18px;
     border: none;
@@ -95,41 +102,95 @@ main:has(.form-recuperar) {
 
 .form-recuperar input[type="submit"]:hover {
     background-color: #AD6549;
-    transform: translateY(-1px);
+    transform: translateY(-2px);
 }
 
 .form-recuperar input[type="submit"]:active {
     transform: translateY(0);
 }
 
-/* MENSAGENS */
+/* 
+   MENSAGEM DE RETORNO
+ */
 
-.mensagem-recuperar {
-    width: 100%;
-    max-width: 460px;
-    padding: 20px 24px;
-    border-radius: 14px;
-    background-color: #FFFFFF;
-    box-shadow: 0 10px 35px rgba(44, 44, 44, 0.08);
-    color: #6E775C;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 14px;
-    line-height: 1.7;
-    text-align: center;
+main:has(.mensagem-recuperar) {
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    background-color: #F2EDE2;
     box-sizing: border-box;
 }
 
-/* CELULAR */
+/* CARTÃO DA MENSAGEM */
+
+.mensagem-recuperar {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    padding: 48px 36px 42px;
+    margin: 0 auto;
+    overflow: hidden;
+
+    background-color: #FFFFFF;
+    border: 1px solid rgba(167, 181, 156, 0.35);
+    border-radius: 24px;
+
+    box-shadow: 0 15px 45px rgba(44, 44, 44, 0.08);
+
+    color: #6E775C;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    line-height: 1.8;
+    text-align: center;
+    overflow-wrap: anywhere;
+    box-sizing: border-box;
+
+    animation: aparecerMensagem 0.5s ease-out;
+}
+
+/* DETALHE VERDE NA PARTE SUPERIOR */
+
+.mensagem-recuperar::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background-color: #A7B59C;
+}
+
+/* ANIMAÇÃO DE ENTRADA */
+
+@keyframes aparecerMensagem {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 
+   RESPONSIVIDADE
+ */
 
 @media (max-width: 480px) {
-    main:has(.form-recuperar) {
+
+    main:has(.form-recuperar),
+    main:has(.mensagem-recuperar) {
         min-height: 70vh;
         padding: 28px 16px;
     }
 
     .form-recuperar {
         padding: 36px 24px 30px;
-        border-radius: 16px;
+        border-radius: 18px;
     }
 
     .form-recuperar h1 {
@@ -138,5 +199,23 @@ main:has(.form-recuperar) {
 
     .form-recuperar .subtitulo-recuperar {
         margin-bottom: 26px;
+    }
+
+    .mensagem-recuperar {
+        padding: 38px 24px 32px;
+        border-radius: 20px;
+        font-size: 14px;
+    }
+}
+
+/* RESPEITAR A PREFERÊNCIA POR MENOS ANIMAÇÕES */
+
+@media (prefers-reduced-motion: reduce) {
+    .mensagem-recuperar {
+        animation: none;
+    }
+
+    .form-recuperar input[type="submit"] {
+        transition: none;
     }
 }

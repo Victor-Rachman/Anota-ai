@@ -97,6 +97,21 @@
 
                 </a>
 
+
+                <a href="<?= $url_ini ?>dashboard.php" class="botao-admin">
+                    <span class="icone-admin">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M9 11l3 3L22 4"></path>
+                            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                        </svg>
+                    </span>
+                    <span>
+                        <strong>Confirmar Pedidos</strong>
+                        <small>Retirada e baixa de estoque</small>
+                    </span>
+                </a>
+
+
             </div>
 
         </section>
@@ -111,7 +126,7 @@
     <section class="banner" aria-label="Destaques da Anota Aí">
 
         <div class="slide ativo">
-            <img src="img/CupomAnotaAi.webp" alt="Anota Aí - Cupom de desconto">
+            <img src="img/cupom-anotaai.webp" alt="Anota Aí - Cupom de desconto">
         </div>
 
         <div class="slide ">
@@ -121,7 +136,9 @@
         <div class="slide">
             <img src="img/Banner2.webp" alt="Anota Aí - Suas ideias do seu jeito">
         </div>
-
+        <div class="slide">
+            <img src="img/bannerBlocos.webp" alt="Anota Aí - Blocos">
+        </div>
 
         <div class="indicadores-banner" aria-label="Navegação dos banners">
 
@@ -143,8 +160,13 @@
                 aria-label="Ir para o banner 3">
             </button>
 
-        </div>
+            <button
+                class="indicador-banner"
+                type="button"
+                aria-label="Ir para o banner 4">
+            </button>
 
+        </div>
     </section>
 
 
@@ -222,8 +244,9 @@
                     <article class="produto">
 
                         <img
-                            src="img/produto3.webp"
-                            alt="Caderneta personalizada de Eletrônica">
+                            <<<<<<< HEAD
+                            src="img/produto3.webp"=======src="img/blc-ele.webp">>>>>>> main
+                        alt="Caderneta personalizada de Eletrônica">
 
                         <h3>Eletrônica</h3>
 
@@ -241,7 +264,7 @@
                     <article class="produto">
 
                         <img
-                            src="img/produto4-2.webp"
+                            src="img/preto.webp"
                             alt="Caderneta personalizada">
 
                         <h3>Modelo base</h3>
@@ -314,13 +337,14 @@
 
 
         <div class="video-container">
-
             <iframe
+                <<<<<<< HEAD
                 src="https://www.youtube.com/embed/VIDEO_AQUI"
-                title="Vídeo de apresentação da Anota Aí"
+                title="Vídeo de apresentação da Anota Aí"=======src="https://www.youtube.com/embed/pX-5XrZwdJ4"
+                title="Vídeo do YouTube"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">>>>>>> main
                 allowfullscreen>
             </iframe>
-
         </div>
 
     </section>
