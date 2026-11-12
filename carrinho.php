@@ -369,7 +369,7 @@ $total_final = max(0, $subtotal_bruto - $desconto);
                                 <div class="controle-qtd">
                                     <a href="carrinho.php?operacao=DESCRECE&id_produto=<?= $item['id_produto'] ?>" class="btn-qtd" style="text-decoration:none;">-</a>
                                     <input type="text" class="input-qtd" value="<?= $item['quantidade'] ?>" readonly>
-                                    
+
                                     <?php if ($atingiu_limite_estoque): ?>
                                         <span class="btn-qtd" style="opacity: 0.4; cursor: not-allowed; text-decoration:none;" title="Estoque máximo atingido">+</span>
                                     <?php else: ?>
