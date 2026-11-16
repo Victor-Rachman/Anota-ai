@@ -41,8 +41,15 @@ if (!isset($_SESSION['estoqueMinimo'])) {
 function conecta($params = "")
 // declare dessa forma pra poder omitir o parametro
 {
-  if ($params == "") {  // se a string nao chegou, use essa:
-    $params = "pgsql:host=projetoscti.com.br;port=54432;dbname=loja5a;user=loja5a;password=YtjCSCZAWT5f3N24";
+  if ($params == "") {
+    $host = getenv('DB_HOST') ?: 'localhost';
+    $port = getenv('DB_PORT') ?: '5432';
+    $dbname = getenv('DB_NAME') ?: 'ecommerc_db';
+    $user = getenv('DB_USER') ?: 'postgres';
+    $password = getenv("DB_PASS")  ?: '';
+
+    // se a string nao chegou, use essa:
+    $params = "pgsql:host={$host};port={$port};dbname={$dbname};user={$user};password={$password}";
   }
 
   try {
@@ -417,7 +424,7 @@ function fecha_sessao()
 
 function EnviaEmail($titulo, $texto, $destino)
 {
-  try{
+  try {
     $mail = new PHPMailer(true);
 
     $mail->isSMTP();
@@ -440,8 +447,6 @@ function EnviaEmail($titulo, $texto, $destino)
     $mail->AltBody = 'E-mail Anota-ai';
 
     $mail->send();
-  }catch(Exception $e){
-
+  } catch (Exception $e) {
   }
-
 }

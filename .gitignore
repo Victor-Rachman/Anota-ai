@@ -1,0 +1,13 @@
+# Credenciais do banco
+.env
+*.env
+!.env.example
+
+# Backups ou dumps manuais do banco (evita vazar dados reais do servidor)
+*.sql
+*.dump
+*.bak
+
+# Dependências e arquivos temporários (mantenha apenas os da sua stack)
+vendor/
+PHPMailer-master/
