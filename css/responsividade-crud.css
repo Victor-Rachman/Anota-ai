@@ -1,0 +1,750 @@
+/* 
+   RESPONSIVIDADE DOS CRUDS
+   Anota Aí
+    */
+
+
+/* 
+   CONFIGURAÇÃO GERAL
+    */
+
+/*
+   Impede que o conteúdo do CRUD aumente a largura
+   total da página e empurre o menu lateral.
+*/
+main {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow-x: auto;
+    overflow-y: visible;
+    box-sizing: border-box;
+}
+
+
+/*
+   Evita que o body crie uma barra horizontal geral.
+   O scroll horizontal, quando necessário, fica somente
+   dentro do conteúdo do CRUD.
+*/
+body {
+    min-width: 0 !important;
+    overflow-x: hidden;
+}
+
+
+/* 
+   TABELAS
+    */
+
+main > table {
+    width: 100%;
+    max-width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+
+    background-color: #ffffff;
+
+    border-radius: 14px;
+    overflow: hidden;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+
+    table-layout: fixed;
+
+    margin: 20px 0;
+}
+
+
+/* Cabeçalho da tabela */
+
+main > table th {
+    background-color: #a7b59c;
+    color: #2c2c2c;
+
+    font-weight: 600;
+    text-align: left;
+
+    padding: 16px 14px;
+
+    border: 1px solid rgba(45, 74, 62, 0.15);
+
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+
+/* Células */
+
+main > table td {
+    padding: 14px;
+
+    border: 1px solid #d9ded9;
+
+    color: #2c2c2c;
+
+    vertical-align: middle;
+
+    overflow-wrap: anywhere;
+    word-break: break-word;
+
+    max-width: 0;
+}
+
+
+/* Efeito ao passar o mouse */
+
+main > table tbody tr:hover,
+main > table tr:hover {
+    background-color: #f8f7f3;
+}
+
+
+/* 
+   IMAGENS DENTRO DA TABELA
+    */
+
+main > table img {
+    width: 80px;
+    height: 80px;
+
+    object-fit: cover;
+
+    border-radius: 10px;
+
+    border: 1px solid #d9ded9;
+
+    display: block;
+}
+
+
+/* 
+   LINKS / BOTÕES DE AÇÃO
+     */
+
+main > table a {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 58px;
+    min-height: 36px;
+
+    padding: 7px 12px;
+
+    margin: 2px;
+
+    border-radius: 9px;
+
+    text-decoration: none;
+
+    font-weight: 500;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+/* Botão Editar */
+
+main > table a[href*="alterar"],
+main > table a[href*="editar"],
+main > table a[href*="edit"] {
+    background-color: #e7ece3;
+    color: #59684f;
+
+    border: 1px solid #cbd5c5;
+}
+
+
+/* Botão Excluir */
+
+main > table a[href*="excluir"],
+main > table a[href*="deletar"],
+main > table a[href*="delete"],
+main > table a[href*="del"] {
+    background-color: #fff1eb;
+    color: #b85c43;
+
+    border: 1px solid #efcfc3;
+}
+
+
+/* Hover dos botões */
+
+main > table a:hover {
+    transform: translateY(-1px);
+}
+
+
+/* 
+   BOTÃO ADICIONAR
+    */
+
+main > table + a,
+main > a {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 11px 18px;
+
+    margin: 10px 0 20px;
+
+    border-radius: 10px;
+
+    background-color: #6e775c;
+    color: #ffffff;
+
+    text-decoration: none;
+
+    font-weight: 600;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+main > table + a:hover,
+main > a:hover {
+    background-color: #596249;
+
+    transform: translateY(-1px);
+}
+
+
+/* 
+   FORMULÁRIOS DOS CRUDS
+    */
+
+main > form {
+    width: 100%;
+    max-width: 700px;
+
+    margin: 25px auto;
+
+    padding: 25px;
+
+    box-sizing: border-box;
+
+    background-color: #ffffff;
+
+    border-radius: 16px;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+
+/* Grupos do formulário */
+
+main > form .form-grupo,
+main > form .form-group {
+    width: 100%;
+
+    margin-bottom: 18px;
+}
+
+
+/* Labels */
+
+main > form label {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: #2c2c2c;
+
+    font-weight: 600;
+}
+
+
+/* Inputs */
+
+main > form input,
+main > form select,
+main > form textarea {
+    width: 100%;
+
+    box-sizing: border-box;
+
+    padding: 11px 13px;
+
+    border: 1px solid #cfd5ce;
+
+    border-radius: 9px;
+
+    background-color: #ffffff;
+
+    color: #2c2c2c;
+
+    font-family: inherit;
+
+    font-size: 0.95rem;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+/* Foco */
+
+main > form input:focus,
+main > form select:focus,
+main > form textarea:focus {
+    border-color: #a7b59c;
+
+    box-shadow: 0 0 0 3px rgba(167, 181, 156, 0.2);
+}
+
+
+/* Textarea */
+
+main > form textarea {
+    min-height: 120px;
+
+    resize: vertical;
+}
+
+
+/* Botão do formulário */
+
+main > form button,
+main > form input[type="submit"] {
+    width: auto;
+
+    min-width: 120px;
+
+    padding: 11px 18px;
+
+    border: none;
+
+    border-radius: 9px;
+
+    background-color: #6e775c;
+
+    color: #ffffff;
+
+    font-family: inherit;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+main > form button:hover,
+main > form input[type="submit"]:hover {
+    background-color: #596249;
+
+    transform: translateY(-1px);
+}
+
+
+/* 
+   IMAGENS DOS FORMULÁRIOS
+    */
+
+main > form img {
+    max-width: 150px;
+
+    height: auto;
+
+    border-radius: 10px;
+
+    border: 1px solid #d9ded9;
+
+    margin: 10px 0;
+}
+
+
+/* 
+   TABLET
+    */
+
+@media (max-width: 1024px) {
+
+    main {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+
+    main > table {
+        font-size: 0.92rem;
+    }
+
+
+    main > table th,
+    main > table td {
+        padding: 11px 9px;
+    }
+
+
+    main > table img {
+        width: 65px;
+        height: 65px;
+    }
+
+
+    main > form {
+        max-width: 90%;
+    }
+}
+
+
+/* 
+   CELULAR
+    */
+
+@media (max-width: 768px) {
+
+    /*
+       O main continua limitado à largura da tela.
+       Isso impede que a tabela empurre o menu.
+    */
+    main {
+        width: 100% !important;
+        max-width: 100% !important;
+
+        min-width: 0 !important;
+
+        box-sizing: border-box;
+
+        overflow-x: hidden;
+    }
+
+
+    /* 
+       TABELA COMO CARDS
+        */
+
+    main > table {
+        width: 100%;
+
+        display: block;
+
+        box-shadow: none;
+
+        background-color: transparent;
+
+        border: none;
+
+        margin: 15px 0;
+    }
+
+
+    /* Cabeçalho */
+
+    main > table thead {
+        display: none;
+    }
+
+
+    /* Caso a tabela não tenha THEAD */
+
+    main > table > tbody,
+    main > table > tr {
+        display: block;
+
+        width: 100%;
+    }
+
+
+    /* Primeira linha usada como cabeçalho */
+
+    main > table > tr:first-child {
+        display: none;
+    }
+
+
+    /* Cada registro vira um card */
+
+    main > table tr {
+        margin-bottom: 16px;
+
+        padding: 14px;
+
+        background-color: #ffffff;
+
+        border: 1px solid #d9ded9;
+
+        border-radius: 14px;
+
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+
+        box-sizing: border-box;
+    }
+
+
+    /* Células */
+
+    main > table td {
+        display: block;
+
+        width: 100% !important;
+
+        max-width: 100% !important;
+
+        box-sizing: border-box;
+
+        padding: 9px 4px;
+
+        border: none;
+
+        border-bottom: 1px solid #eeeeee;
+
+        text-align: left;
+
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+
+    main > table td:last-child {
+        border-bottom: none;
+    }
+
+
+    /* Imagens */
+
+    main > table img {
+        width: 70px;
+
+        height: 70px;
+
+        margin: 5px 0;
+    }
+
+
+    /* 
+       BOTÕES DE AÇÃO
+        */
+
+    main > table td:last-child {
+        display: flex;
+
+        flex-wrap: wrap;
+
+        gap: 8px;
+
+        padding-top: 12px;
+    }
+
+
+    main > table td:last-child a {
+        flex: 1;
+
+        min-width: 80px;
+
+        margin: 0;
+    }
+
+
+    /* 
+       FORMULÁRIOS
+        */
+
+    main > form {
+        width: 100%;
+
+        max-width: 100%;
+
+        margin: 15px auto;
+
+        padding: 18px;
+
+        border-radius: 14px;
+
+        box-sizing: border-box;
+    }
+
+
+    main > form input,
+    main > form select,
+    main > form textarea {
+        width: 100%;
+
+        max-width: 100%;
+
+        box-sizing: border-box;
+    }
+
+
+    main > form button,
+    main > form input[type="submit"] {
+        width: 100%;
+    }
+
+
+    /* 
+       BOTÃO ADICIONAR
+        */
+
+    main > table + a,
+    main > a {
+        width: 100%;
+
+        box-sizing: border-box;
+
+        text-align: center;
+
+        margin: 5px 0 18px;
+    }
+}
+
+
+/* 
+   CELULARES PEQUENOS
+    */
+
+@media (max-width: 480px) {
+
+    main {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+
+    main > table {
+        font-size: 0.88rem;
+    }
+
+
+    main > table tr {
+        padding: 12px;
+    }
+
+
+    main > table td {
+        padding: 8px 3px;
+    }
+
+
+    main > table img {
+        width: 60px;
+
+        height: 60px;
+    }
+
+
+    main > table td:last-child {
+        flex-direction: column;
+    }
+
+
+    main > table td:last-child a {
+        width: 100%;
+
+        flex: none;
+
+        box-sizing: border-box;
+    }
+
+
+    main > form {
+        padding: 15px;
+    }
+}
+
+
+/* 
+   CORREÇÃO ESPECÍFICA DA TABELA DE USUÁRIOS
+    */
+
+/*
+   Essas larguras impedem que a coluna "Senha" ou qualquer
+   outro conteúdo grande faça a página inteira crescer.
+*/
+
+@media (min-width: 769px) {
+
+    main > table th:nth-child(1),
+    main > table td:nth-child(1) {
+        width: 50px;
+    }
+
+
+    main > table th:nth-child(2),
+    main > table td:nth-child(2) {
+        width: 130px;
+    }
+
+
+    main > table th:nth-child(3),
+    main > table td:nth-child(3) {
+        width: 200px;
+    }
+
+
+    main > table th:nth-child(4),
+    main > table td:nth-child(4) {
+        width: 280px;
+    }
+
+
+    main > table th:nth-child(5),
+    main > table td:nth-child(5) {
+        width: 130px;
+    }
+
+
+    main > table th:nth-child(6),
+    main > table td:nth-child(6) {
+        width: 70px;
+    }
+
+
+    main > table th:nth-child(7),
+    main > table td:nth-child(7) {
+        width: 110px;
+    }
+
+
+    main > table th:last-child,
+    main > table td:last-child {
+        width: 150px;
+    }
+}
+
+
+/* 
+   GARANTIA CONTRA OVERFLOW HORIZONTAL
+    */
+
+/*
+   Conteúdos muito grandes, como hashes de senha,
+   e-mails ou telefones, nunca poderão criar uma
+   largura maior que a tela.
+*/
+
+main > table td,
+main > table th,
+main > form,
+main > form input,
+main > form select,
+main > form textarea {
+    box-sizing: border-box;
+    max-width: 100%;
+}
+
+
+/*
+   Quebra de strings muito grandes.
+*/
+
+main > table td,
+main > table th {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}

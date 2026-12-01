@@ -1,0 +1,467 @@
+/* PÁGINA MISSÃO, VISÃO E VALORES*/
+
+.pagina-missao {
+    width: 100%;
+    padding: 65px 5% 80px;
+}
+
+
+/* TÍTULO */
+
+.titulo-missao {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.titulo-missao h1 {
+    font-family: var(--fonte-titulo);
+    font-size: 3rem;
+    font-weight: 600;
+    color: var(--verde-escuro);
+    margin-bottom: 15px;
+}
+
+.titulo-missao p {
+    max-width: 700px;
+    margin: 0 auto;
+
+    font-size: 1rem;
+    line-height: 1.7;
+
+    color: var(--texto-escuro);
+}
+
+
+/* CONTAINER DOS TRÊS BLOCOS */
+
+.container-mvv {
+    width: 100%;
+
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+
+    grid-template-areas: 
+        "missao visao"
+        " valores valores ";
+
+
+    gap: 30px;
+
+    align-items: start;
+}
+
+.missao{
+    grid-area: missao;
+}
+
+.visao{
+    grid-area: visao;
+}
+
+.valores{
+    grid-area: valores;
+}
+
+
+/* BLOCO */
+
+.bloco-mvv {
+    width: 100%;
+
+    background-color: var(--branco);
+
+    border: 1px solid rgba(110, 119, 92, 0.2);
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    box-shadow: 0 5px 15px rgba(45, 74, 62, 0.08);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background-color 0.3s ease;
+}
+
+.bloco-mvv:hover {
+    transform: translateY(-5px);
+    background-color: var(--azul-claro);
+    box-shadow:
+        0 10px 25px rgba(45, 74, 62, 0.13);
+}
+
+
+/* CABEÇALHO CLICÁVEL */
+
+.cabecalho-mvv {
+    position: relative;
+
+    width: 100%;
+
+    min-height: 320px;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 35px 30px;
+
+    border: none;
+
+    background-color: transparent;
+
+    color: var(--texto-escuro);
+
+    cursor: pointer;
+
+    text-align: center;
+
+    font-family: var(--fonte-texto);
+
+    transition:
+        background-color 0.3s ease;
+}
+
+.cabecalho-mvv:hover {
+    background-color: rgba(183, 198, 214, 0.18);
+}
+
+
+/* ÍCONE */
+
+.icone-mvv {
+    width: 140px;
+    height: 140px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 25px;
+}
+
+.icone-mvv svg {
+    width: 120px;
+    height: 120px;
+
+    fill: none;
+
+    stroke: var(--verde-escuro);
+
+    stroke-width: 1.7;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    transition:
+        transform 0.3s ease,
+        stroke 0.3s ease;
+}
+
+
+/* Efeito ao passar o mouse */
+
+.cabecalho-mvv:hover .icone-mvv svg {
+    transform: scale(1.07);
+
+    stroke: var(--terracotta);
+}
+
+
+/* TÍTULO DO BLOCO */
+
+.cabecalho-mvv h2 {
+    margin: 0;
+
+    font-family: var(--fonte-titulo);
+
+    font-size: 2rem;
+
+    font-weight: 600;
+
+    color: var(--verde-escuro);
+}
+
+
+/* bOTÃO "+" */
+
+.indicador-mvv {
+    position: absolute;
+
+    top: 25px;
+    right: 25px;
+
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background-color: var(--verde-claro);
+
+    color: var(--verde-escuro);
+
+    font-size: 1.8rem;
+    font-weight: 400;
+
+    line-height: 1;
+
+    z-index: 10;
+
+    transition:
+        transform 0.35s ease,
+        background-color 0.35s ease,
+        color 0.35s ease;
+}
+
+
+/* BOTÃO QUANDO O BLOCO ESTÁ ABERTO */
+
+.bloco-mvv.aberto .indicador-mvv {
+    
+    transform: rotate(45deg);
+
+    background-color: var(--terracotta);
+
+    color: var(--branco);
+}
+
+/* CONTEÚDO FECHADO */
+
+.conteudo-mvv {
+    max-height: 0;
+
+    overflow: hidden;
+
+    padding: 0 35px;
+
+    opacity: 0;
+
+    transition:
+        max-height 0.5s ease,
+        opacity 0.3s ease,
+        padding 0.4s ease;
+}
+
+
+/* CONTEÚDO ABERTO */
+
+.bloco-mvv.aberto .conteudo-mvv,
+.bloco-mvv.aberto:hover .conteudo-mvv{
+    max-height: 1600px;
+
+    padding: 0 35px 40px;
+
+    opacity: 1;
+}
+
+
+
+/* TEXTO */
+
+.conteudo-mvv p {
+    margin-bottom: 18px;
+
+    font-size: 0.95rem;
+
+    line-height: 1.8;
+
+    color: var(--texto-escuro);
+
+    text-align: left;
+}
+
+.conteudo-mvv p:last-child {
+    margin-bottom: 0;
+}
+
+.conteudo-mvv strong {
+    color: var(--verde-escuro);
+
+    font-weight: 600;
+}
+
+
+/* VALORES */
+
+.valor {
+    padding: 18px 0;
+
+    border-bottom: 1px solid rgba(110, 119, 92, 0.15);
+}
+
+.valor:first-child {
+    padding-top: 0;
+}
+
+.valor:last-child {
+    border-bottom: none;
+
+    padding-bottom: 0;
+}
+
+.valor h3 {
+    margin-bottom: 7px;
+
+    font-family: var(--fonte-titulo);
+
+    font-size: 1.15rem;
+
+    color: var(--verde-escuro);
+}
+
+.valor p {
+    margin-bottom: 0;
+
+    font-size: 0.9rem;
+
+    line-height: 1.7;
+}
+
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1100px) {
+
+    .pagina-missao {
+        padding-left: 4%;
+        padding-right: 4%;
+    }
+
+    .container-mvv {
+        gap: 20px;
+    }
+
+    .cabecalho-mvv {
+        min-height: 290px;
+
+        padding: 30px 20px;
+    }
+
+    .icone-mvv {
+        width: 120px;
+        height: 120px;
+    }
+
+    .icone-mvv svg {
+        width: 105px;
+        height: 105px;
+    }
+
+    .cabecalho-mvv h2 {
+        font-size: 1.8rem;
+    }
+
+}
+
+
+/* TABLETS */
+
+@media (max-width: 900px) {
+
+    .container-mvv {
+        display:flex;
+        flex-direction: column;
+    }
+
+    .cabecalho-mvv {
+        min-height: 250px;
+    }
+
+    .titulo-missao h1 {
+        font-size: 2.5rem;
+    }
+
+}
+
+
+/* CELULARES */
+
+@media (max-width: 600px) {
+
+    .pagina-missao {
+        padding: 45px 5% 60px;
+    }
+
+    .titulo-missao {
+        margin-bottom: 40px;
+    }
+
+    .titulo-missao h1 {
+        font-size: 2rem;
+    }
+
+    .titulo-missao p {
+        font-size: 0.9rem;
+    }
+
+    .cabecalho-mvv {
+        min-height: 230px;
+
+        padding: 25px 20px;
+    }
+
+    .icone-mvv {
+        width: 105px;
+        height: 105px;
+
+        margin-bottom: 18px;
+    }
+
+    .icone-mvv svg {
+        width: 90px;
+        height: 90px;
+    }
+
+    .cabecalho-mvv h2 {
+        font-size: 1.6rem;
+    }
+
+    .seta-mvv {
+        top: 18px;
+        right: 18px;
+
+        width: 35px;
+        height: 35px;
+
+        min-width: 35px;
+
+        font-size: 1.3rem;
+    }
+
+    .conteudo-mvv {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .bloco-mvv.aberto .conteudo-mvv {
+        padding-left: 20px;
+        padding-right: 20px;
+
+        padding-bottom: 30px;
+    }
+
+}
+
+/* PADRONIZAÇÃO VISUAL */
+
+.titulo-missao h1,
+.cabecalho-mvv h2,
+.valor h3 {
+    font-family: var(--fonte-titulo);
+    color: var(--verde-escuro);
+}
+
+.titulo-missao p,
+.conteudo-mvv p,
+.conteudo-mvv strong,
+.valor p {
+    font-family: var(--fonte-texto);
+    color: var(--texto-escuro);
+}

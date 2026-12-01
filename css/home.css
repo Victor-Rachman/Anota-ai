@@ -1,0 +1,500 @@
+/* main */
+main {
+    grid-area: main;
+    width: 100%;
+    max-width: 100%;
+    padding: 30px 4%;
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+.grid-produtos,
+.lista-produtos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 24px;
+    width: 100%;
+}
+
+.titulo-secao {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.titulo-secao h2 {
+    margin-bottom: 10px;
+    font-family: var(--fonte-titulo);
+    font-size: 2rem;
+    color: var(--verde-escuro);
+}
+
+/* BANNER */
+
+.banner {
+    width: 100%;
+    aspect-ratio: 3 / 1;
+    height: auto;
+    min-height: 0;
+    position: relative;
+    overflow: hidden;
+    background-color: transparent;
+    border: none;
+}
+
+.slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.9s ease-in-out;
+    z-index: 1;
+}
+
+.slide.ativo {
+    opacity: 1;
+    visibility: visible;
+    z-index: 2;
+}
+
+.banner .slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    max-width: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* INDICADORES */
+
+.indicadores-banner {
+    position: absolute;
+    left: 50%;
+    bottom: 15px;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    z-index: 10;
+}
+
+.indicador-banner {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: rgba(45, 74, 62, 0.35);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.indicador-banner:hover {
+    transform: scale(1.2);
+    background-color: rgba(45, 74, 62, 0.65);
+}
+
+.indicador-banner.ativo {
+    width: 24px;
+    border-radius: 10px;
+    background-color: var(--verde-escuro);
+}
+
+/* TABLET */
+
+@media (max-width: 1024px) {
+
+    .indicadores-banner {
+        bottom: 12px;
+    }
+}
+
+/* CELULAR */
+
+@media (max-width: 768px) {
+
+    .indicadores-banner {
+        bottom: 8px;
+        gap: 6px;
+        padding: 5px 8px;
+    }
+
+    .indicador-banner {
+        width: 7px;
+        height: 7px;
+    }
+
+    .indicador-banner.ativo {
+        width: 20px;
+    }
+}
+
+/* CELULAR PEQUENO */
+
+@media (max-width: 480px) {
+
+    .indicadores-banner {
+        bottom: 6px;
+        padding: 4px 7px;
+    }
+
+    .indicador-banner {
+        width: 6px;
+        height: 6px;
+    }
+
+    .indicador-banner.ativo {
+        width: 18px;
+    }
+}
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .slide {
+        transition: none;
+    }
+
+    .indicador-banner {
+        transition: none;
+    }
+}
+/* produtos */
+.produtos {
+    padding: 60px 4%;
+    background-color: var(--bege);
+}
+
+.produtos .titulo-secao {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.produtos .titulo-secao h2 {
+    font-size: 2rem;
+    color: #2D4A3E;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.produtos .titulo-secao p {
+    font-size: 0.95rem;
+    color: rgba(45, 74, 62, 0.7);
+}
+
+/* carrossel */
+.carrossel-produtos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.produtos-viewport {
+    overflow: hidden;
+    width: 100%;
+}
+
+.produtos-container {
+    display: flex;
+    gap: 24px;
+    transition: transform 0.4s ease-in-out;
+}
+
+/* CARD DE PRODUTO REFINADO */
+.produto {
+    flex: 0 0 calc(33.333% - 16px); 
+    background:var(--branco);
+    border-radius: 16px;
+    border: 1px solid rgba(45, 74, 62, 0.12);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    box-sizing: border-box;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.produto:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(45, 74, 62, 0.1);
+}
+
+.produto img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    background-color: rgba(45, 74, 62, 0.04);
+}
+
+.produto h3 {
+    font-size: 1.15rem;
+    color: #2D4A3E;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.produto p {
+    font-size: 0.85rem;
+    color: rgba(0, 0, 0, 0.6);
+    line-height: 1.4;
+    margin-bottom: 20px;
+    flex-grow: 1; 
+}
+
+.produto a {
+    width: 100%;
+    padding: 10px 0;
+    border: 1px solid rgba(193, 119, 93, 0.4);
+    border-radius: 25px;
+    color: var(--terracotta, #C1775D);
+    background: transparent;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.produto a:hover {
+    background-color: var(--terracotta, #C1775D);
+    color: #ffffff;
+}
+
+/* SETAS DO CARROSSEL DELICADAS */
+.seta-produto {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(45, 74, 62, 0.2);
+    background: #ffffff;
+    color: #2D4A3E;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.seta-produto:hover {
+    background-color: #2D4A3E;
+    color: #ffffff;
+    border-color: #2D4A3E;
+}
+
+/* outros */
+.diferenciais {
+    width: 100%;
+    padding: 60px 5%;
+    border-bottom: 1px solid var(--verde-claro);
+}
+
+.diferenciais-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.video {
+    width: 100%;
+    padding: 60px 5%;
+    border-bottom: 1px solid var(--verde-claro);
+}
+
+.video-container {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    aspect-ratio: 16 / 9;
+}
+
+.video-container iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.chamada {
+    width: 100%;
+    padding: 60px 5%;
+    text-align: center;
+    border-bottom: 1px solid var(--verde-claro);
+    background-color: var(--azul); 
+    color: var(--texto-escuro);
+}
+
+.chamada h2 {
+    font-family: var(--fonte-titulo);
+    margin-bottom: 15px;
+}
+
+.chamada p {
+    margin-bottom: 15px;
+}
+
+.chamada a {
+    display: inline-block;
+    background-color: var(--branco);
+    color: var(--texto-escuro);
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+/* PAINEL DO ADMINISTRADOR */
+
+.painel-admin {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 30px;
+    border-radius: 16px;
+    background: #f7f3ed;
+    box-sizing: border-box; /* Garante que o padding não aumente a largura total */
+}
+
+.painel-admin .titulo-secao {
+    margin-bottom: 25px;
+}
+
+/* CONTAINER DOS BOTÕES */
+.botoes-admin {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); /* Reduzido levemente para ecrãs (nome esquisito) intermédios */
+    gap: 20px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* BOTÃO UNIFICADO */
+.botao-admin {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 20px;
+    text-decoration: none;
+    background: #f5f1e8;
+    border: 1px solid #a7b59c;
+    border-radius: 14px;
+    transition: 0.2s ease;
+    box-sizing: border-box;
+    width: 100%; /* Força o botão a respeitar a largura da coluna */
+}
+
+/* EFEITO AO PASSAR O MOUSE */
+.botao-admin:hover {
+    background: #e9e4d9;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+/* ÍCONE */
+.icone-admin {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 1px solid #9baa91;
+    border-radius: 50%;
+    background: #a7b59c;
+}
+
+.icone-admin svg {
+    width: 26px;
+    height: 26px;
+    fill: none;
+    stroke: #344239;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* TEXTOS DENTRO DO BOTÃO */
+.botao-admin span {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; /* Evita que textos muito grandes quebrem o layout */
+}
+
+.botao-admin strong {
+    font-size: 18px;
+    color: #2c2c2c;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.botao-admin small {
+    font-size: 13px;
+    color: #777;
+}
+
+/* MEDIA QUERIES (Telas menores) */
+@media (max-width: 768px) {
+    /* Ajustes no painel principal no mobile */
+    .painel-admin {
+        width: 100%; /* Usa todo o espaço disponível */
+        padding: 25px 15px; /* Reduz as margens laterais internas */
+        margin: 20px 0;
+        border-radius: 0; /* Opcional: remove as bordas redondas se encostar nas laterais do ecrã */
+    }
+
+    /* A MAGIA ACONTECE AQUI: Força exatamente 1 coluna no telemóvel */
+    .botoes-admin {
+        grid-template-columns: 1fr; 
+        gap: 12px;
+    }
+
+    /* Reduz levemente o tamanho dos botões */
+    .botao-admin {
+        padding: 15px;
+        gap: 15px;
+    }
+
+    /* Diminui os ícones para poupar espaço */
+    .icone-admin {
+        width: 46px;
+        height: 46px;
+    }
+
+    .icone-admin svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    /* Ajusta os textos do admin para telas pequenas */
+    .botao-admin strong {
+        font-size: 17px;
+    }
+
+    .botao-admin small {
+        font-size: 12px;
+    }
+    
+    /* Responsividade extra para os cards de produtos no mobile */
+    .produto {
+        flex: 0 0 100%;
+    }
+}

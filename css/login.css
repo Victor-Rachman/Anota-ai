@@ -1,0 +1,256 @@
+/* geral */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+::selection {
+  background-color: var(--azul);
+  color: var(--texto-escuro);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+  display: grid;
+  grid-template-areas:
+    "header header"
+    "main menu"
+    "footer footer";
+  grid-template-columns: 1fr 80px;
+  transition: grid-template-columns 0.3s ease-in-out;
+  background-color: var(--bege);
+  color: var(--texto-escuro);
+  font-family: var(--fonte-texto);
+}
+
+body.menu-expandido {
+  grid-template-columns: 1fr 240px;
+}
+
+header {
+  grid-area: header;
+}
+.menu-principal {
+  grid-area: menu;
+}
+main {
+  grid-area: main;
+}
+footer {
+  grid-area: footer;
+}
+
+/* ESTILOS DO CARTÃO DE LOGIN (MAIN) */
+main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.login-card {
+  background-color: var(--branco);
+  border-radius: 16px;
+  padding: 40px 32px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(110, 119, 92, 0.15);
+  /* border: 5px solid var(--azul); */
+}
+
+.login-cabecalho {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.login-cabecalho h1 {
+  font-family: var(--fonte-titulo);
+  color: var(--verde-escuro);
+  font-size: 2rem;
+  margin-bottom: 6px;
+}
+
+.login-cabecalho p {
+  font-size: 0.85rem;
+  color: rgba(44, 44, 44, 0.7);
+}
+
+.form-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.form-grupo label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--verde-escuro);
+}
+
+.form-grupo input[type="email"],
+.form-grupo input[type="password"],
+.form-grupo input[type="text"],
+.form-grupo input[type="tel"] {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--rosa-claro);
+  border-radius: 8px;
+  background-color: rgba(242, 237, 226, 0.3);
+  font-size: 0.9rem;
+  color: var(--texto-escuro);
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.form-grupo input:focus {
+  background-color: var(--branco);
+  border: 2px solid var(--azul);
+  box-shadow: 0 0 0 4px rgba(196, 122, 92, 0.12);
+}
+
+.form-opcoes {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  margin-bottom: 24px;
+}
+
+.lembrar-me {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--texto-escuro);
+  cursor: pointer;
+}
+
+.lembrar-me input {
+  accent-color: var(--terracotta);
+}
+
+.esqueci-senha {
+  color: var(--terracotta);
+  text-decoration: none;
+  font-weight: 600;
+  transition: opacity 0.2s;
+}
+
+.esqueci-senha:hover {
+  opacity: 0.8;
+  text-decoration: underline;
+}
+
+.btn-entrar {
+  width: 100%;
+  padding: 12px;
+  background-color: var(--terracotta);
+  color: var(--branco);
+  border: none;
+  border-radius: 25px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    transform 0.2s ease;
+}
+
+.btn-entrar:hover {
+  background-color: var(--verde-escuro);
+  transform: translateY(-1px);
+}
+
+.login-rodape {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--texto-escuro);
+}
+
+.login-rodape a {
+  color: var(--terracotta);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.login-rodape a:hover {
+  text-decoration: underline;
+}
+
+/* PADRONIZAÇÃO VISUAL */
+
+.login-cabecalho h1 {
+  font-family: var(--fonte-titulo);
+  color: var(--verde-escuro);
+}
+
+.login-cabecalho p,
+.form-grupo label,
+.form-grupo input,
+.form-opcoes,
+.lembrar-me,
+.esqueci-senha,
+.btn-entrar,
+.login-rodape,
+.login-rodape a {
+  font-family: var(--fonte-texto);
+}
+
+.login-cabecalho p {
+  color: rgba(45, 74, 62, 0.7);
+}
+
+/* PADRONIZAÇÃO VISUAL */
+
+.titulo-secao h1,
+.resumo-compra h2,
+.item-detalhes h3 {
+  font-family: var(--fonte-titulo);
+  color: var(--verde-escuro);
+}
+
+.titulo-secao p,
+.item-categoria,
+.preco-unitario,
+.item-acoes,
+.item-subtotal,
+.resumo-compra,
+.linha-resumo,
+.cupom-desconto,
+.btn-finalizar,
+.link-continuar {
+  font-family: var(--fonte-texto);
+}
+
+.titulo-secao p,
+.item-categoria {
+  color: rgba(45, 74, 62, 0.7);
+}
+
+/* Estilização do link de cadastro como botão */
+.login-rodape a {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 8px 20px;
+  background-color: var(--rosa-claro);
+  color: var(--texto-escuro);
+  border-radius: 20px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.login-rodape a:hover {
+  background-color: var(--terracotta);
+  color: var(--branco);
+  transform: translateY(-1px);
+  text-decoration: none;
+}
